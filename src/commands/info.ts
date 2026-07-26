@@ -8,6 +8,6 @@ export function Info(program: any) {
     .action(() => {
       printBanner();
       console.log(chalk.green("NDM – Node Dependency Monitor"));
-      console.log(chalk.white("A CLI-Tool for analysing npm-packages."));
+      console.log(chalk.white("A CLI-Tool for analysing node-packages."));
     });
 }

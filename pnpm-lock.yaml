@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  ndm-cli: 'link:'
+
 importers:
 
   .:
@@ -17,6 +20,9 @@ importers:
       figlet:
         specifier: ^1.11.2
         version: 1.11.2
+      ndm-cli:
+        specifier: 'link:'
+        version: 'link:'
       ora:
         specifier: ^9.4.1
         version: 9.4.1

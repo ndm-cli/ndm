@@ -1,5 +1,10 @@
 {
   "compilerOptions": {
-    "types": ["node"]
+    "module": "commonjs",
+    "target": "es2020",
+    "rootDir": "src",
+    "outDir": "dist",
+    "types": ["node"],
+    "strict": true
   }
 }
