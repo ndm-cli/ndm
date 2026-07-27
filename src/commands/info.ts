@@ -9,5 +9,6 @@ export function Info(program: any) {
       printBanner();
       console.log(chalk.green("NDM – Node Dependency Monitor"));
       console.log(chalk.white("A CLI-Tool for analysing node-packages."));
+      console.log(chalk.white("Use NDM to understand how a Node package actually works."));
     });
 }
