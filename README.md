@@ -1,6 +1,7 @@
-<div style="text-align: center;">
-  <img src="Headline.png" alt="Headline">
-</div>
+<p align="center">
+  <img src="Headline.png" alt="Headline" width="300">
+</p>
+
 
 
 Node Dependency Monitor
