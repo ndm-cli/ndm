@@ -2,11 +2,11 @@ import sys
 
 def main():
     if len(sys.argv) < 2:
-        print("Kein Input erhalten")
+        print("No input argument")
         return
 
     data = sys.argv[1]
-    response = f"Guten Tag (argv), {data}"
+    response = f"Hello (argv), {data}"
     print(response)
 
 if __name__ == "__main__":
