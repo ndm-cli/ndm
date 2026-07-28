@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { Command } from "commander";
-import { Info } from "./commands/info";
+import { infoCommand } from "./commands/info";
+import { analyzeCommand } from "./commands/analyze";
 
 const program = new Command();
 
@@ -10,6 +11,7 @@ program
   .version("0.1.0");
 
 // Commands register
-Info(program);
+program.addCommand(infoCommand);
+program.addCommand(analyzeCommand);
 
 program.parse(process.argv);
