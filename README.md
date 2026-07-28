@@ -1,10 +1,9 @@
 <p align="center">
   <img src="Headline.png" alt="Headline" width="300">
 </p>
-
-
-
+<h1 align="center">
 Node Dependency Monitor
+</h1>
 
 ---
 
@@ -14,3 +13,57 @@ Built for npm packages
 
 ## Contents
 - [Python setup](python/SETUP.md)
+
+# Node Dependency Monitor
+
+Welcome to the Node Dependency Monitor! This tool helps you analyze and manage your npm dependencies efficiently.
+
+## About The Project
+
+<!-- Product Screenshot here --!-->
+
+Node Dependency Monitor is a powerful tool designed to help developers monitor and manage their npm packages. It provides detailed insights into package usage, versions, and potential issues.
+
+### Built With
+
+* [Node.js](https://nodejs.org/en)
+
+## Getting Started
+
+### Prerequisites
+
+To use Node Dependency Monitor, you need to have the following installed:
+- npm
+  ```sh
+  npm install npm@latest -g
+  ```
+
+## Roadmap
+
+- [ ] Feature 1
+- [ ] Feature 2
+- [ ] Feature 3
+    - [ ] Nested Feature
+
+See the [open issues](https://github.com/entenute/ndm/issues) for a full list of proposed features (and known issues).
+
+## Contributing
+
+Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+
+If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
+Don't forget to give the project a star! Thanks again!
+
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## License
+
+Distributed under the LICENSE. See `LICENSE.txt` for more information.
+
+## Contact
+
+- <j.gend@proton.me>
