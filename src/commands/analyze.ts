@@ -119,16 +119,18 @@ async function runPythonStdin(pkg: string) {
 // ------------------------------
 // Interactive input
 // ------------------------------
-function askForPackageName(): Promise<string> {
-  const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout,
-  });
+async function askForPackageName(): Promise<string> {
+  const answer = await inquirer.prompt([
+    {
+      type: "input",
+      name: "package",
+      message: chalk.blue("Which package should I analyse?"),
+      validate: (value) => {
+        if (!value.trim()) return "Please enter a valid package name.";
+        return true;
+      },
+    },
+  ]);
 
-  return new Promise((resolve) => {
-    rl.question(chalk.blue("Which package should I analyse? "), (answer) => {
-      rl.close();
-      resolve(answer.trim());
-    });
-  });
+  return answer.package.trim();
 }
