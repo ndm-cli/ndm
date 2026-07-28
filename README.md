@@ -67,3 +67,6 @@ Distributed under the LICENSE. See `LICENSE.txt` for more information.
 ## Contact
 
 - <j.gend@proton.me>
+
+## Credits
+- [Readme template](https://github.com/othneildrew/Best-README-Template)
