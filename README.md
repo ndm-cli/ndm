@@ -40,10 +40,20 @@ To use Node Dependency Monitor, you need to have the following installed:
 
 ## Roadmap
 
-- [ ] Feature 1
-- [ ] Feature 2
-- [ ] Feature 3
-    - [ ] Nested Feature
+- [ ] Define commands 
+- [ ] Do a lot with Python
+    - [ ] Open Docker and install something in it
+    - [ ] Run the installed software
+    - [ ] Let the logs run
+    - [ ] Be able to read the logs
+    - [ ] Build a timeline
+    - [ ] Define rules with scores (Behavior Engine)
+    - [ ] Integrate the Behavior Engine
+    - [ ] Create a report generator based on the Behavior Engine
+    - [ ] Send everything to Node.js in the correct format
+- [ ] The CLI tool returns nice output
+- [ ] Make it easy for anyone to install
+- [ ] TEST
 
 See the [open issues](https://github.com/entenute/ndm/issues) for a full list of proposed features (and known issues).
 
