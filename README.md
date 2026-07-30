@@ -43,7 +43,11 @@ To use Node Dependency Monitor, you need to have the following installed:
 - [ ] Define commands 
 - [ ] Do a lot with Python
     - [ ] Open Docker and install something in it
+        - [ ] Harden Docker Sandbox (Remove /.dockerenv, mock Env & Users)
+        - [ ] Intercept Traffic (mitmproxy für Network Capture)
     - [ ] Run the installed software
+        - [ ] Run 'npm install' (captures pre/postinstall hooks)
+        - [ ] Run Dynamic Fuzz Harness (Inspect exports & trigger Runtime code)
     - [ ] Let the logs run
     - [ ] Be able to read the logs
     - [ ] Build a timeline
