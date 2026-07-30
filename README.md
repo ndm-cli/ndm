@@ -90,3 +90,5 @@ Distributed under the LICENSE. See `LICENSE.txt` for more information.
 
 ## Credits
 - [Readme template](https://github.com/othneildrew/Best-README-Template)
+
+- [Badges](https://github.com/Ileriayo/markdown-badges)
