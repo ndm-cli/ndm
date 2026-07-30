@@ -1,8 +1,10 @@
 import { Command } from "commander";
 import inquirer from "inquirer";
+import { confirm } from "@inquirer/prompts";
 import chalk from "chalk";
 import ora from "ora";
 import { spawn } from "child_process";
+import { text } from "stream/consumers";
 
 function getLevenshteinDistance(a: string, b: string): number {
   const matrix = Array.from({ length: a.length + 1 }, (_, i) =>
@@ -34,8 +36,8 @@ export async function wrongCommandAction(
   const availableCommands = mainProgram.commands;
 
   let bestMatch: Command | null = null;
-  let minDistance = 3;  //How similar a command needs to look
-    //gets the command that looks the most similar
+  let minDistance = 3; //How similar a command needs to look
+  //gets the command that looks the most similar
   for (const cmd of availableCommands) {
     const distance = getLevenshteinDistance(unknownCommand, cmd.name());
     if (distance < minDistance) {
@@ -110,13 +112,39 @@ export async function wrongCommandAction(
         return;
       }
 
-     //when Exit was chosen the program gives the user a advice
+      //when Exit was chosen the program gives the user a advice
       console.log(`For help run: ${chalk.bold("ndm help")}\n`);
     } catch (error) {
       process.exit(1);
-    }  
+    }
   } else {
     console.log(`For help run: ${chalk.bold("ndm help")}\n`);
+
+    try {
+      const runHelp = await confirm({
+        message: "Do you want to run 'ndm help'?",
+      });
+
+      if (runHelp) {
+        const spinner = ora(chalk.blue(`Starting ndm help ...`)).start();
+
+        try {
+          const child = spawn("ndm", ["help"], {
+            stdio: "inherit",
+            shell: true,
+          });
+          
+          child.on("exit", (code) => process.exit(code ?? 0));
+        } catch (error) {
+          spinner.fail(chalk.red(`ndm help failed\n`));
+          process.exit(1);
+        }
+        spinner.succeed(chalk.green(`Running: ndm help\n`));
+        return;
+      }
+    } catch (error) {
+      process.exit(1);
+    }
   }
 
   process.exit(1);
