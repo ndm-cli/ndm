@@ -2,16 +2,44 @@
 import { Command } from "commander";
 import { infoCommand } from "./commands/info";
 import { analyzeCommand } from "./commands/analyze";
+import { wrongCommandAction } from "./commands/wrongCommand";
 
-const program = new Command();
+async function main() {
+  const program = new Command();
 
-program
-  .name("ndm")
-  .description("NDM CLI Tool – understand how packages work.")
-  .version("0.1.0");
+  program
+    .name("ndm")
+    .description("NDM CLI Tool – Node Dependencie Monitor -understand how packages work.")
+    .version("0.1.0");
 
-// Commands register
-program.addCommand(infoCommand);
-program.addCommand(analyzeCommand);
+  //Register of Commands:
+  program.addCommand(infoCommand);
+  program.addCommand(analyzeCommand);
 
-program.parse(process.argv);
+  const enteredArgs = process.argv.slice(2);
+  const availableCommands = program.commands.map(cmd => cmd.name());
+
+  const first = enteredArgs[0];
+
+  // ignore help/version flags
+  const builtinFlags = ["help", "--help", "-h", "--version", "-V"];
+  if (builtinFlags.includes(first)) {
+    await program.parseAsync(process.argv);
+    return;
+  }
+
+  if (process.env.NDM_INTERNAL_CALL === "1") {
+  await program.parseAsync(process.argv);
+  return;
+}
+
+  // unknown command?
+  if (first && !availableCommands.includes(first)) {
+    await wrongCommandAction(first, enteredArgs.slice(1), program);
+    return;
+  }
+
+  await program.parseAsync(process.argv);
+}
+
+main();
