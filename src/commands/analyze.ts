@@ -28,7 +28,7 @@ export const analyzeCommand = new Command()
     // 3) Spinner
     // -------------------------
     const spinner = ora(`Preparing analysis for ${chalk.cyan(pkg)}...`).start();
-    await new Promise((resolve) => setTimeout(resolve, 500));
+    await new Promise((resolve) => setTimeout(resolve, 500)); // TODO: Add a function that checks if the package is real or not
     spinner.succeed(chalk.green("Analysis request accepted"));
 
     spinner.text = "Analysing package via Python ...";
