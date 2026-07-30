@@ -34,8 +34,8 @@ export async function wrongCommandAction(
   const availableCommands = mainProgram.commands;
 
   let bestMatch: Command | null = null;
-  let minDistance = 3;
-
+  let minDistance = 3;  //How similar a command needs to look
+    //gets the command that looks the most similar
   for (const cmd of availableCommands) {
     const distance = getLevenshteinDistance(unknownCommand, cmd.name());
     if (distance < minDistance) {
@@ -54,7 +54,7 @@ export async function wrongCommandAction(
     console.log(
       chalk.cyan(`? Did you mean "${bestMatch.name()}"? Let's fix that:\n`),
     );
-
+    //when there is a similar command the CLI asks the user what he wants to do
     try {
       const answers = await inquirer.prompt<{
         choice: "run" | "help" | "exit";
@@ -65,15 +65,15 @@ export async function wrongCommandAction(
           message: "Select an action:",
           choices: [
             {
-              name: `Run: ndm ${bestMatch.name()}`,
+              name: `Run: ndm ${bestMatch.name()}`, //run the command that looks similar
               value: "run",
             },
             {
-              name: "Show help (ndm help)",
+              name: "Show help (ndm help)", //run the help command
               value: "help",
             },
             {
-              name: "Exit",
+              name: "Exit", //or just exit the menue
               value: "exit",
             },
           ],
@@ -81,12 +81,11 @@ export async function wrongCommandAction(
       ]);
 
       if (answers.choice === "run") {
+        //runs the similar command
         console.log("");
         const spinner = ora(
           chalk.blue(`Initializing "${bestMatch.name()}"...`),
         ).start();
-
-        spinner.succeed(chalk.green(`Running: ndm ${bestMatch.name()}\n`));
 
         const fullArgs = [bestMatch.name(), ...extraArgs].toString();
 
@@ -96,9 +95,12 @@ export async function wrongCommandAction(
         });
 
         child.on("exit", (code) => process.exit(code ?? 0));
+
+        spinner.succeed(chalk.green(`Running: ndm ${bestMatch.name()}\n`));
         return;
       }
       if (answers.choice === "help") {
+        //runs the help command
         const child = spawn("ndm", ["help"], {
           stdio: "inherit",
           shell: true,
@@ -107,9 +109,12 @@ export async function wrongCommandAction(
         child.on("exit", (code) => process.exit(code ?? 0));
         return;
       }
+
+     //when Exit was chosen the program gives the user a advice
+      console.log(`For help run: ${chalk.bold("ndm help")}\n`);
     } catch (error) {
       process.exit(1);
-    }
+    }  
   } else {
     console.log(`For help run: ${chalk.bold("ndm help")}\n`);
   }

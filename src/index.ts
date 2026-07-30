@@ -16,6 +16,7 @@ async function main() {
   program.addCommand(infoCommand);
   program.addCommand(analyzeCommand);
 
+  //catch if user types a wrong command
   const enteredArgs = process.argv.slice(2);
   const availableCommands = program.commands.map(cmd => cmd.name());
 
