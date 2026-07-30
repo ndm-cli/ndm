@@ -8,10 +8,10 @@ import path from "path";
 
 export const analyzeCommand = new Command()
   .name("analyze")
-  .description("Analyse a Node package in a controlled environment")
+  .description("Analyze a Node package in a controlled environment")
   .argument("[package]", "The package to analyse")
   .action(async (pkg) => {
-    // -------------------------
+    // -------------------------s
     // 1) PACKAGE INPUT
     // -------------------------
     if (!pkg) {
