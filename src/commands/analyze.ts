@@ -1,10 +1,14 @@
 import { Command } from "commander";
 import ora from "ora";
 import chalk from "chalk";
-import readline from "readline";
 import inquirer from "inquirer";
+import { confirm } from "@inquirer/prompts";
+
 import { spawn } from "child_process";
 import path from "path";
+
+//Functions:
+import { analyzePackage } from "../utils/existsPackage";
 
 export const analyzeCommand = new Command()
   .name("analyze")
@@ -24,12 +28,33 @@ export const analyzeCommand = new Command()
       pkg = await askForPackageName();
     }
 
+    pkg = pkg.trim();
+
     // -------------------------
-    // 3) Spinner
+    // 3) Exist Package?
     // -------------------------
+
+    const result = await analyzePackage(pkg);
+
     const spinner = ora(`Preparing analysis for ${chalk.cyan(pkg)}...`).start();
-    await new Promise((resolve) => setTimeout(resolve, 500)); // TODO: Add a function that checks if the package is real or not
+    if (!result) {
+      spinner.fail(chalk.red("Package not found."));
+      process.exit(1);
+    }
+
     spinner.succeed(chalk.green("Analysis request accepted"));
+
+    if (result.isVeryNew || result.isUpdatedNew) {
+      console.log(
+        chalk.yellowBright("⚠ Proceed with caution! Please read the logs for more information!"),
+      );
+    }
+    const carryOn = await confirm({ message: "Should ndm proceed?" });
+
+    if(!carryOn){
+      console.log(chalk.redBright(`${chalk.cyanBright("ndm")} stopped analysing package: '${chalk.yellowBright(pkg)}'`));
+      process.exit(1);
+    }
 
     spinner.text = "Analysing package via Python ...";
     spinner.color = "yellow";
@@ -52,37 +77,50 @@ export const analyzeCommand = new Command()
 // Python: stdin method
 // ------------------------------
 async function runPythonStdin(pkg: string) {
-  const scriptPath = path.join(__dirname, "../../python/stdin_tool.py");
+  return new Promise<void>((resolve, reject) => {
+    const scriptPath = path.join(__dirname, "../../python/stdin_tool.py");
+    const python = spawn("python", [scriptPath]);
 
-  const python = spawn("python", [scriptPath]);
+    python.stdin.write(pkg);
+    python.stdin.end();
 
-  python.stdin.write(pkg);
-  python.stdin.end();
+    python.stdout.on("data", (data) => {
+      console.log(chalk.green(`Python says: ${data.toString().trim()}`));
+    });
 
-  python.stdout.on("data", (data) => {
-    console.log(chalk.green(`Python says: ${data.toString().trim()}`));
-  });
+    python.stderr.on("data", (data) => {
+      console.log(chalk.red(`Python error: ${data.toString().trim()}`));
+    });
 
-  python.stderr.on("data", (data) => {
-    console.log(chalk.red(`Python error: ${data.toString().trim()}`));
-  });
+    python.on("close", (code) => {
+      console.log(chalk.gray(`Python process exited with code ${code}`));
+      resolve();
+      process.exit(code);
+    });
 
-  python.on("close", (code) => {
-    console.log(chalk.gray(`Python process exited with code ${code}`));
+    python.on("error", reject);
   });
 }
 
 // ------------------------------
 // Interactive input
 // ------------------------------
+
 async function askForPackageName(): Promise<string> {
   const answer = await inquirer.prompt([
     {
       type: "input",
       name: "package",
-      message: chalk.blue("Which package should I analyse?"),
-      validate: (value) => {
-        if (!value.trim()) return "Please enter a valid package name.";
+      prefix: chalk.cyan("prefix"),
+      message: chalk.blueBright("Which package should be analysed?\n"),
+      transformer: (value: string) => chalk.yellow(value),
+      validate: async (value: string) => {
+        const pkg = value.trim();
+        if (!pkg) return chalk.red("Please enter a valid package name.");
+
+        const res = await fetch(`https://registry.npmjs.org/${pkg}`);
+        if (!res.ok) return chalk.red("Package not found on npm.");
+
         return true;
       },
     },

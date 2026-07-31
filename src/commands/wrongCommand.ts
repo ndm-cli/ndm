@@ -4,7 +4,6 @@ import { confirm } from "@inquirer/prompts";
 import chalk from "chalk";
 import ora from "ora";
 import { spawn } from "child_process";
-import { text } from "stream/consumers";
 
 function getLevenshteinDistance(a: string, b: string): number {
   const matrix = Array.from({ length: a.length + 1 }, (_, i) =>
@@ -47,8 +46,8 @@ export async function wrongCommandAction(
   }
 
   console.error(
-    chalk.red(
-      `\n✕ Error: The command "${chalk.yellow(unknownCommand)}" is not a valid command.`,
+    chalk.redBright(
+      `\n✕ Error: The command "${chalk.yellowBright(unknownCommand)}" is not a valid command.`,
     ),
   );
 
@@ -133,7 +132,7 @@ export async function wrongCommandAction(
             stdio: "inherit",
             shell: true,
           });
-          
+
           child.on("exit", (code) => process.exit(code ?? 0));
         } catch (error) {
           spinner.fail(chalk.red(`ndm help failed\n`));
