@@ -17,8 +17,8 @@ export const analyzeCommand = new Command()
     if (!pkg) {
       console.log(
         chalk.yellow(
-          "You can also run this command directly as: ndm analyze <package>\n"
-        )
+          "You can also run this command directly as: ndm analyze <package>\n",
+        ),
       );
 
       pkg = await askForPackageName();
@@ -38,8 +38,13 @@ export const analyzeCommand = new Command()
     // -------------------------
     // 4) Python Bridge
     // -------------------------
-    await runPythonStdin(pkg);
-    
+    try {
+      await runPythonStdin(pkg);
+    } catch (error) {
+      spinner.fail("Analysis via Python failed!");
+      console.error(chalk.redBright(error));
+      process.exit(1);
+    }
     spinner.succeed(chalk.green("Analysis via Python finished"));
   });
 
