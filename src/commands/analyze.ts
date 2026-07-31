@@ -46,13 +46,19 @@ export const analyzeCommand = new Command()
 
     if (result.isVeryNew || result.isUpdatedNew) {
       console.log(
-        chalk.yellowBright("⚠ Proceed with caution! Please read the logs for more information!"),
+        chalk.yellowBright(
+          "⚠ Proceed with caution! Please read the logs for more information!",
+        ),
       );
     }
     const carryOn = await confirm({ message: "Should ndm proceed?" });
 
-    if(!carryOn){
-      console.log(chalk.redBright(`${chalk.cyanBright("ndm")} stopped analysing package: '${chalk.yellowBright(pkg)}'`));
+    if (!carryOn) {
+      console.log(
+        chalk.redBright(
+          `${chalk.cyanBright("ndm")} stopped analysing package: '${chalk.yellowBright(pkg)}'`,
+        ),
+      );
       process.exit(1);
     }
 
