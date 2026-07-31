@@ -6,6 +6,9 @@ import inquirer from "inquirer";
 import { spawn } from "child_process";
 import path from "path";
 
+//Functions:
+import { analyzePackage } from "../utils/existsPackage";
+
 export const analyzeCommand = new Command()
   .name("analyze")
   .description("Analyze a Node package in a controlled environment")
@@ -24,12 +27,27 @@ export const analyzeCommand = new Command()
       pkg = await askForPackageName();
     }
 
+    pkg = pkg.trim();
+
     // -------------------------
-    // 3) Spinner
+    // 3) Exist Package?
     // -------------------------
+
+    const result = await analyzePackage(pkg);
+
     const spinner = ora(`Preparing analysis for ${chalk.cyan(pkg)}...`).start();
-    await new Promise((resolve) => setTimeout(resolve, 500)); // TODO: Add a function that checks if the package is real or not
+    if (!result) {
+      spinner.fail(chalk.red("Package not found."));
+      process.exit(1);
+    }
+
     spinner.succeed(chalk.green("Analysis request accepted"));
+
+    if (result.isVeryNew || result.isUpdatedNew) {
+      console.log(
+        chalk.yellowBright("⚠ Proceed with caution!"),
+      );
+    }
 
     spinner.text = "Analysing package via Python ...";
     spinner.color = "yellow";
