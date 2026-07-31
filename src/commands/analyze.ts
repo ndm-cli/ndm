@@ -1,7 +1,8 @@
 import { Command } from "commander";
 import ora from "ora";
 import chalk from "chalk";
-import inquirer from "inquirer"
+import inquirer from "inquirer";
+import { confirm } from "@inquirer/prompts";
 
 import { spawn } from "child_process";
 import path from "path";
@@ -45,8 +46,14 @@ export const analyzeCommand = new Command()
 
     if (result.isVeryNew || result.isUpdatedNew) {
       console.log(
-        chalk.yellowBright("⚠ Proceed with caution!"),
+        chalk.yellowBright("⚠ Proceed with caution! Please read the logs for more information!"),
       );
+    }
+    const carryOn = await confirm({ message: "Should ndm proceed?" });
+
+    if(!carryOn){
+      console.log(chalk.redBright(`${chalk.cyanBright("ndm")} stopped analysing package: '${chalk.yellowBright(pkg)}'`));
+      process.exit(1);
     }
 
     spinner.text = "Analysing package via Python ...";
@@ -70,23 +77,28 @@ export const analyzeCommand = new Command()
 // Python: stdin method
 // ------------------------------
 async function runPythonStdin(pkg: string) {
-  const scriptPath = path.join(__dirname, "../../python/stdin_tool.py");
+  return new Promise<void>((resolve, reject) => {
+    const scriptPath = path.join(__dirname, "../../python/stdin_tool.py");
+    const python = spawn("python", [scriptPath]);
 
-  const python = spawn("python", [scriptPath]);
+    python.stdin.write(pkg);
+    python.stdin.end();
 
-  python.stdin.write(pkg);
-  python.stdin.end();
+    python.stdout.on("data", (data) => {
+      console.log(chalk.green(`Python says: ${data.toString().trim()}`));
+    });
 
-  python.stdout.on("data", (data) => {
-    console.log(chalk.green(`Python says: ${data.toString().trim()}`));
-  });
+    python.stderr.on("data", (data) => {
+      console.log(chalk.red(`Python error: ${data.toString().trim()}`));
+    });
 
-  python.stderr.on("data", (data) => {
-    console.log(chalk.red(`Python error: ${data.toString().trim()}`));
-  });
+    python.on("close", (code) => {
+      console.log(chalk.gray(`Python process exited with code ${code}`));
+      resolve();
+      process.exit(code);
+    });
 
-  python.on("close", (code) => {
-    console.log(chalk.gray(`Python process exited with code ${code}`));
+    python.on("error", reject);
   });
 }
 
