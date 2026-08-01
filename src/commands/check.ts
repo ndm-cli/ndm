@@ -35,13 +35,13 @@ export const checkCommand = new Command()
 
     const result = await analyzePackage(pkg);
 
-    const spinner = ora(`Preparing analysis for ${chalk.cyan(pkg)}...`).start();
+    const spinner = ora(`Preparing check for ${chalk.cyan(pkg)}...`).start();
     if (!result) {
       spinner.fail(chalk.red("Package not found."));
       process.exit(1);
     }
 
-    spinner.succeed(chalk.green("Analysis request accepted"));
+    spinner.succeed(chalk.green("Check request accepted"));
 
     const carryOn = await confirm({
       message: "Should ndm proceed? Is this the right package?",
