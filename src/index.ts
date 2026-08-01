@@ -2,6 +2,7 @@
 import { Command } from "commander";
 import { infoCommand } from "./commands/info";
 import { analyzeCommand } from "./commands/analyze";
+import { checkCommand } from "./commands/check";
 import { wrongCommandAction } from "./commands/wrongCommand";
 
 async function main() {
@@ -15,6 +16,7 @@ async function main() {
   //Register of Commands:
   program.addCommand(infoCommand);
   program.addCommand(analyzeCommand);
+  program.addCommand(checkCommand);
 
   //catch if user types a wrong command
   const enteredArgs = process.argv.slice(2);
