@@ -70,11 +70,17 @@ export const checkCommand = new Command()
     spinner.succeed("Package found");
 
     // --- RUN CHECKS ---
-    spinner.start("Starting check ...");
-
+    
+    try{
+    spinner.start("Getting 'RepoAge' ...");
     const repoAge = checkRepoAge(data.time?.created);
+
+    spinner.text = "Getting 'LastUpdate' ...";
     const lastUpdate = checkLastUpdate(data.time?.modified);
+
+    spinner.text = "Getting 'MaintainerChanges' ...";
     const maintainerChangeRaw = checkMaintainerChange(data);
+    
 
     // Fallback, falls null
     const maintainerChange = maintainerChangeRaw ?? {
@@ -84,8 +90,15 @@ export const checkCommand = new Command()
       ),
     };
 
+    spinner.text = "Getting 'Security Information' from Snyk ...";
     const security = await checkSnykVulns(pkg);
+
+    spinner.text = "Getting 'Popularity' ...";
     const popularity = await checkPopularity(pkg);
+
+    spinner.succeed("Got all the needed information");
+
+    spinner.start("Checking the Data for suspicious patterns ...");
 
     // Maintenance = combination of repoAge + lastUpdate
     const maintenance = {
@@ -103,6 +116,7 @@ export const checkCommand = new Command()
     };
 
     spinner.succeed("The check has been completed.");
+    spinner.start("generating output");
 
     // --- SCORES ---
     const riskScore = calculateRiskScore([
@@ -182,5 +196,11 @@ export const checkCommand = new Command()
     );
     console.log("  " + renderBar(healthScore, `(${183}, ${85}, ${253})`) + "\n");
 
+    spinner.succeed("ndm check finished");
+  }catch(error){
+    spinner.fail("Something went wrong :(")
+    console.error(chalk.red(`Error Message: ${error}`));
+    process.exit(1);
+  }
     process.exit(1);
   });
