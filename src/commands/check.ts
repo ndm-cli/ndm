@@ -1,8 +1,10 @@
 import { Command } from "commander";
 import chalk from "chalk";
 import ora from "ora";
+import { confirm } from "@inquirer/prompts";
 
 import { askForPackageName } from "../utils/askForPackageName";
+import { analyzePackage } from "../utils/existsPackage";
 
 import { checkLastUpdate } from "../utils/checks/checkLastUpdate";
 import { checkMaintainerChange } from "../utils/checks/checkMaintainerChange";
@@ -26,12 +28,35 @@ export const checkCommand = new Command()
           "You can also run this command directly as: ndm check <package>\n",
         ),
       );
-      
+
       pkg = await askForPackageName("Which package should be checked?");
     }
     pkg = pkg.trim();
 
-    const spinner = ora(`Checking ${pkg}...`).start();
+    const result = await analyzePackage(pkg);
+
+    const spinner = ora(`Preparing analysis for ${chalk.cyan(pkg)}...`).start();
+    if (!result) {
+      spinner.fail(chalk.red("Package not found."));
+      process.exit(1);
+    }
+
+    spinner.succeed(chalk.green("Analysis request accepted"));
+
+    const carryOn = await confirm({ message: "Should ndm proceed? Is this the right package?" });
+
+    if (!carryOn) {
+      console.log(
+        chalk.redBright(
+          `${chalk.cyanBright("ndm")} stopped checking package: '${chalk.yellowBright(pkg)}'`,
+        ),
+      );
+      process.exit(1);
+    }
+
+    spinner.text = `Checking ${pkg}...`;
+    spinner.start();
+
     const res = await fetch(`https://registry.npmjs.org/${pkg}`);
 
     if (!res.ok) {
@@ -43,6 +68,8 @@ export const checkCommand = new Command()
     spinner.succeed("Package found");
 
     // --- RUN CHECKS ---
+    spinner.start("Starting check ...");
+
     const repoAge = checkRepoAge(data.time?.created);
     const lastUpdate = checkLastUpdate(data.time?.modified);
     const maintainerChangeRaw = checkMaintainerChange(data);
@@ -72,6 +99,8 @@ export const checkCommand = new Command()
       level: maintainerChange.level,
       message: maintainerChange.message,
     };
+
+    spinner.succeed("The check has been completed.");
 
     // --- SCORES ---
     const riskScore = calculateRiskScore([
@@ -121,4 +150,6 @@ export const checkCommand = new Command()
 
     console.log(chalk.bold(`Overall ${chalk.rgb(183, 85, 253)("Health")} Score:`));
     console.log("  " + renderBar(healthScore) + "\n");
+
+    process.exit(1);
   });
