@@ -180,7 +180,7 @@ export const checkCommand = new Command()
     console.log(
       chalk.bold(`Overall ${chalk.rgb(183, 85, 253)("Health")} Score:`),
     );
-    console.log("  " + renderBar(healthScore) + "\n");
+    console.log("  " + renderBar(healthScore, `(${183}, ${85}, ${253})`) + "\n");
 
     process.exit(1);
   });
