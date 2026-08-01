@@ -20,7 +20,15 @@ export const checkCommand = new Command()
   .argument("[package]", "The package to check")
   .action(async (pkg) => {
     // Ask for package if missing
-    if (!pkg) pkg = await askForPackageName("Which package should be checked?");
+    if (!pkg) {
+      console.log(
+        chalk.yellow(
+          "You can also run this command directly as: ndm check <package>\n",
+        ),
+      );
+      
+      pkg = await askForPackageName("Which package should be checked?");
+    }
     pkg = pkg.trim();
 
     const spinner = ora(`Checking ${pkg}...`).start();
@@ -94,6 +102,8 @@ export const checkCommand = new Command()
     }
 
     console.log(`\nRisk Score: ${riskScore}/100\n`);
+    console.log(chalk.bold(`Overall ${chalk.redBright("Risk")} Score:`));
+    console.log("  " + renderBar(riskScore) + "\n");
 
     console.log("\n" + chalk.bold("=== PACKAGE HEALTH REPORT ===") + "\n");
 
@@ -109,6 +119,6 @@ export const checkCommand = new Command()
     console.log(chalk.bold("Community:"));
     console.log("  " + community.message + "\n");
 
-    console.log(chalk.bold("Overall Health Score:"));
+    console.log(chalk.bold(`Overall ${chalk.rgb(183, 85, 253)("Health")} Score:`));
     console.log("  " + renderBar(healthScore) + "\n");
   });
