@@ -65,7 +65,7 @@ To use Node Dependency Monitor, you need to have the following installed:
 - [ ] Make it easy for anyone to install
 - [ ] TEST
 
-See the [open issues](https://github.com/entenute/ndm/issues) for a full list of proposed features (and known issues).
+See the [open issues](https://github.com/ndm-cli/ndm/issues) for a full list of proposed features (and known issues).
 
 ## Contributing
 
