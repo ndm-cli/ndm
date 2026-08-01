@@ -16,9 +16,7 @@ export async function checkSnykVulns(pkg: string) {
 
   const html = await res.text();
 
-  // -------------------------------
   // 1) MALICIOUS PACKAGE DETECTION
-  // -------------------------------
   if (html.includes("Malicious Package")) {
     return {
       level: "malicious",
@@ -26,17 +24,15 @@ export async function checkSnykVulns(pkg: string) {
       vulns: ["MALICIOUS PACKAGE"],
       snykScore: 0,
       snykCategories: {
-        security: 0,
-        popularity: 0,
-        maintenance: 0,
-        community: 0,
+        security: "Malicious",
+        popularity: "Unknown",
+        maintenance: "Unknown",
+        community: "Unknown",
       },
     };
   }
 
-  // -------------------------------
   // 2) CVE VULNERABILITY DETECTION
-  // -------------------------------
   const vulnRegex = /<a href="\/vuln\/npm\/[^"]+">([^<]+)<\/a>/g;
   const vulns: string[] = [];
   let match;
@@ -45,32 +41,27 @@ export async function checkSnykVulns(pkg: string) {
     vulns.push(match[1]);
   }
 
-  // -------------------------------
-  // 3) HEALTH SCORE DETECTION
-  // -------------------------------
-  const scoreRegex = /Package Health Score.*?(\d{1,3})\/100/;
+  // 3) HEALTH SCORE DETECTION (numerisch)
+  const scoreRegex = /Package Health Score[^]*?(\d{1,3})\/100/;
   const scoreMatch = html.match(scoreRegex);
   const snykScore = scoreMatch ? parseInt(scoreMatch[1], 10) : null;
 
-  // -------------------------------
-  // 4) CATEGORY SCORES
-  // -------------------------------
-  function extractCategory(name: string) {
-    const regex = new RegExp(`${name}.*?(\\d{1,3})\\/100`);
+  // 4) CATEGORY LABELS (Strings)
+  function extractCategoryLabel(name: string) {
+    // z.B. "security\nNo known security issues"
+    const regex = new RegExp(`${name}\\s*([A-Za-z ]+)`, "i");
     const m = html.match(regex);
-    return m ? parseInt(m[1], 10) : null;
+    return m ? m[1].trim() : null;
   }
 
   const snykCategories = {
-    security: extractCategory("Security"),
-    popularity: extractCategory("Popularity"),
-    maintenance: extractCategory("Maintenance"),
-    community: extractCategory("Community"),
+    security: extractCategoryLabel("security"),
+    popularity: extractCategoryLabel("popularity"),
+    maintenance: extractCategoryLabel("maintenance"),
+    community: extractCategoryLabel("community"),
   };
 
-  // -------------------------------
   // 5) RESULT CLASSIFICATION
-  // -------------------------------
   if (vulns.length > 0) {
     return {
       level: "critical",
@@ -81,7 +72,6 @@ export async function checkSnykVulns(pkg: string) {
     };
   }
 
-  // No CVEs, no malware → OK
   return {
     level: "ok",
     message: chalk.green("No known Snyk vulnerabilities"),

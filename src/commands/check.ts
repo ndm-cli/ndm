@@ -134,18 +134,24 @@ export const checkCommand = new Command()
           chalk.cyan(`${security.snykScore}/100`),
       );
 
-      console.log(
-        chalk.gray("  Security:     ") + security.snykCategories.security,
-      );
-      console.log(
-        chalk.gray("  Popularity:   ") + security.snykCategories.popularity,
-      );
-      console.log(
-        chalk.gray("  Maintenance:  ") + security.snykCategories.maintenance,
-      );
-      console.log(
-        chalk.gray("  Community:    ") + security.snykCategories.community,
-      );
+      if (security.snykCategories) {
+        console.log(
+          chalk.gray("  Security:     ") +
+            (security.snykCategories.security ?? "n/a"),
+        );
+        console.log(
+          chalk.gray("  Popularity:   ") +
+            (security.snykCategories.popularity ?? "n/a"),
+        );
+        console.log(
+          chalk.gray("  Maintenance:  ") +
+            (security.snykCategories.maintenance ?? "n/a"),
+        );
+        console.log(
+          chalk.gray("  Community:    ") +
+            (security.snykCategories.community ?? "n/a"),
+        );
+      }
     }
 
     if (security.vulns.length > 0) {
