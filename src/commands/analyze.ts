@@ -15,9 +15,8 @@ export const analyzeCommand = new Command()
   .description("Analyze a Node package in a controlled environment")
   .argument("[package]", "The package to analyse")
   .action(async (pkg) => {
-    // -------------------------s
+
     // 1) PACKAGE INPUT
-    // -------------------------
     if (!pkg) {
       console.log(
         chalk.yellow(
@@ -25,15 +24,12 @@ export const analyzeCommand = new Command()
         ),
       );
 
-      pkg = await askForPackageName();
+      pkg = await askForPackageName("Which package should be analysed?");
     }
 
     pkg = pkg.trim();
 
-    // -------------------------
-    // 3) Exist Package?
-    // -------------------------
-
+    // 2) Exist Package?
     const result = await analyzePackage(pkg);
 
     const spinner = ora(`Preparing analysis for ${chalk.cyan(pkg)}...`).start();
@@ -66,9 +62,8 @@ export const analyzeCommand = new Command()
     spinner.color = "yellow";
     spinner.start();
 
-    // -------------------------
-    // 4) Python Bridge
-    // -------------------------
+
+    // 3) Python Bridge
     try {
       await runPythonStdin(pkg);
     } catch (error) {
@@ -79,9 +74,8 @@ export const analyzeCommand = new Command()
     spinner.succeed(chalk.green("Analysis via Python finished"));
   });
 
-// ------------------------------
+
 // Python: stdin method
-// ------------------------------
 async function runPythonStdin(pkg: string) {
   return new Promise<void>((resolve, reject) => {
     const scriptPath = path.join(__dirname, "../../python/stdin_tool.py");

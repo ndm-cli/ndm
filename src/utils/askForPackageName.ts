@@ -4,13 +4,13 @@ import inquirer from "inquirer";
 // Interactive input
 // ------------------------------
 
-export async function askForPackageName(): Promise<string> {
+export async function askForPackageName(question: string): Promise<string> {
   const answer = await inquirer.prompt([
     {
       type: "input",
       name: "package",
       prefix: chalk.cyan("prefix"),
-      message: chalk.blueBright("Which package should be analysed?\n"),
+      message: chalk.blueBright(`${question} \n`),
       transformer: (value: string) => chalk.yellow(value),
       validate: async (value: string) => {
         const pkg = value.trim();
