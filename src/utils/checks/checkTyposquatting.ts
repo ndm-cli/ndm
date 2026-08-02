@@ -7,6 +7,7 @@ const COMMON_PACKAGES = [
   "axios", "redux", "vite", "babel", "ts-node"
 ];
 
+// --- Levenshtein ---
 function levenshtein(a: string, b: string): number {
   const matrix: number[][] = [];
   const alen = a.length;
@@ -29,10 +30,34 @@ function levenshtein(a: string, b: string): number {
   return matrix[alen][blen];
 }
 
+// --- Normalize package name ---
+function normalizeName(pkg: string): string {
+  pkg = pkg.toLowerCase();
+
+  // Remove scope
+  if (pkg.startsWith("@")) {
+    pkg = pkg.split("/")[1] || pkg;
+  }
+
+  // Split by hyphens
+  const parts = pkg.split("-");
+
+  // If first part matches a known package, return it
+  if (COMMON_PACKAGES.includes(parts[0])) {
+    return parts[0];
+  }
+
+  // Otherwise return full name
+  return pkg;
+}
+
 export function checkTyposquatting(pkg: string, popularityDownloads: number) {
-  const suspicious = COMMON_PACKAGES.filter(
-    (name) => levenshtein(name, pkg) === 1
-  );
+  const normalized = normalizeName(pkg);
+
+  const suspicious = COMMON_PACKAGES.filter((name) => {
+    const dist = levenshtein(name, normalized);
+    return dist > 0 && dist <= 2; // allow small typo distance
+  });
 
   if (suspicious.length === 0) {
     return {
