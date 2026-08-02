@@ -212,10 +212,10 @@ export const checkCommand = new Command()
       console.log("  " + packageSize.message + "\n");
 
       console.log(
-        chalk.bold(`Overall ${chalk.rgb(183, 85, 253)("Health")} Score:`),
+        chalk.bold(`Overall ${chalk.green("Health")} Score:`),
       );
       console.log(
-        "  " + renderBar(healthScore, `(${183}, ${85}, ${253})`) + "\n",
+        "  " + renderBar(healthScore, "green") + "\n",
       );
 
       spinner.succeed("ndm check finished");
