@@ -2,18 +2,24 @@ import { input } from "@inquirer/prompts";
 import chalk from "chalk";
 
 export async function askForPackageName(question: string): Promise<string> {
-  const pkg = await input({
-    message: chalk.blueBright(`${question}\n`),
-    validate: async (value) => {
-      const name = value.trim();
-      if (!name) return chalk.red("Please enter a valid package name.");
+  while (true) {
+    const pkg = (await input({
+      message: chalk.blueBright(`${question} \n`),
+      transformer: (value) => chalk.yellow(value),
+      validate: (value) => {
+        if (!value.trim()) {
+          return "Please enter a valid package name.";
+        }
+        return true;
+      },
+    })).trim();
 
-      const res = await fetch(`https://registry.npmjs.org/${name}`);
-      if (!res.ok) return chalk.red("Package not found on npm.");
+    const res = await fetch(`https://registry.npmjs.org/${pkg}`);
 
-      return true;
-    },
-  });
+    if (res.ok) {
+      return pkg;
+    }
 
-  return pkg.trim();
+    console.log(chalk.red("Package not found on npm.\n"));
+  }
 }
