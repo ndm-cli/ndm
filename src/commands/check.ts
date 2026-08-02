@@ -224,5 +224,5 @@ export const checkCommand = new Command()
       console.error(chalk.red(`Error Message: ${error}`));
       process.exit(1);
     }
-    process.exit(1);
+    process.exit(0);
   });
