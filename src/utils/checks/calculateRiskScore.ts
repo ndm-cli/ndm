@@ -16,6 +16,11 @@ export function calculateRiskScore(checks: any[]) {
       if (c.total > 80) score += 20;
       else if (c.total > 40) score += 10;
     }
+    if (c.target) {
+      // typosquatting detected
+      if (c.level === "critical") score += 35;
+      if (c.level === "warning") score += 15;
+    }
 
     // Extra nuance: package size
     if (typeof c.size === "number") {

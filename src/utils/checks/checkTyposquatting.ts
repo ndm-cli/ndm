@@ -1,30 +1,19 @@
+import chalk from "chalk";
+
 const COMMON_PACKAGES = [
-  "react",
-  "react-dom",
-  "lodash",
-  "express",
-  "vue",
-  "angular",
-  "next",
-  "rxjs",
-  "typescript",
-  "webpack",
-  "eslint",
-  "jest",
+  "react", "react-dom", "lodash", "express", "vue", "angular",
+  "next", "rxjs", "typescript", "webpack", "eslint", "jest",
+  "tailwindcss", "prettier", "moment", "chalk", "commander",
+  "axios", "redux", "vite", "babel", "ts-node"
 ];
 
 function levenshtein(a: string, b: string): number {
   const matrix: number[][] = [];
-
   const alen = a.length;
   const blen = b.length;
 
-  for (let i = 0; i <= alen; i++) {
-    matrix[i] = [i];
-  }
-  for (let j = 0; j <= blen; j++) {
-    matrix[0][j] = j;
-  }
+  for (let i = 0; i <= alen; i++) matrix[i] = [i];
+  for (let j = 0; j <= blen; j++) matrix[0][j] = j;
 
   for (let i = 1; i <= alen; i++) {
     for (let j = 1; j <= blen; j++) {
@@ -32,7 +21,7 @@ function levenshtein(a: string, b: string): number {
       matrix[i][j] = Math.min(
         matrix[i - 1][j] + 1,
         matrix[i][j - 1] + 1,
-        matrix[i - 1][j - 1] + cost,
+        matrix[i - 1][j - 1] + cost
       );
     }
   }
@@ -40,20 +29,47 @@ function levenshtein(a: string, b: string): number {
   return matrix[alen][blen];
 }
 
-export function checkTyposquatting(pkg: string) {
+export function checkTyposquatting(pkg: string, popularityDownloads: number) {
   const suspicious = COMMON_PACKAGES.filter(
-    (name) => levenshtein(name, pkg) === 1,
+    (name) => levenshtein(name, pkg) === 1
   );
 
-  if (suspicious.length > 0) {
+  if (suspicious.length === 0) {
+    return {
+      level: "ok",
+      message: chalk.green("No typosquatting detected."),
+      target: null,
+    };
+  }
+
+  const target = suspicious[0];
+
+  // --- Popularity-based risk ---
+  if (popularityDownloads > 500_000) {
+    return {
+      level: "ok",
+      message: chalk.green(
+        `Name is similar to '${target}', but popularity is high (${popularityDownloads.toLocaleString()} downloads).`
+      ),
+      target,
+    };
+  }
+
+  if (popularityDownloads > 50_000) {
     return {
       level: "warning",
-      message: `Package name is very similar to '${suspicious[0]}' — possible typosquatting.`,
+      message: chalk.yellow(
+        `Name is similar to '${target}' — possible typosquatting. Popularity is moderate (${popularityDownloads.toLocaleString()} downloads).`
+      ),
+      target,
     };
   }
 
   return {
-    level: "ok",
-    message: "Package name does not look like a typo of a popular library.",
+    level: "critical",
+    message: chalk.redBright(
+      `Name is similar to '${target}' — HIGH RISK of typosquatting. Very low popularity (${popularityDownloads.toLocaleString()} downloads).`
+    ),
+    target,
   };
 }

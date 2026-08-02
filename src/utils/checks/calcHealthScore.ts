@@ -22,6 +22,7 @@ export function calcHealthScore(checks: any) {
   // Typosquatting
   if (checks.typosquatting?.level === "ok") score += 5;
   if (checks.typosquatting?.level === "warning") score -= 10;
+  if (checks.typosquatting?.level === "critical") score -= 25;
 
   // Install scripts
   if (checks.installScripts?.level === "ok") score += 5;

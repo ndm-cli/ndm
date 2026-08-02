@@ -100,7 +100,7 @@ export const checkCommand = new Command()
       const latestMeta = latestVersion ? data.versions?.[latestVersion] : null;
 
       spinner.text = "Checking 'Typosquatting' ...";
-      const typosquatting = checkTyposquatting(pkg);
+      const typosquatting = checkTyposquatting(pkg, popularity.downloads);
 
       spinner.text = "Checking 'Install Scripts' ...";
       const installScripts = checkInstallScripts(latestMeta);
