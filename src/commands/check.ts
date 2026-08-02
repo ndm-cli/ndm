@@ -70,137 +70,122 @@ export const checkCommand = new Command()
     spinner.succeed("Package found");
 
     // --- RUN CHECKS ---
-    
-    try{
-    spinner.start("Getting 'RepoAge' ...");
-    const repoAge = checkRepoAge(data.time?.created);
 
-    spinner.text = "Getting 'LastUpdate' ...";
-    const lastUpdate = checkLastUpdate(data.time?.modified);
+    try {
+      spinner.start("Getting 'RepoAge' ...");
+      const repoAge = checkRepoAge(data.time?.created);
 
-    spinner.text = "Getting 'MaintainerChanges' ...";
-    const maintainerChangeRaw = checkMaintainerChange(data);
-    
+      spinner.text = "Getting 'LastUpdate' ...";
+      const lastUpdate = checkLastUpdate(data.time?.modified);
 
-    // Fallback, falls null
-    const maintainerChange = maintainerChangeRaw ?? {
-      level: "ok",
-      message: chalk.green(
-        "Maintainer data unavailable or insufficient versions",
-      ),
-    };
+      spinner.text = "Getting 'MaintainerChanges' ...";
+      const maintainerChangeRaw = checkMaintainerChange(data);
 
-    spinner.text = "Getting 'Security Information' from Snyk ...";
-    const security = await checkSnykVulns(pkg);
+      // Fallback, falls null
+      const maintainerChange = maintainerChangeRaw ?? {
+        level: "ok",
+        message: chalk.green(
+          "Maintainer data unavailable or insufficient versions",
+        ),
+      };
 
-    spinner.text = "Getting 'Popularity' ...";
-    const popularity = await checkPopularity(pkg);
+      spinner.text = "Getting 'Security Information' from Snyk ...";
+      const security = await checkSnykVulns(pkg);
 
-    spinner.succeed("Got all the needed information");
+      spinner.text = "Getting 'Popularity' ...";
+      const popularity = await checkPopularity(pkg);
 
-    spinner.start("Checking the Data for suspicious patterns ...");
+      spinner.succeed("Got all the needed information");
 
-    // Maintenance = combination of repoAge + lastUpdate
-    const maintenance = {
-      level:
-        repoAge?.level === "warning" || lastUpdate?.level === "warning"
-          ? "warning"
-          : "ok",
-      message: `${repoAge?.message}\n  ${lastUpdate?.message}`,
-    };
+      spinner.start("Checking the Data for suspicious patterns ...");
 
-    // Community = maintainer stability
-    const community = {
-      level: maintainerChange.level,
-      message: maintainerChange.message,
-    };
+      // Maintenance = combination of repoAge + lastUpdate
+      const maintenance = {
+        level:
+          repoAge?.level === "warning" || lastUpdate?.level === "warning"
+            ? "warning"
+            : "ok",
+        message: `${repoAge?.message}\n  ${lastUpdate?.message}`,
+      };
 
-    spinner.succeed("The check has been completed.");
-    spinner.start("generating output");
+      // Community = maintainer stability
+      const community = {
+        level: maintainerChange.level,
+        message: maintainerChange.message,
+      };
 
-    // --- SCORES ---
-    const riskScore = calculateRiskScore([
-      repoAge,
-      lastUpdate,
-      maintainerChange,
-      security,
-    ]);
+      spinner.succeed("The check has been completed.");
+      spinner.start("generating output");
 
-    const healthScore = calcHealthScore({
-      security,
-      popularity,
-      maintenance,
-      community,
-    });
+      // --- SCORES ---
+      const riskScore = calculateRiskScore([
+        repoAge,
+        lastUpdate,
+        maintainerChange,
+        security,
+      ]);
 
-    // --- OUTPUT ---
-    console.log("\n" + chalk.bold("=== SECURITY REPORT ===") + "\n");
+      const healthScore = calcHealthScore({
+        security,
+        popularity,
+        maintenance,
+        community,
+      });
 
-    console.log(repoAge?.message);
-    console.log(lastUpdate?.message);
-    console.log(maintainerChange?.message);
-    console.log(security?.message);
+      // --- OUTPUT ---
+      console.log("\n" + chalk.bold("=== SECURITY REPORT ===") + "\n");
 
-    if (security.snykScore !== null) {
-      console.log(
-        chalk.bold(`Snyk Health Score:`) +
-          " " +
-          chalk.cyan(`${security.snykScore}/100`),
-      );
+      console.log(repoAge?.message);
+      console.log(lastUpdate?.message);
+      console.log(maintainerChange?.message);
+      console.log(security?.message);
 
-      if (security.snykCategories) {
+      if (security.snykScore !== null) {
         console.log(
-          chalk.gray("  Security:     ") +
-            (security.snykCategories.security ?? "n/a"),
-        );
-        console.log(
-          chalk.gray("  Popularity:   ") +
-            (security.snykCategories.popularity ?? "n/a"),
-        );
-        console.log(
-          chalk.gray("  Maintenance:  ") +
-            (security.snykCategories.maintenance ?? "n/a"),
-        );
-        console.log(
-          chalk.gray("  Community:    ") +
-            (security.snykCategories.community ?? "n/a"),
+          chalk.bold(`Snyk Health Score:`) +
+            " " +
+            chalk.cyan(`${security.snykScore}/100 \n`),
         );
       }
+      
+      console.log(`For more information visit:`);
+      console.log(`  ${security.moreInfo}`);
+
+      if (security.vulns.length > 0) {
+        console.log(chalk.red("Known vulnerabilities:"));
+        security.vulns.forEach((v: string) => console.log(" - " + v));
+      }
+
+      console.log(`\nRisk Score: ${riskScore}/100\n`);
+      console.log(chalk.bold(`Overall ${chalk.redBright("Risk")} Score:`));
+      console.log("  " + renderBar(riskScore, "red") + "\n");
+
+      console.log("\n" + chalk.bold("=== PACKAGE HEALTH REPORT ===") + "\n");
+
+      console.log(chalk.bold("Security:"));
+      console.log("  " + security.message + "\n");
+
+      console.log(chalk.bold("Popularity:"));
+      console.log("  " + popularity.message + "\n");
+
+      console.log(chalk.bold("Maintenance:"));
+      console.log("  " + maintenance.message + "\n");
+
+      console.log(chalk.bold("Community:"));
+      console.log("  " + community.message + "\n");
+
+      console.log(
+        chalk.bold(`Overall ${chalk.rgb(183, 85, 253)("Health")} Score:`),
+      );
+      console.log(
+        "  " + renderBar(healthScore, `(${183}, ${85}, ${253})`) + "\n",
+      );
+
+      spinner.succeed("ndm check finished");
+    } catch (error) {
+      spinner.fail("Something went wrong :(");
+      console.error(chalk.red(`Error Message: ${error}`));
+      process.exit(1);
     }
-
-    if (security.vulns.length > 0) {
-      console.log(chalk.red("Known vulnerabilities:"));
-      security.vulns.forEach((v: string) => console.log(" - " + v));
-    }
-
-    console.log(`\nRisk Score: ${riskScore}/100\n`);
-    console.log(chalk.bold(`Overall ${chalk.redBright("Risk")} Score:`));
-    console.log("  " + renderBar(riskScore, "red") + "\n");
-
-    console.log("\n" + chalk.bold("=== PACKAGE HEALTH REPORT ===") + "\n");
-
-    console.log(chalk.bold("Security:"));
-    console.log("  " + security.message + "\n");
-
-    console.log(chalk.bold("Popularity:"));
-    console.log("  " + popularity.message + "\n");
-
-    console.log(chalk.bold("Maintenance:"));
-    console.log("  " + maintenance.message + "\n");
-
-    console.log(chalk.bold("Community:"));
-    console.log("  " + community.message + "\n");
-
-    console.log(
-      chalk.bold(`Overall ${chalk.rgb(183, 85, 253)("Health")} Score:`),
-    );
-    console.log("  " + renderBar(healthScore, `(${183}, ${85}, ${253})`) + "\n");
-
-    spinner.succeed("ndm check finished");
-  }catch(error){
-    spinner.fail("Something went wrong :(")
-    console.error(chalk.red(`Error Message: ${error}`));
-    process.exit(1);
-  }
     process.exit(1);
   });
