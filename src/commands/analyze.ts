@@ -9,18 +9,20 @@ import path from "path";
 //Functions:
 import { analyzePackage } from "../utils/existsPackage";
 import { askForPackageName } from "../utils/askForPackageName";
+import { askForPackageVersion } from "../utils/askForPackageVersion";
 
 export const analyzeCommand = new Command()
   .name("analyze")
   .description("Analyze a Node package in a controlled environment")
   .argument("[package]", "The package to analyse")
-  .action(async (pkg) => {
+  .argument("[version]", "The version to analyse")
+  .action(async (pkg, version) => {
 
     // 1) PACKAGE INPUT
     if (!pkg) {
       console.log(
         chalk.yellow(
-          "You can also run this command directly as: ndm analyze <package>\n",
+          "You can also run this command directly as: ndm analyze <package> <version>\n",
         ),
       );
 
@@ -29,8 +31,17 @@ export const analyzeCommand = new Command()
 
     pkg = pkg.trim();
 
+    // 2) VERSION INPUT
+    let selectedVersion = version?.trim();
+
+    if (!selectedVersion) {
+      selectedVersion = await askForPackageVersion(pkg);
+    }
+
+    pkg = pkg.trim();
+
     // 2) Exist Package?
-    const result = await analyzePackage(pkg);
+    const result = await analyzePackage(pkg, selectedVersion);
 
     const spinner = ora(`Preparing analysis for ${chalk.cyan(pkg)}...`).start();
     if (!result) {
@@ -62,7 +73,6 @@ export const analyzeCommand = new Command()
     spinner.color = "yellow";
     spinner.start();
 
-
     // 3) Python Bridge
     try {
       await runPythonStdin(pkg);
@@ -74,7 +84,6 @@ export const analyzeCommand = new Command()
     spinner.succeed(chalk.green("Analysis via Python finished"));
     process.exit(0);
   });
-
 
 // Python: stdin method
 async function runPythonStdin(pkg: string) {
@@ -101,5 +110,3 @@ async function runPythonStdin(pkg: string) {
     python.on("error", reject);
   });
 }
-
-

@@ -1,28 +1,19 @@
+import { input } from "@inquirer/prompts";
 import chalk from "chalk";
-import inquirer from "inquirer";
-// ------------------------------
-// Interactive input
-// ------------------------------
 
 export async function askForPackageName(question: string): Promise<string> {
-  const answer = await inquirer.prompt([
-    {
-      type: "input",
-      name: "package",
-      prefix: chalk.cyan("prefix"),
-      message: chalk.blueBright(`${question} \n`),
-      transformer: (value: string) => chalk.yellow(value),
-      validate: async (value: string) => {
-        const pkg = value.trim();
-        if (!pkg) return chalk.red("Please enter a valid package name.");
+  const pkg = await input({
+    message: chalk.blueBright(`${question}\n`),
+    validate: async (value) => {
+      const name = value.trim();
+      if (!name) return chalk.red("Please enter a valid package name.");
 
-        const res = await fetch(`https://registry.npmjs.org/${pkg}`);
-        if (!res.ok) return chalk.red("Package not found on npm.");
+      const res = await fetch(`https://registry.npmjs.org/${name}`);
+      if (!res.ok) return chalk.red("Package not found on npm.");
 
-        return true;
-      },
+      return true;
     },
-  ]);
+  });
 
-  return answer.package.trim();
+  return pkg.trim();
 }
