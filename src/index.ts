@@ -10,7 +10,7 @@ async function main() {
 
   program
     .name("ndm")
-    .description("NDM CLI Tool – Node Dependencie Monitor -understand how packages work.")
+    .description("NDM CLI Tool – Node Dependency Monitor -understand how packages work.")
     .version("0.1.0");
 
   //Register of Commands:
