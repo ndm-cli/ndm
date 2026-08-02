@@ -13,6 +13,8 @@ import { checkRepoAge } from "../utils/checks/checkRepoAge";
 import { checkSnykVulns } from "../utils/checks/checkSnykVulns";
 import { calculateRiskScore } from "../utils/checks/calculateRiskScore";
 
+import { checkVersionVulns } from "../utils/checks/checkVersionVulns";
+
 import { checkPopularity } from "../utils/checks/checkPopularity";
 import { calcHealthScore } from "../utils/checks/calcHealthScore";
 import { renderBar } from "../utils/checks/renderBar";
@@ -81,12 +83,14 @@ export const checkCommand = new Command()
 
     const data = await res.json();
 
-const selectedMeta = data.versions?.[selectedVersion];
+    const selectedMeta = data.versions?.[selectedVersion];
 
-if (!selectedMeta) {
-  spinner.fail(chalk.red(`Version '${selectedVersion}' not found for ${pkg}.`));
-  process.exit(1);
-}
+    if (!selectedMeta) {
+      spinner.fail(
+        chalk.red(`Version '${selectedVersion}' not found for ${pkg}.`),
+      );
+      process.exit(1);
+    }
 
     spinner.succeed("Package found");
 
@@ -109,6 +113,9 @@ if (!selectedMeta) {
 
       spinner.text = "Getting 'Security Information' from Snyk ...";
       const security = await checkSnykVulns(pkg);
+
+      spinner.text = "Getting 'Security Information' from npmjs.org ...";
+      const versionSecurity = await checkVersionVulns(pkg, selectedVersion);
 
       spinner.text = "Getting 'Popularity' ...";
       const popularity = await checkPopularity(pkg, selectedVersion);
@@ -150,6 +157,7 @@ if (!selectedMeta) {
         lastUpdate,
         maintainerChange,
         security,
+        versionSecurity,
         dependencyRisk,
         packageSize,
         installScripts,
@@ -158,6 +166,7 @@ if (!selectedMeta) {
 
       const healthScore = calcHealthScore({
         security,
+        versionSecurity,
         popularity,
         maintenance,
         community,
@@ -190,6 +199,13 @@ if (!selectedMeta) {
 
       console.log(`For more information visit:`);
       console.log(`  ${security.moreInfo}\n`);
+
+      console.log(versionSecurity.message);
+
+      if (versionSecurity.vulns.length > 0) {
+        console.log(chalk.red("Version-specific vulnerabilities:"));
+        versionSecurity.vulns.forEach((v: any) => console.log(" - " + v.title));
+      }
 
       console.log(typosquatting.message);
       console.log(installScripts.message);
