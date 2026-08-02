@@ -1,5 +1,6 @@
 import { Command } from "commander";
 import chalk from "chalk";
+import figlet from "figlet";
 import { printBanner } from "../utils/banner";
 
 export const infoCommand = new Command()
@@ -19,6 +20,12 @@ export const infoCommand = new Command()
         "Use NDM to understand how a Node package actually behaves at runtime. \n",
       ),
     );
+    
+    console.log("\n" + chalk.cyan(figlet.textSync("THE MOST IMPROTAND COMMANDS OF NDM", {
+            horizontalLayout: "default",
+          })) + "\n");
+
+    console.log("\n" + chalk.bold.rgb(183, 85, 253)("=== NDM CHECK COMMAND ===") + "\n");
 
     console.log(
       chalk.white(

@@ -29,7 +29,7 @@ export const checkCommand = new Command()
     if (!pkg) {
       console.log(
         chalk.yellow(
-          "You can also run this command directly as: ndm check <package>\n",
+          `You can also run this command directly as: ${chalk.rgb(183, 85, 253)("ndm check <package>")}"\n`,
         ),
       );
 
@@ -153,7 +153,7 @@ export const checkCommand = new Command()
         packageSize,
       });
 
-      console.log("\n" + chalk.bold("=== SECURITY REPORT ===") + "\n");
+      console.log("\n" + chalk.bold.rgb(183, 85, 253)("=== SECURITY REPORT ===") + "\n");
 
       console.log(repoAge?.message);
       console.log(lastUpdate?.message);
@@ -218,7 +218,7 @@ export const checkCommand = new Command()
         "  " + renderBar(healthScore, "green") + "\n",
       );
 
-      spinner.succeed("ndm check finished");
+      spinner.succeed(chalk.rgb(183, 85, 253)("ndm check finished"));
     } catch (error) {
       spinner.fail("Something went wrong :(");
       console.error(chalk.red(`Error Message: ${error}`));
