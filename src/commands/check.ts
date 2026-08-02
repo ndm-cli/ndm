@@ -118,7 +118,7 @@ export const checkCommand = new Command()
       const versionSecurity = await checkVersionVulns(pkg, selectedVersion);
 
       spinner.text = "Getting 'Popularity' ...";
-      const popularity = await checkPopularity(pkg, selectedVersion);
+      const popularity = await checkPopularity(pkg);
 
       spinner.text = "Checking 'Typosquatting' ...";
       const typosquatting = checkTyposquatting(pkg, popularity.downloads);

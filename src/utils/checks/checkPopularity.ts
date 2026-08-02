@@ -1,15 +1,15 @@
 import chalk from "chalk";
 
-export async function checkPopularity(pkg: string, version: string) {
+export async function checkPopularity(pkg: string) {
   try {
     const res = await fetch(
-      `https://api.npmjs.org/downloads/point/last-month/${pkg}/${version}`
+      `https://api.npmjs.org/downloads/point/last-month/${pkg}`
     );
 
     if (!res.ok) {
       return {
         level: "unknown",
-        message: chalk.gray("Could not fetch version-specific popularity data"),
+        message: chalk.gray("Could not fetch popularity data"),
         downloads: 0,
       };
     }
@@ -19,23 +19,23 @@ export async function checkPopularity(pkg: string, version: string) {
 
     let level = "ok";
     let message = chalk.green(
-      `Downloads last month for ${pkg}@${version}: ${downloads.toLocaleString()}`
+      `Downloads last month: ${downloads.toLocaleString()}`
     );
 
-    if (downloads > 1_000_000) {
+    if (downloads > 5_000_000) {
       level = "excellent";
       message = chalk.cyanBright(
-        `Highly used version (${downloads.toLocaleString()} downloads)`
+        `Key ecosystem project (${downloads.toLocaleString()} downloads)`
       );
-    } else if (downloads > 100_000) {
+    } else if (downloads > 500_000) {
       level = "good";
       message = chalk.green(
-        `Popular version (${downloads.toLocaleString()} downloads)`
+        `Popular package (${downloads.toLocaleString()} downloads)`
       );
-    } else if (downloads < 5_000) {
+    } else if (downloads < 10_000) {
       level = "warning";
       message = chalk.yellow(
-        `Low usage (${downloads.toLocaleString()} downloads)`
+        `Low popularity (${downloads.toLocaleString()} downloads)`
       );
     }
 
@@ -43,7 +43,7 @@ export async function checkPopularity(pkg: string, version: string) {
   } catch {
     return {
       level: "unknown",
-      message: chalk.gray("Could not fetch version-specific popularity data"),
+      message: chalk.gray("Could not fetch popularity data"),
       downloads: 0,
     };
   }
