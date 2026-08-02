@@ -16,12 +16,16 @@ import { checkPopularity } from "../utils/checks/checkPopularity";
 import { calcHealthScore } from "../utils/checks/calcHealthScore";
 import { renderBar } from "../utils/checks/renderBar";
 
+import { checkTyposquatting } from "../utils/checks/checkTyposquatting";
+import { checkInstallScripts } from "../utils/checks/checkInstallScripts";
+import { checkDependencyRisk } from "../utils/checks/checkDependencyRisk";
+import { checkPackageSize } from "../utils/checks/checkPackageSize";
+
 export const checkCommand = new Command()
   .name("check")
   .description("The package is checked for any suspicious data.")
   .argument("[package]", "The package to check")
   .action(async (pkg) => {
-    // Ask for package if missing
     if (!pkg) {
       console.log(
         chalk.yellow(
@@ -69,8 +73,6 @@ export const checkCommand = new Command()
     const data = await res.json();
     spinner.succeed("Package found");
 
-    // --- RUN CHECKS ---
-
     try {
       spinner.start("Getting 'RepoAge' ...");
       const repoAge = checkRepoAge(data.time?.created);
@@ -81,7 +83,6 @@ export const checkCommand = new Command()
       spinner.text = "Getting 'MaintainerChanges' ...";
       const maintainerChangeRaw = checkMaintainerChange(data);
 
-      // Fallback, falls null
       const maintainerChange = maintainerChangeRaw ?? {
         level: "ok",
         message: chalk.green(
@@ -95,11 +96,25 @@ export const checkCommand = new Command()
       spinner.text = "Getting 'Popularity' ...";
       const popularity = await checkPopularity(pkg);
 
+      const latestVersion = data["dist-tags"]?.latest;
+      const latestMeta = latestVersion ? data.versions?.[latestVersion] : null;
+
+      spinner.text = "Checking 'Typosquatting' ...";
+      const typosquatting = checkTyposquatting(pkg);
+
+      spinner.text = "Checking 'Install Scripts' ...";
+      const installScripts = checkInstallScripts(latestMeta);
+
+      spinner.text = "Checking 'Dependency Risk' ...";
+      const dependencyRisk = checkDependencyRisk(latestMeta);
+
+      spinner.text = "Checking 'Package Size' ...";
+      const packageSize = checkPackageSize(latestMeta);
+
       spinner.succeed("Got all the needed information");
 
       spinner.start("Checking the Data for suspicious patterns ...");
 
-      // Maintenance = combination of repoAge + lastUpdate
       const maintenance = {
         level:
           repoAge?.level === "warning" || lastUpdate?.level === "warning"
@@ -108,7 +123,6 @@ export const checkCommand = new Command()
         message: `${repoAge?.message}\n  ${lastUpdate?.message}`,
       };
 
-      // Community = maintainer stability
       const community = {
         level: maintainerChange.level,
         message: maintainerChange.message,
@@ -117,12 +131,15 @@ export const checkCommand = new Command()
       spinner.succeed("The check has been completed.");
       spinner.start("generating output");
 
-      // --- SCORES ---
       const riskScore = calculateRiskScore([
         repoAge,
         lastUpdate,
         maintainerChange,
         security,
+        dependencyRisk,
+        packageSize,
+        installScripts,
+        typosquatting,
       ]);
 
       const healthScore = calcHealthScore({
@@ -130,9 +147,12 @@ export const checkCommand = new Command()
         popularity,
         maintenance,
         community,
+        typosquatting,
+        installScripts,
+        dependencyRisk,
+        packageSize,
       });
 
-      // --- OUTPUT ---
       console.log("\n" + chalk.bold("=== SECURITY REPORT ===") + "\n");
 
       console.log(repoAge?.message);
@@ -147,9 +167,14 @@ export const checkCommand = new Command()
             chalk.cyan(`${security.snykScore}/100 \n`),
         );
       }
-      
+
       console.log(`For more information visit:`);
-      console.log(`  ${security.moreInfo}`);
+      console.log(`  ${security.moreInfo}\n`);
+
+      console.log(typosquatting.message);
+      console.log(installScripts.message);
+      console.log(dependencyRisk.message);
+      console.log(packageSize.message);
 
       if (security.vulns.length > 0) {
         console.log(chalk.red("Known vulnerabilities:"));
@@ -173,6 +198,18 @@ export const checkCommand = new Command()
 
       console.log(chalk.bold("Community:"));
       console.log("  " + community.message + "\n");
+
+      console.log(chalk.bold("Typosquatting:"));
+      console.log("  " + typosquatting.message + "\n");
+
+      console.log(chalk.bold("Install Scripts:"));
+      console.log("  " + installScripts.message + "\n");
+
+      console.log(chalk.bold("Dependency Risk:"));
+      console.log("  " + dependencyRisk.message + "\n");
+
+      console.log(chalk.bold("Package Size:"));
+      console.log("  " + packageSize.message + "\n");
 
       console.log(
         chalk.bold(`Overall ${chalk.rgb(183, 85, 253)("Health")} Score:`),
