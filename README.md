@@ -92,3 +92,7 @@ Distributed under the LICENSE. See `LICENSE.txt` for more information.
 - [Readme template](https://github.com/othneildrew/Best-README-Template)
 
 - [Badges](https://github.com/Ileriayo/markdown-badges)
+
+- [Snyk Databse](https://security.snyk.io/)
+
+- [npmjs](https://www.npmjs.com/)
