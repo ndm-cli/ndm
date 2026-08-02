@@ -5,6 +5,7 @@ import { confirm } from "@inquirer/prompts";
 
 import { askForPackageName } from "../utils/askForPackageName";
 import { analyzePackage } from "../utils/existsPackage";
+import { askForPackageVersion } from "../utils/askForPackageVersion";
 
 import { checkLastUpdate } from "../utils/checks/checkLastUpdate";
 import { checkMaintainerChange } from "../utils/checks/checkMaintainerChange";
@@ -25,17 +26,25 @@ export const checkCommand = new Command()
   .name("check")
   .description("The package is checked for any suspicious data.")
   .argument("[package]", "The package to check")
-  .action(async (pkg) => {
+  .argument("[version]", "The version to check")
+  .action(async (pkg, version) => {
     if (!pkg) {
       console.log(
         chalk.yellow(
-          `You can also run this command directly as: ${chalk.rgb(183, 85, 253)("ndm check <package>")}"\n`,
+          `You can also run this command directly as: ${chalk.rgb(183, 85, 253)("ndm check <package> <version>")}"\n`,
         ),
       );
 
       pkg = await askForPackageName("Which package should be checked?");
     }
     pkg = pkg.trim();
+
+    // VERSION INPUT
+        let selectedVersion = version?.trim();
+    
+        if (!selectedVersion) {
+          selectedVersion = await askForPackageVersion(pkg);
+        }
 
     const result = await analyzePackage(pkg);
 

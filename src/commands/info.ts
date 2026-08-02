@@ -54,7 +54,7 @@ export const infoCommand = new Command()
 
     console.log(
       chalk.white(
-        `Use ${chalk.rgb(183, 85, 253)("ndm check <package>")} to quickly understand how trustworthy, stable and safe a dependency is before installing it.\n`,
+        `Use ${chalk.rgb(183, 85, 253)("ndm check <package> <version>")} to quickly understand how trustworthy, stable and safe a dependency is before installing it.\n`,
       ),
     );
   });
