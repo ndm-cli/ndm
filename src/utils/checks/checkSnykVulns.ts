@@ -1,7 +1,9 @@
 import chalk from "chalk";
 
 export async function checkSnykVulns(pkg: string) {
-  const url = `https://security.snyk.io/package/npm/${pkg}`;
+  const encoded = encodeURIComponent(pkg);
+
+  const url = `https://security.snyk.io/package/npm/${encoded}`;
   const res = await fetch(url);
 
   if (!res.ok) {
