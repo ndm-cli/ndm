@@ -5,12 +5,15 @@ import { confirm } from "@inquirer/prompts";
 
 import { askForPackageName } from "../utils/askForPackageName";
 import { analyzePackage } from "../utils/existsPackage";
+import { askForPackageVersion } from "../utils/askForPackageVersion";
 
 import { checkLastUpdate } from "../utils/checks/checkLastUpdate";
 import { checkMaintainerChange } from "../utils/checks/checkMaintainerChange";
 import { checkRepoAge } from "../utils/checks/checkRepoAge";
 import { checkSnykVulns } from "../utils/checks/checkSnykVulns";
 import { calculateRiskScore } from "../utils/checks/calculateRiskScore";
+
+import { checkVersionVulns } from "../utils/checks/checkVersionVulns";
 
 import { checkPopularity } from "../utils/checks/checkPopularity";
 import { calcHealthScore } from "../utils/checks/calcHealthScore";
@@ -25,11 +28,12 @@ export const checkCommand = new Command()
   .name("check")
   .description("The package is checked for any suspicious data.")
   .argument("[package]", "The package to check")
-  .action(async (pkg) => {
+  .argument("[version]", "The version to check")
+  .action(async (pkg, version) => {
     if (!pkg) {
       console.log(
         chalk.yellow(
-          `You can also run this command directly as: ${chalk.rgb(183, 85, 253)("ndm check <package>")}"\n`,
+          `You can also run this command directly as: ${chalk.rgb(183, 85, 253)("ndm check <package> <version>")}"\n`,
         ),
       );
 
@@ -37,7 +41,14 @@ export const checkCommand = new Command()
     }
     pkg = pkg.trim();
 
-    const result = await analyzePackage(pkg);
+    // VERSION INPUT
+    let selectedVersion = version?.trim();
+
+    if (!selectedVersion) {
+      selectedVersion = await askForPackageVersion(pkg);
+    }
+
+    const result = await analyzePackage(pkg, selectedVersion);
 
     const spinner = ora(`Preparing check for ${chalk.cyan(pkg)}...`).start();
     if (!result) {
@@ -71,6 +82,16 @@ export const checkCommand = new Command()
     }
 
     const data = await res.json();
+
+    const selectedMeta = data.versions?.[selectedVersion];
+
+    if (!selectedMeta) {
+      spinner.fail(
+        chalk.red(`Version '${selectedVersion}' not found for ${pkg}.`),
+      );
+      process.exit(1);
+    }
+
     spinner.succeed("Package found");
 
     try {
@@ -78,10 +99,10 @@ export const checkCommand = new Command()
       const repoAge = checkRepoAge(data.time?.created);
 
       spinner.text = "Getting 'LastUpdate' ...";
-      const lastUpdate = checkLastUpdate(data.time?.modified);
+      const lastUpdate = checkLastUpdate(data.time?.[selectedVersion]);
 
       spinner.text = "Getting 'MaintainerChanges' ...";
-      const maintainerChangeRaw = checkMaintainerChange(data);
+      const maintainerChangeRaw = checkMaintainerChange(data, selectedVersion);
 
       const maintainerChange = maintainerChangeRaw ?? {
         level: "ok",
@@ -93,23 +114,23 @@ export const checkCommand = new Command()
       spinner.text = "Getting 'Security Information' from Snyk ...";
       const security = await checkSnykVulns(pkg);
 
+      spinner.text = "Getting 'Security Information' from npmjs.org ...";
+      const versionSecurity = await checkVersionVulns(pkg, selectedVersion);
+
       spinner.text = "Getting 'Popularity' ...";
       const popularity = await checkPopularity(pkg);
-
-      const latestVersion = data["dist-tags"]?.latest;
-      const latestMeta = latestVersion ? data.versions?.[latestVersion] : null;
 
       spinner.text = "Checking 'Typosquatting' ...";
       const typosquatting = checkTyposquatting(pkg, popularity.downloads);
 
       spinner.text = "Checking 'Install Scripts' ...";
-      const installScripts = checkInstallScripts(latestMeta);
+      const installScripts = checkInstallScripts(selectedMeta);
 
       spinner.text = "Checking 'Dependency Risk' ...";
-      const dependencyRisk = checkDependencyRisk(latestMeta);
+      const dependencyRisk = checkDependencyRisk(selectedMeta);
 
       spinner.text = "Checking 'Package Size' ...";
-      const packageSize = checkPackageSize(latestMeta);
+      const packageSize = checkPackageSize(selectedMeta);
 
       spinner.succeed("Got all the needed information");
 
@@ -136,6 +157,7 @@ export const checkCommand = new Command()
         lastUpdate,
         maintainerChange,
         security,
+        versionSecurity,
         dependencyRisk,
         packageSize,
         installScripts,
@@ -144,6 +166,7 @@ export const checkCommand = new Command()
 
       const healthScore = calcHealthScore({
         security,
+        versionSecurity,
         popularity,
         maintenance,
         community,
@@ -153,7 +176,13 @@ export const checkCommand = new Command()
         packageSize,
       });
 
-      console.log("\n" + chalk.bold.rgb(183, 85, 253)("=== SECURITY REPORT ===") + "\n");
+      console.log(
+        chalk.bold.rgb(
+          183,
+          85,
+          253,
+        )(`=== SECURITY REPORT for ${pkg}@${selectedVersion} ===\n`),
+      );
 
       console.log(repoAge?.message);
       console.log(lastUpdate?.message);
@@ -170,6 +199,13 @@ export const checkCommand = new Command()
 
       console.log(`For more information visit:`);
       console.log(`  ${security.moreInfo}\n`);
+
+      console.log(versionSecurity.message);
+
+      if (versionSecurity.vulns.length > 0) {
+        console.log(chalk.red("Version-specific vulnerabilities:"));
+        versionSecurity.vulns.forEach((v: any) => console.log(" - " + v.title));
+      }
 
       console.log(typosquatting.message);
       console.log(installScripts.message);
@@ -211,12 +247,8 @@ export const checkCommand = new Command()
       console.log(chalk.bold("Package Size:"));
       console.log("  " + packageSize.message + "\n");
 
-      console.log(
-        chalk.bold(`Overall ${chalk.green("Health")} Score:`),
-      );
-      console.log(
-        "  " + renderBar(healthScore, "green") + "\n",
-      );
+      console.log(chalk.bold(`Overall ${chalk.green("Health")} Score:`));
+      console.log("  " + renderBar(healthScore, "green") + "\n");
 
       spinner.succeed(chalk.rgb(183, 85, 253)("ndm check finished"));
     } catch (error) {
