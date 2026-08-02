@@ -1,21 +1,31 @@
 import chalk from "chalk";
 
-export function checkLastUpdate(modified: string) {
-  if (!modified) return null;
-
-  const modifiedDate = new Date(modified);
-  const ageDays = (Date.now() - modifiedDate.getTime()) / (1000 * 60 * 60 * 24);
-
-  let level = "ok";
-  let message = chalk.green(`Last update: ${Math.floor(ageDays)} days ago`);
-
-  if (ageDays < 2) {
-    level = "critical";
-    message = chalk.redBright(`⚠ Updated less than 2 days ago`);
-  } else if (ageDays < 7) {
-    level = "warning";
-    message = chalk.yellow(`⚠ Updated less than 7 days ago`);
+export function checkLastUpdate(versionReleaseDate: string | undefined) {
+  if (!versionReleaseDate) {
+    return {
+      level: "unknown",
+      message: chalk.gray("Release date for this version unavailable"),
+    };
   }
 
-  return { level, message, ageDays };
+  const release = new Date(versionReleaseDate);
+  const now = new Date();
+  const diffDays = Math.floor((now.getTime() - release.getTime()) / (1000 * 60 * 60 * 24));
+
+  if (diffDays < 2) {
+    return {
+      level: "warning",
+      message: chalk.yellow(
+        `⚠ This version was released less than 2 days ago (${release.toISOString()})`
+      ),
+    };
+  }
+
+  return {
+    level: "ok",
+    message: chalk.green(
+      `Version released on ${release.toISOString()} (${diffDays} days ago)`
+    ),
+  };
 }
+
