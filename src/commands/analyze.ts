@@ -72,6 +72,7 @@ export const analyzeCommand = new Command()
       process.exit(1);
     }
     spinner.succeed(chalk.green("Analysis via Python finished"));
+    process.exit(0);
   });
 
 
@@ -95,7 +96,6 @@ async function runPythonStdin(pkg: string) {
     python.on("close", (code) => {
       console.log(chalk.gray(`Python process exited with code ${code}`));
       resolve();
-      process.exit(code);
     });
 
     python.on("error", reject);
