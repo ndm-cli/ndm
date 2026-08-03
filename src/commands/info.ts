@@ -21,7 +21,7 @@ export const infoCommand = new Command()
       ),
     );
 
-    console.log("\n" + chalk.cyan("THE MOST IMPROTAND COMMANDS OF NDM"), +"\n");
+    console.log("\n" + chalk.cyan("THE MOST IMPROTAND COMMANDS OF NDM"));
 
     console.log(
       "\n" + chalk.bold.rgb(72, 170, 2)("=== NDM ANALYZE ===") + "\n",
