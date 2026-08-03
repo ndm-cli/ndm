@@ -2,84 +2,191 @@ name: NDM Security Audit
 
 on:
   schedule:
-    - cron: "0 12 * * *"   
+    - cron: "30 14 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
-  security_audit:
+  security:
+    name: Security Audit
     runs-on: ubuntu-latest
 
     steps:
+
+      ############################################################
+      # Checkout
+      ############################################################
+
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      ############################################################
+      # Node
+      ############################################################
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: pnpm
+
+      ############################################################
+      # pnpm
+      ############################################################
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v3
+        uses: pnpm/action-setup@v4
         with:
           version: 9
+
+      ############################################################
+      # Install dependencies
+      ############################################################
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # -----------------------------
-      # NPM AUDIT
-      # -----------------------------
+      ############################################################
+      # jq
+      ############################################################
+
+      - name: Install jq
+        run: sudo apt-get update && sudo apt-get install -y jq
+
+      ############################################################
+      # npm audit
+      ############################################################
+
       - name: Run npm audit
         run: |
           npm audit --json > audit.json || true
 
-      - name: Check npm audit results
-        id: audit_check
+      - name: Check npm audit
+        id: npm_audit
+        shell: bash
         run: |
-          if grep -q '"severity":' audit.json; then
-            echo "npm_vulnerabilities=true" >> $GITHUB_OUTPUT
+
+          TOTAL=$(jq '.metadata.vulnerabilities.total' audit.json)
+
+          echo "total=$TOTAL"
+
+          if [ "$TOTAL" -gt 0 ]; then
+            echo "has_vulnerabilities=true" >> $GITHUB_OUTPUT
           else
-            echo "npm_vulnerabilities=false" >> $GITHUB_OUTPUT
+            echo "has_vulnerabilities=false" >> $GITHUB_OUTPUT
           fi
 
-      # -----------------------------
-      # OSV SCANNER
-      # -----------------------------
-      - name: Install OSV scanner
-        run: |
-          curl -L https://github.com/google/osv-scanner/releases/latest/download/osv-scanner-linux-amd64 -o osv
-          chmod +x osv
+      ############################################################
+      # Install official OSV Scanner
+      ############################################################
 
-      - name: Run OSV scanner
+      - name: Install OSV Scanner
         run: |
-          ./osv --json > osv.json || true
 
-      - name: Check OSV results
-        id: osv_check
+          curl -L \
+          https://github.com/google/osv-scanner/releases/latest/download/osv-scanner_linux_amd64 \
+          -o osv-scanner
+
+          chmod +x osv-scanner
+
+      ############################################################
+      # Run OSV Scanner
+      ############################################################
+
+      - name: Run OSV Scanner
         run: |
-          if grep -q '"vulns": 
+          ./osv-scanner --lockfile=pnpm-lock.yaml --format=json > osv.json || true
 
-            \[' osv.json; then
-            echo "osv_vulnerabilities=true" >> $GITHUB_OUTPUT
+      ############################################################
+      # Check OSV Report
+      ############################################################
+
+      - name: Check OSV Results
+        id: osv
+        shell: bash
+        run: |
+
+          COUNT=$(jq '.results | length' osv.json)
+
+          echo "count=$COUNT"
+
+          if [ "$COUNT" -gt 0 ]; then
+            echo "has_vulnerabilities=true" >> $GITHUB_OUTPUT
           else
-            echo "osv_vulnerabilities=false" >> $GITHUB_OUTPUT
+            echo "has_vulnerabilities=false" >> $GITHUB_OUTPUT
           fi
 
-      # -----------------------------
-      # ISSUE CREATION (combined)
-      # -----------------------------
-      - name: Create issue for vulnerabilities
-        if: |
-          steps.audit_check.outputs.npm_vulnerabilities == 'true' ||
-          steps.osv_check.outputs.osv_vulnerabilities == 'true'
-        uses: peter-evans/create-issue@v5
+      ############################################################
+      # Upload Reports
+      ############################################################
+
+      - name: Upload Security Reports
+        uses: actions/upload-artifact@v4
         with:
-          title: "Security Vulnerabilities Found"
-          body: |
-            Security vulnerabilities were detected in the latest automated audit.
+          name: security-reports
+          path: |
+            audit.json
+            osv.json
 
-            **npm audit:** ${{ steps.audit_check.outputs.npm_vulnerabilities }}
-            **OSV scanner:** ${{ steps.osv_check.outputs.osv_vulnerabilities }}
+      ############################################################
+      # Create Security Issue
+      ############################################################
 
-            Please review the attached audit.json and osv.json artifacts.
-          labels: security
+      - name: Create Security Issue
+        if: |
+          steps.npm_audit.outputs.has_vulnerabilities == 'true' ||
+          steps.osv.outputs.has_vulnerabilities == 'true'
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+
+            const label = "security";
+
+            const issues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              labels: label
+            });
+
+            if (issues.data.length === 0) {
+
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: "🔒 Security Vulnerabilities Detected",
+                body: `
+                    ## Automated Security Audit
+
+                    The scheduled security scan detected one or more vulnerabilities.
+
+                    ### Results
+
+                        | Scanner | Status |
+                        |---------|--------|
+                        | npm audit | ${{ steps.npm_audit.outputs.has_vulnerabilities }} |
+                        | OSV Scanner | ${{ steps.osv.outputs.has_vulnerabilities }} |
+
+                        Please review the uploaded workflow artifacts:
+
+                        - audit.json
+                        - osv.json
+
+                        Workflow:
+                        ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}
+
+                        ---
+                        Automatically generated by GitHub Actions.
+                    `,
+                labels: [label]
+              });
+
+            } else {
+
+              console.log("Security issue already exists.");
+
+            }
