@@ -2,7 +2,7 @@ name: NDM Security Audit
 
 on:
   schedule:
-    - cron: "30 14 * * *"
+    - cron: "35 15 * * *"
   workflow_dispatch:
 
 permissions:
