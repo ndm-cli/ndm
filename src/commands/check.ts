@@ -39,6 +39,19 @@ export const checkCommand = new Command()
 
       pkg = await askForPackageName("Which package should be checked?");
     }
+
+    // check if package exist:
+    try{
+    const answ = await fetch(`https://registry.npmjs.org/${pkg}`);
+
+    if(!answ.ok){
+      console.log(chalk.red(`Package '${pkg}' not found on npm.\n`));
+      pkg = await askForPackageName("Which package should be checked?");
+    }
+      
+    }catch(error){
+      console.log(chalk.redBright("An error has occurred"))
+    }
     pkg = pkg.trim();
 
     // VERSION INPUT
