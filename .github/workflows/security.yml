@@ -49,27 +49,25 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y jq
 
       ############################################################
-      # npm audit
+      # pnpm audit
       ############################################################
 
       - name: Run pnpm audit
         run: |
             pnpm audit --json > audit.json || true
 
-      - name: Check npm audit
+      - name: Check pnpm audit
         id: pnpm_audit
         shell: bash
         run: |
 
-          TOTAL=$(jq '.metadata.vulnerabilities.total' audit.json)
+          TOTAL=$(jq -r '.metadata.vulnerabilities.total // 0' audit.json)
 
-          echo "total=$TOTAL"
-
-          if [ "$TOTAL" -gt 0 ]; then
-            echo "has_vulnerabilities=true" >> $GITHUB_OUTPUT
-          else
-            echo "has_vulnerabilities=false" >> $GITHUB_OUTPUT
-          fi
+            if [[ "$TOTAL" =~ ^[0-9]+$ ]] && [ "$TOTAL" -gt 0 ]; then
+                echo "has_vulnerabilities=true" >> $GITHUB_OUTPUT
+            else
+                echo "has_vulnerabilities=false" >> $GITHUB_OUTPUT
+            fi  
 
       ############################################################
       # Install official OSV Scanner
@@ -101,15 +99,13 @@ jobs:
         shell: bash
         run: |
 
-          COUNT=$(jq '.results | length' osv.json)
+          COUNT=$(jq -r '.results | length // 0' osv.json)
 
-          echo "count=$COUNT"
-
-          if [ "$COUNT" -gt 0 ]; then
-            echo "has_vulnerabilities=true" >> $GITHUB_OUTPUT
-          else
-            echo "has_vulnerabilities=false" >> $GITHUB_OUTPUT
-          fi
+            if [[ "$COUNT" =~ ^[0-9]+$ ]] && [ "$COUNT" -gt 0 ]; then
+                echo "has_vulnerabilities=true" >> $GITHUB_OUTPUT
+            else
+                echo "has_vulnerabilities=false" >> $GITHUB_OUTPUT
+            fi
 
       ############################################################
       # Upload Reports
