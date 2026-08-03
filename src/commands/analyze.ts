@@ -3,9 +3,6 @@ import ora from "ora";
 import chalk from "chalk";
 import { confirm } from "@inquirer/prompts";
 
-import { spawn } from "child_process";
-import path from "path";
-
 //Functions:
 import { analyzePackage } from "../utils/existsPackage";
 import { askForPackageName } from "../utils/askForPackageName";
@@ -69,44 +66,24 @@ export const analyzeCommand = new Command()
       process.exit(1);
     }
 
-    spinner.text = "Analysing package via Python ...";
+    spinner.text = "Analysing package via the Server ...";
     spinner.color = "yellow";
     spinner.start();
 
-    // 3) Python Bridge
     try {
-      await runPythonStdin(pkg);
+      await getAnalysViaServer(pkg, version);
     } catch (error) {
-      spinner.fail("Analysis via Python failed!");
+      spinner.fail("Analysis via Server failed!");
       console.error(chalk.redBright(error));
       process.exit(1);
     }
-    spinner.succeed(chalk.green("Analysis via Python finished"));
+    spinner.succeed(chalk.green("Analysis via Server finished"));
     process.exit(0);
   });
 
 // Python: stdin method
-async function runPythonStdin(pkg: string) {
-  return new Promise<void>((resolve, reject) => {
-    const scriptPath = path.join(__dirname, "../../python/stdin_tool.py");
-    const python = spawn("python", [scriptPath]);
+async function getAnalysViaServer(pkg: string, version: string) {
 
-    python.stdin.write(pkg);
-    python.stdin.end();
-
-    python.stdout.on("data", (data) => {
-      console.log(chalk.green(`Python says: ${data.toString().trim()}`));
-    });
-
-    python.stderr.on("data", (data) => {
-      console.log(chalk.red(`Python error: ${data.toString().trim()}`));
-    });
-
-    python.on("close", (code) => {
-      console.log(chalk.gray(`Python process exited with code ${code}`));
-      resolve();
-    });
-
-    python.on("error", reject);
-  });
+  console.log(chalk.greenBright(`The Server will analyse in the future: package: ${chalk.cyan(`${pkg}`)} in version: ${chalk.cyan(`${version}`)}!`));
+  return;
 }
