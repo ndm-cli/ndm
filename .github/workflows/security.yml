@@ -1,0 +1,85 @@
+name: NDM Security Audit
+
+on:
+  schedule:
+    - cron: "0 12 * * *"   
+  workflow_dispatch:
+
+jobs:
+  security_audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # -----------------------------
+      # NPM AUDIT
+      # -----------------------------
+      - name: Run npm audit
+        run: |
+          npm audit --json > audit.json || true
+
+      - name: Check npm audit results
+        id: audit_check
+        run: |
+          if grep -q '"severity":' audit.json; then
+            echo "npm_vulnerabilities=true" >> $GITHUB_OUTPUT
+          else
+            echo "npm_vulnerabilities=false" >> $GITHUB_OUTPUT
+          fi
+
+      # -----------------------------
+      # OSV SCANNER
+      # -----------------------------
+      - name: Install OSV scanner
+        run: |
+          curl -L https://github.com/google/osv-scanner/releases/latest/download/osv-scanner-linux-amd64 -o osv
+          chmod +x osv
+
+      - name: Run OSV scanner
+        run: |
+          ./osv --json > osv.json || true
+
+      - name: Check OSV results
+        id: osv_check
+        run: |
+          if grep -q '"vulns": 
+
+            \[' osv.json; then
+            echo "osv_vulnerabilities=true" >> $GITHUB_OUTPUT
+          else
+            echo "osv_vulnerabilities=false" >> $GITHUB_OUTPUT
+          fi
+
+      # -----------------------------
+      # ISSUE CREATION (combined)
+      # -----------------------------
+      - name: Create issue for vulnerabilities
+        if: |
+          steps.audit_check.outputs.npm_vulnerabilities == 'true' ||
+          steps.osv_check.outputs.osv_vulnerabilities == 'true'
+        uses: peter-evans/create-issue@v5
+        with:
+          title: "Security Vulnerabilities Found"
+          body: |
+            Security vulnerabilities were detected in the latest automated audit.
+
+            **npm audit:** ${{ steps.audit_check.outputs.npm_vulnerabilities }}
+            **OSV scanner:** ${{ steps.osv_check.outputs.osv_vulnerabilities }}
+
+            Please review the attached audit.json and osv.json artifacts.
+          labels: security

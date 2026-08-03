@@ -1,0 +1,49 @@
+name: NDM CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build_lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: TypeScript compile check
+        run: pnpm build
+
+      - name: Lint (ESLint optional)
+        run: |
+          if [ -f "./.eslintrc" ]; then
+            pnpm eslint .
+          else
+            echo "No ESLint config found — skipping lint."
+          fi
+
+      - name: Create issue if CI fails
+        if: failure()
+        uses: peter-evans/create-issue@v5
+        with:
+          title: "CI Pipeline Failure"
+          body: |
+            The CI pipeline failed on branch: ${{ github.ref }}
+            Commit: ${{ github.sha }}
+            Please review the logs.
+          labels: bug
