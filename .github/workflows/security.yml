@@ -2,7 +2,7 @@ name: NDM Security Audit
 
 on:
   schedule:
-    - cron: "35 15 * * *"
+    - cron: "0 3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -52,12 +52,12 @@ jobs:
       # npm audit
       ############################################################
 
-      - name: Run npm audit
+      - name: Run pnpm audit
         run: |
-          npm audit --json > audit.json || true
+            pnpm audit --json > audit.json || true
 
       - name: Check npm audit
-        id: npm_audit
+        id: pnpm_audit
         shell: bash
         run: |
 
@@ -129,7 +129,7 @@ jobs:
 
       - name: Create Security Issue
         if: |
-          steps.npm_audit.outputs.has_vulnerabilities == 'true' ||
+          steps.pnpm_audit.outputs.has_vulnerabilities == 'true' ||
           steps.osv.outputs.has_vulnerabilities == 'true'
         uses: actions/github-script@v7
         with:
@@ -160,7 +160,7 @@ jobs:
 
                         | Scanner | Status |
                         |---------|--------|
-                        | npm audit | ${{ steps.npm_audit.outputs.has_vulnerabilities }} |
+                        | npm audit | ${{ steps.pnpm_audit.outputs.has_vulnerabilities }} |
                         | OSV Scanner | ${{ steps.osv.outputs.has_vulnerabilities }} |
 
                         Please review the uploaded workflow artifacts:
