@@ -82,7 +82,7 @@ Don't forget to give the project a star! Thanks again!
 
 ## License
 
-Distributed under the LICENSE. See `LICENSE.txt` for more information.
+Distributed under the Apache  2.0 License. See [LICENSE](LICENSE) for more information.
 
 ## Contact
 
