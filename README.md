@@ -116,7 +116,7 @@ See the [LICENSE](LICENSE) file for details.
 
 ## Contact
 
-- <j.gend@proton.me>
+- <ndm-cli@protonmail.com>
 
 ## Credits
 - [Readme template](https://github.com/othneildrew/Best-README-Template)
