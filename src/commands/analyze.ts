@@ -84,7 +84,7 @@ export const analyzeCommand = new Command()
     spinner.start();
 
     try {
-      await getAnalysViaServer(pkg, version);
+      await getAnalysViaServer(pkg, selectedVersion);
     } catch (error) {
       spinner.fail("Analysis via Server failed!");
       console.error(chalk.redBright(error));
