@@ -55,20 +55,23 @@ Node Dependency Monitor is a powerful tool designed to help developers monitor a
 
 ## Getting Started
 
-## Installation
+### Installation (Development)
+
+Clone the repository and build the CLI:
 
 ```bash
 git clone https://github.com/ndm-cli/ndm.git
 cd ndm
 pnpm install
+pnpm run build
+pnpm link --global
+```
 
-### Prerequisites
+Verify the installation:
 
-To use Node Dependency Monitor, you need to have the following installed:
-- npm
-  ```sh
-  npm install npm@latest -g
-  ```
+```bash
+ndm info
+```
 
 ## Roadmap
 
