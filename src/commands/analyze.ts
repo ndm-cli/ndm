@@ -8,6 +8,8 @@ import { analyzePackage } from "../utils/existsPackage";
 import { askForPackageName } from "../utils/askForPackageName";
 import { askForPackageVersion } from "../utils/askForPackageVersion";
 
+import { ndmConfig } from "../utils/config";
+
 export const analyzeCommand = new Command()
   .name("analyze")
   .description("Analyze a Node package in a controlled environment")
@@ -94,9 +96,16 @@ export const analyzeCommand = new Command()
     process.exit(0);
   });
 
-// Python: stdin method
+// Server request:
 async function getAnalysViaServer(pkg: string, version: string) {
+  const server = ndmConfig.get("server");
 
-  console.log(chalk.greenBright(`The Server will analyse in the future: package: ${chalk.cyan(`${pkg}`)} in version: ${chalk.cyan(`${version}`)}!`));
-  return;
+  console.log(
+    chalk.greenBright(
+      `NDM will request analysis from: ${chalk.cyan(server)}\n` +
+      `Package: ${chalk.cyan(pkg)}\n` +
+      `Version: ${chalk.cyan(version)}`
+    )
+  );
 }
+

@@ -9,13 +9,13 @@
     "ndm": "./dist/index.js"
   },
   "publishConfig": {
-  "access": "public"
-},
+    "access": "public"
+  },
   "files": [
-  "dist",
-  "README.md",
-  "LICENSE"
-],
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc",
     "watch": "tsc --watch",
@@ -24,11 +24,10 @@
     "prepare": "pnpm run build"
   },
   "engines": {
-  "node": ">=22",
-  "pnpm": ">=11"
-},
- "packageManager": "pnpm@11.17.0",
-
+    "node": ">=22",
+    "pnpm": ">=11"
+  },
+  "packageManager": "pnpm@11.17.0",
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
@@ -38,29 +37,30 @@
   },
   "license": "Apache-2.0",
   "repository": {
-  "type": "git",
-  "url": "git+https://github.com/ndm-cli/ndm.git"
-},
+    "type": "git",
+    "url": "git+https://github.com/ndm-cli/ndm.git"
+  },
   "bugs": {
     "url": "https://github.com/ndm-cli/ndm/issues"
   },
   "keywords": [
-  "npm",
-  "security",
-  "cli",
-  "dependency",
-  "dependencies",
-  "scanner",
-  "sandbox",
-  "malware",
-  "supply-chain",
-  "typescript"
-],
+    "npm",
+    "security",
+    "cli",
+    "dependency",
+    "dependencies",
+    "scanner",
+    "sandbox",
+    "malware",
+    "supply-chain",
+    "typescript"
+  ],
   "homepage": "https://github.com/ndm-cli/ndm#readme",
   "dependencies": {
     "@inquirer/prompts": "^8.5.2",
     "chalk": "^5.6.2",
     "commander": "^15.0.0",
+    "conf": "^15.1.0",
     "figlet": "^1.11.2",
     "ora": "^9.4.1"
   },
