@@ -1,6 +1,5 @@
 import { Command } from "commander";
-import inquirer from "inquirer";
-import { confirm } from "@inquirer/prompts";
+import { confirm, select } from "@inquirer/prompts";
 import chalk from "chalk";
 import ora from "ora";
 import { spawn } from "child_process";
@@ -57,12 +56,9 @@ export async function wrongCommandAction(
     );
     //when there is a similar command the CLI asks the user what he wants to do
     try {
-      const answers = await inquirer.prompt<{
-        choice: "run" | "help" | "exit";
-      }>([
+      const answers = await select(
+      
         {
-          type: "select",
-          name: "choice",
           message: "Select an action:",
           choices: [
             {
@@ -79,9 +75,9 @@ export async function wrongCommandAction(
             },
           ],
         },
-      ]);
+      );
 
-      if (answers.choice === "run") {
+      if (answers === "run") {
         //runs the similar command
         console.log("");
         const spinner = ora(
@@ -100,7 +96,7 @@ export async function wrongCommandAction(
         spinner.succeed(chalk.green(`Running: ndm ${bestMatch.name()}\n`));
         return;
       }
-      if (answers.choice === "help") {
+      if (answers === "help") {
         //runs the help command
         const child = spawn("ndm", ["help"], {
           stdio: "inherit",

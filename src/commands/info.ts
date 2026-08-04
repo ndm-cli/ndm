@@ -72,7 +72,7 @@ export const infoCommand = new Command()
 
     console.log(
       chalk.white(
-        `Use ${chalk.rgb(72, 170, 2)("ndm analyze")} when you want to know what a package ${chalk.bold("actually does")} — not just what it claims to do.\n`,
+        `Use ${chalk.rgb(72, 170, 2)("ndm analyze <package> <version>")} when you want to know what a package ${chalk.bold("actually does")} — not just what it claims to do.\n`,
       ),
     );
 

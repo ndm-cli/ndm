@@ -1,37 +1,51 @@
 {
   "name": "ndm-cli",
   "version": "0.1.0",
-  "main": "dist/index.js",
+  "description": "Node Dependency Monitor CLI",
+  "type": "commonjs",
+
+  "main": "./dist/index.js",
+
   "bin": {
     "ndm": "./dist/index.js"
   },
+
+  "files": [
+    "dist"
+  ],
+
   "scripts": {
     "build": "tsc",
-    "dev": "ts-node src/index.ts"
+    "watch": "tsc --watch",
+    "dev": "ts-node src/index.ts",
+    "clean": "rm -rf dist",
+    "prepare": "pnpm run build"
   },
+
+  "license": "Apache-2.0",
+
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ndm-cli/ndm.git"
+    "url": "https://github.com/ndm-cli/ndm.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+
   "bugs": {
     "url": "https://github.com/ndm-cli/ndm/issues"
   },
-  "homepage": "https://github.com/ndm-cli/ndm#readme",
-  "devDependencies": {
-    "@types/node": "^26.1.1",
-    "ts-node": "^10.9.2",
-    "typescript": "^7.0.2"
-  },
+
+  "homepage": "https://github.com/ndm-cli/ndm",
+
   "dependencies": {
     "@inquirer/prompts": "^8.5.2",
     "chalk": "^5.6.2",
     "commander": "^15.0.0",
     "figlet": "^1.11.2",
-    "inquirer": "^14.0.2",
-    "ndm-cli": "link:",
     "ora": "^9.4.1"
+  },
+
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^7.0.2"
   }
 }
