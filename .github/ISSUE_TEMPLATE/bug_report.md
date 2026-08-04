@@ -36,7 +36,7 @@ What happened instead?
 
 - OS:
 - Node.js:
-- ppnpm:
+- pnpm:
 - NDM Version:
 
 ---
