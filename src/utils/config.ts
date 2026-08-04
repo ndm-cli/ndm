@@ -7,6 +7,15 @@ export interface NDMConfig {
 export const ndmConfig = new Conf<NDMConfig>({
   projectName: "ndm-cli",
   defaults: {
-    server: "NDMSERVER"
+    server: "https://NDMSERVER.de/"
   }
 });
+
+export function isValidUrl(value: string): boolean {
+  try {
+    new URL(value);
+    return true;
+  } catch {
+    return false;
+  }
+}

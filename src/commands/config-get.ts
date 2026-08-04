@@ -1,6 +1,6 @@
 import { Command } from "commander";
 import chalk from "chalk";
-import { ndmConfig } from "../utils/config";
+import { ndmConfig, isValidUrl } from "../utils/config";
 import { select, input } from "@inquirer/prompts";
 
 export const configCommand = new Command()
@@ -11,7 +11,7 @@ export const configCommand = new Command()
 
     const store = ndmConfig.store;
 
-    Object.keys(store).forEach(key => {
+    Object.keys(store).forEach((key) => {
       console.log(chalk.cyan(`${key}: ${store[key]}`));
     });
 
@@ -22,8 +22,8 @@ export const configCommand = new Command()
       choices: [
         { name: "Edit configuration", value: "edit" },
         { name: "Reset configuration", value: "reset" },
-        { name: "Exit", value: "exit" }
-      ]
+        { name: "Exit", value: "exit" },
+      ],
     });
 
     if (action === "exit") {
@@ -36,16 +36,22 @@ export const configCommand = new Command()
 
       const keyToEdit = await select({
         message: chalk.blueBright("Which config do you want to edit?"),
-        choices: keys.map(k => ({ name: k, value: k }))
+        choices: keys.map((k) => ({ name: k, value: k })),
       });
 
       const newValue = await input({
-        message: chalk.blueBright(`Enter new value for '${keyToEdit}':`)
+        message: chalk.blueBright(`Enter new value for '${keyToEdit}':`),
       });
 
+      if (keyToEdit === "server"  && !isValidUrl(newValue)) {
+        console.log(chalk.red("Invalid URL. Example: http://192.168.1.50:3000"));
+        process.exit(1);
+      }
       ndmConfig.set(keyToEdit, newValue);
 
-      console.log(chalk.green(`Updated config '${keyToEdit}' to '${newValue}'.`));
+      console.log(
+        chalk.green(`Updated config '${keyToEdit}' to '${newValue}'.`),
+      );
       return;
     }
 
@@ -55,8 +61,8 @@ export const configCommand = new Command()
         choices: [
           { name: "Reset a single key", value: "single" },
           { name: "Reset ALL configs", value: "all" },
-          { name: "Cancel", value: "cancel" }
-        ]
+          { name: "Cancel", value: "cancel" },
+        ],
       });
 
       if (resetAction === "cancel") {
@@ -74,7 +80,7 @@ export const configCommand = new Command()
 
       const keyToReset = await select({
         message: chalk.blueBright("Which key should be reset?"),
-        choices: keys.map(k => ({ name: k, value: k }))
+        choices: keys.map((k) => ({ name: k, value: k })),
       });
 
       ndmConfig.delete(keyToReset);
