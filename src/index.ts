@@ -4,7 +4,7 @@ import { infoCommand } from "./commands/info";
 import { analyzeCommand } from "./commands/analyze";
 import { checkCommand } from "./commands/check";
 import { wrongCommandAction } from "./commands/wrongCommand";
-import { configGetCommand } from "./commands/config-get";
+import { configCommand } from "./commands/config-get";
 import { configResetCommand } from "./commands/config-reset";
 import { configSetCommand } from "./commands/config-set";
 
@@ -21,7 +21,7 @@ async function main() {
   program.addCommand(analyzeCommand);
   program.addCommand(checkCommand);
   program
-  .addCommand(configGetCommand)
+  .addCommand(configCommand)
   .addCommand(configSetCommand)
   .addCommand(configResetCommand);
 
