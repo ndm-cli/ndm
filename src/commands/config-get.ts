@@ -9,7 +9,7 @@ export const configCommand = new Command()
   .action(async () => {
     console.log(chalk.green("\nCurrent NDM Configuration:\n"));
 
-    const store = ndmConfig.store;
+    const store = ndmConfig.all;
 
     Object.keys(store).forEach((key) => {
       console.log(chalk.cyan(`${key}: ${store[key]}`));
