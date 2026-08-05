@@ -2,6 +2,7 @@ import { Command } from "commander";
 import chalk from "chalk";
 import { ndmConfig } from "../utils/config";
 
+//config reset for all configs or just one
 export const configResetCommand = new Command()
   .name("config-reset")
   .description("Resets NDM configuration")

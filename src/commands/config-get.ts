@@ -3,6 +3,7 @@ import chalk from "chalk";
 import { ndmConfig, isValidUrl } from "../utils/config";
 import { select, input } from "@inquirer/prompts";
 
+//an interactive config command
 export const configCommand = new Command()
   .name("config")
   .description("Interactively view and modify NDM configuration")

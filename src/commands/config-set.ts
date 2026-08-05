@@ -3,6 +3,7 @@ import chalk from "chalk";
 import { ndmConfig } from "../utils/config";
 import { isValidUrl } from "../utils/config";
 
+//fast way to set just one config
 export const configSetCommand = new Command()
   .name("config-set")
   .description("Updates an NDM configuration value")
