@@ -1,5 +1,5 @@
 {
-  "name": "@ndm-cli/ndm",
+  "name": "@node-dependency-monitor/ndm",
   "author": "NDM Developers",
   "version": "0.1.0",
   "description": "Node Dependency Monitor CLI",

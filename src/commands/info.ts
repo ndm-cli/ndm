@@ -1,6 +1,5 @@
 import { Command } from "commander";
 import chalk from "chalk";
-import figlet from "figlet";
 import { printBanner } from "../utils/banner";
 
 export const infoCommand = new Command()
