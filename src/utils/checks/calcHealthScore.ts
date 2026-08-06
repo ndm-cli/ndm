@@ -14,6 +14,7 @@ export function calcHealthScore(checks: any) {
   // Maintenance (repoAge + lastUpdate)
   if (checks.maintenance?.level === "ok") score += 25;
   if (checks.maintenance?.level === "warning") score += 10;
+  if (checks.maintenance?.level === "critical") score -= 25;
 
   // Community (maintainer stability)
   if (checks.community?.level === "ok") score += 20;

@@ -41,16 +41,15 @@ export const checkCommand = new Command()
     }
 
     // check if package exist:
-    try{
-    const answ = await fetch(`https://registry.npmjs.org/${pkg}`);
+    try {
+      const answ = await fetch(`https://registry.npmjs.org/${pkg}`);
 
-    if(!answ.ok){
-      console.log(chalk.red(`Package '${pkg}' not found on npm.\n`));
-      pkg = await askForPackageName("Which package should be checked?");
-    }
-      
-    }catch(error){
-      console.log(chalk.redBright("An error has occurred"))
+      if (!answ.ok) {
+        console.log(chalk.red(`Package '${pkg}' not found on npm.\n`));
+        pkg = await askForPackageName("Which package should be checked?");
+      }
+    } catch (error) {
+      console.log(chalk.redBright("An error has occurred"));
     }
     pkg = pkg.trim();
 
@@ -151,9 +150,11 @@ export const checkCommand = new Command()
 
       const maintenance = {
         level:
-          repoAge?.level === "warning" || lastUpdate?.level === "warning"
-            ? "warning"
-            : "ok",
+          repoAge?.level === "critical" || lastUpdate?.level === "critical"
+            ? "critical"
+            : repoAge?.level === "warning" || lastUpdate?.level === "warning"
+              ? "warning"
+              : "ok",
         message: `${repoAge?.message}\n  ${lastUpdate?.message}`,
       };
 
