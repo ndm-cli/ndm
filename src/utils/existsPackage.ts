@@ -34,7 +34,7 @@ export async function analyzePackage(rawPkg: string, rawVersion?: string) {
 
     const versionData = data.versions[selectedVersion];
 
-    spinner.succeed(chalk.green("Analysis request accepted"));
+    spinner.succeed(chalk.green("Request accepted"));
 
     // -----------------------------
     // METADATA (version-specific)
