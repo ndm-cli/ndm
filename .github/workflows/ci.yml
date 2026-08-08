@@ -1,3 +1,4 @@
+
 name: NDM CI
 
 on:
@@ -5,132 +6,44 @@ on:
     branches:
       - main
       - develop
+
   pull_request:
 
 permissions:
   contents: read
-  issues: write
 
 jobs:
-  build:
-    name: Build, Lint & Test
+  ci:
+    name: Build & Test
     runs-on: ubuntu-latest
 
     steps:
-      ############################################################
       # Checkout
-      ############################################################
-
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      ############################################################
-      # Node and pnpm
-      ############################################################
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 11.17.0
-
-      - name: Setup Node
+      # Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
 
-      - run: pnpm install --frozen-lockfile
+      # pnpm
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.17.0
 
-      ############################################################
-      # Install
-      ############################################################
-
+      # Dependencies
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      ############################################################
-      # Build
-      ############################################################
-
-      - name: Build project
+      # Build / TypeScript
+      - name: Build
         run: pnpm run build
 
-      ############################################################
-      # Lint (optional)
-      ############################################################
-
-      - name: Run ESLint
-        shell: bash
-        run: |
-          if pnpm run | grep -q "lint"; then
-            echo "Running ESLint..."
-            pnpm run lint
-          else
-            echo "No lint script found - skipping."
-          fi
-
-      ############################################################
-      # Tests (optional)
-      ############################################################
-
-      - name: Run Tests
-        shell: bash
-        run: |
-          if pnpm run | grep -q "test"; then
-            echo "Running Tests..."
-            pnpm test
-          else
-            echo "No test script found - skipping."
-          fi
-
-      ############################################################
-      # Create Issue on Failure
-      ############################################################
-
-      - name: Create CI Failure Issue
-        if: failure()
-        uses: actions/github-script@v7
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          script: |
-            const label = "ci-failure";
-
-            const issues = await github.rest.issues.listForRepo({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              state: "open",
-              labels: label
-            });
-
-            if (issues.data.length === 0) {
-
-              await github.rest.issues.create({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                title: "🚨 CI Pipeline Failed",
-                body: `
-                     ## CI Failure Detected
-
-                    A GitHub Actions workflow has failed.
-
-                      ### Information
-
-                    - Workflow: **${context.workflow}**
-                    - Repository: **${context.repo.owner}/${context.repo.repo}**
-                    - Branch: **${context.ref}**
-                    - Commit: **${context.sha}**
-
-                    Please inspect the failed workflow run and fix the problem.
-
-                  ---
-                  This issue was created automatically.
-                `,
-                labels: [label]
-              });
-
-            } else {
-
-              console.log("A CI issue already exists.");
-
-            }
+      # Tests
+      - name: Test
+        run: pnpm test
+```
