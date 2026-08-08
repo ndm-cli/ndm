@@ -128,7 +128,7 @@ jobs:
         if: |
           steps.pnpm_audit.outputs.has_vulnerabilities == 'true' ||
           steps.osv.outputs.has_vulnerabilities == 'true'
-        uses: actions/github-script@0977fd99725f1db4007ccb2928dbb4e90d06cc86   # v6.0.10
+        uses: actions/github-script@e69ef5462fd455e02edcaf4dd7708eda96b9eda0   # v7
         env:
           PNPM_AUDIT_RESULT: ${{ steps.pnpm_audit.outputs.has_vulnerabilities }}
           OSV_RESULT: ${{ steps.osv.outputs.has_vulnerabilities }}
