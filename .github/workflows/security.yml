@@ -21,19 +21,21 @@ jobs:
       ############################################################
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
 
       ############################################################
       # Node and pnpm
       ############################################################
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v4  # TODO: add SHA
         with:
           version: 11.17.0
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v4 # TODO: add SHA
         with:
           node-version: 22
           cache: pnpm
@@ -112,7 +114,7 @@ jobs:
       ############################################################
 
       - name: Upload Security Reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4  # TODO: add SHA
         with:
           name: security-reports
           path: |
@@ -127,7 +129,7 @@ jobs:
         if: |
           steps.pnpm_audit.outputs.has_vulnerabilities == 'true' ||
           steps.osv.outputs.has_vulnerabilities == 'true'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v7  # TODO: add SHA
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
