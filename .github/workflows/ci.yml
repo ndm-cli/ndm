@@ -46,4 +46,3 @@ jobs:
       # Tests
       - name: Test
         run: pnpm test
-```
