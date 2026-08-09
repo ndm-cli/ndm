@@ -38,7 +38,7 @@ export const analyzeCommand = new Command()
     }
       
     }catch(error){
-      console.log(chalk.redBright("An error has occurred"))
+      console.log(chalk.redBright("An error has occurred"));
     }
 
     pkg = pkg.trim();
