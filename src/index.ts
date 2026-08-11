@@ -13,7 +13,9 @@ async function main() {
 
   program
     .name("ndm")
-    .description("NDM CLI Tool – Node Dependency Monitor -understand how packages work.")
+    .description(
+      "NDM CLI Tool – Node Dependency Monitor -understand how packages work.",
+    )
     .version("0.1.0");
 
   //Register of Commands:
@@ -21,14 +23,13 @@ async function main() {
   program.addCommand(analyzeCommand);
   program.addCommand(checkCommand);
   program
-  .addCommand(configCommand)
-  .addCommand(configSetCommand)
-  .addCommand(configResetCommand);
-
+    .addCommand(configCommand)
+    .addCommand(configSetCommand)
+    .addCommand(configResetCommand);
 
   //catch if user types a wrong command
   const enteredArgs = process.argv.slice(2);
-  const availableCommands = program.commands.map(cmd => cmd.name());
+  const availableCommands = program.commands.map((cmd) => cmd.name());
 
   const first = enteredArgs[0];
 
@@ -40,9 +41,9 @@ async function main() {
   }
 
   if (process.env.NDM_INTERNAL_CALL === "1") {
-  await program.parseAsync(process.argv);
-  return;
-}
+    await program.parseAsync(process.argv);
+    return;
+  }
 
   // unknown command?
   if (first && !availableCommands.includes(first)) {

@@ -26,8 +26,8 @@ export async function analyzePackage(rawPkg: string, rawVersion?: string) {
     if (!data.versions[selectedVersion]) {
       spinner.fail(
         chalk.red(
-          `Version "${selectedVersion}" does not exist for package "${pkg}".`
-        )
+          `Version "${selectedVersion}" does not exist for package "${pkg}".`,
+        ),
       );
       return null;
     }
@@ -61,7 +61,7 @@ export async function analyzePackage(rawPkg: string, rawVersion?: string) {
 
       if (ageDays < 7) {
         createdWarning = chalk.yellowBright(
-          "⚠ This package is younger than 7 days!"
+          "⚠ This package is younger than 7 days!",
         );
       }
     }
@@ -74,7 +74,7 @@ export async function analyzePackage(rawPkg: string, rawVersion?: string) {
 
       if (ageDays < 2) {
         updatedWarning = chalk.yellowBright(
-          "⚠ This version was updated less than 2 days ago!"
+          "⚠ This version was updated less than 2 days ago!",
         );
       }
     }
