@@ -28,7 +28,7 @@ export const infoCommand = new Command()
 
     console.log(
       chalk.white(
-        `${chalk.rgb(72, 170, 2)("ndm analyze")} executes the selected package inside a fully isolated sandbox environment and observes its real behaviour at runtime.\n`,
+        `${chalk.rgb(72, 170, 2)("ndm analyze")} executes the selected package inside a fully isolated sandbox environment on a server and observes its real behaviour at runtime.\n`,
       ),
     );
 
