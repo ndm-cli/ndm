@@ -84,8 +84,8 @@ export async function analyzePackage(rawPkg: string, rawVersion?: string) {
     // -----------------------------
     console.log(`
 ${chalk.bold("Package:")} ${pkg}
-${chalk.bold("Selected Version:")} ${selectedVersion}
 ${chalk.bold("Latest Version:")} ${latestVersion}
+${chalk.bold("Selected Version:")} ${selectedVersion}
 ${chalk.bold("Maintainers:")} ${maintainers}
 ${chalk.bold("Last Updated:")} ${modified || "Unknown"} ${updatedWarning}
 ${chalk.bold("Created:")} ${created || "Unknown"} ${createdWarning}
