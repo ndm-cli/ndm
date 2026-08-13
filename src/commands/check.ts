@@ -33,7 +33,7 @@ export const checkCommand = new Command()
     if (!pkg) {
       console.log(
         chalk.yellow(
-          `You can also run this command directly as: ${chalk.rgb(183, 85, 253)("ndm check <package> <version>")}"\n`,
+          `You can also run this command directly as: ${chalk.rgb(183, 85, 253)("ndm check <package> <version>")}\n`,
         ),
       );
 
@@ -110,6 +110,10 @@ export const checkCommand = new Command()
       spinner.start("Getting 'RepoAge' ...");
       const repoAge = checkRepoAge(data.time?.created);
 
+      if(repoAge?.er){
+        ErrorOccurred(repoAge, spinner);
+      }
+
       spinner.text = "Getting 'LastUpdate' ...";
       const lastUpdate = checkLastUpdate(data.time?.[selectedVersion]);
 
@@ -126,6 +130,10 @@ export const checkCommand = new Command()
       spinner.text = "Getting 'Security Information' from Snyk ...";
       const security = await checkSnykVulns(pkg);
 
+      if (security?.er) {
+        ErrorOccurred(security, spinner);
+      }
+
       spinner.text = "Getting 'Security Information' from npmjs.org ...";
       const versionSecurity = await checkVersionVulns(pkg, selectedVersion);
 
@@ -134,6 +142,10 @@ export const checkCommand = new Command()
 
       spinner.text = "Checking 'Typosquatting' ...";
       const typosquatting = checkTyposquatting(pkg, popularity.downloads);
+
+      if (typosquatting?.er) {
+        ErrorOccurred(typosquatting, spinner);
+      }
 
       spinner.text = "Checking 'Install Scripts' ...";
       const installScripts = checkInstallScripts(selectedMeta);
@@ -225,7 +237,10 @@ export const checkCommand = new Command()
       console.log(installScripts.message);
       console.log(dependencyRisk.message);
       console.log(packageSize.message);
-
+      if (security?.vulns == undefined) {
+        console.log(chalk.redBright("An error occurred!"));
+        process.exit(1);
+      }
       if (security.vulns.length > 0) {
         console.log(chalk.red("Known vulnerabilities:"));
         security.vulns.forEach((v: string) => console.log(" - " + v));
@@ -272,3 +287,9 @@ export const checkCommand = new Command()
     }
     process.exit(0);
   });
+
+  function ErrorOccurred(step: any, spinner: any){    //FIXME: should not be any 
+    console.log(chalk.redBright(step.er));
+    spinner.fail("An error occurred!");
+    process.exit(1);
+  }

@@ -1,55 +1,64 @@
 import chalk from "chalk";
 
 export async function checkSnykVulns(pkg: string) {
-  const encoded = encodeURIComponent(pkg);
+  try {
+    const encoded = encodeURIComponent(pkg);
 
-  const url = `https://security.snyk.io/package/npm/${encoded}`;
-  const res = await fetch(url);
+    const url = `https://security.snyk.io/package/npm/${encoded}`;
+    const res = await fetch(url);
 
-  if (!res.ok) {
+    if (!res.ok) {
+      return {
+        level: "unknown",
+        message: chalk.gray("Could not fetch Snyk vulnerability data"),
+        vulns: [],
+        snykScore: null,
+        moreInfo: url,
+      };
+    }
+
+    const html = await res.text();
+
+    // Malware detection
+    if (html.includes("Malicious Package")) {
+      return {
+        level: "malicious",
+        message: chalk.redBright(
+          "⚠ This package is marked as MALICIOUS by Snyk",
+        ),
+        vulns: ["MALICIOUS PACKAGE"],
+        snykScore: 0,
+        moreInfo: url,
+      };
+    }
+
+    // CVE detection
+    const vulnRegex = /<a href="\/vuln\/npm\/[^"]+">([^<]+)<\/a>/g;
+    const vulns: string[] = [];
+    let match;
+    while ((match = vulnRegex.exec(html)) !== null) {
+      vulns.push(match[1]);
+    }
+
+    // Health score
+    const scoreRegex = /Package Health Score[^]*?(\d{1,3})\/100/;
+    const scoreMatch = html.match(scoreRegex);
+    const snykScore = scoreMatch ? parseInt(scoreMatch[1], 10) : null;
+
     return {
-      level: "unknown",
-      message: chalk.gray("Could not fetch Snyk vulnerability data"),
-      vulns: [],
-      snykScore: null,
+      level: vulns.length > 0 ? "critical" : "ok",
+      message:
+        vulns.length > 0
+          ? chalk.redBright(`⚠ ${vulns.length} known vulnerabilities found`)
+          : chalk.green("No known Snyk vulnerabilities"),
+      vulns,
+      snykScore,
       moreInfo: url,
     };
-  }
-
-  const html = await res.text();
-
-  // Malware detection
-  if (html.includes("Malicious Package")) {
+  } catch (error) {
     return {
-      level: "malicious",
-      message: chalk.redBright("⚠ This package is marked as MALICIOUS by Snyk"),
-      vulns: ["MALICIOUS PACKAGE"],
-      snykScore: 0,
-      moreInfo: url,
+      er: true,
+      error: error,
     };
   }
-
-  // CVE detection
-  const vulnRegex = /<a href="\/vuln\/npm\/[^"]+">([^<]+)<\/a>/g;
-  const vulns: string[] = [];
-  let match;
-  while ((match = vulnRegex.exec(html)) !== null) {
-    vulns.push(match[1]);
-  }
-
-  // Health score
-  const scoreRegex = /Package Health Score[^]*?(\d{1,3})\/100/;
-  const scoreMatch = html.match(scoreRegex);
-  const snykScore = scoreMatch ? parseInt(scoreMatch[1], 10) : null;
-
-  return {
-    level: vulns.length > 0 ? "critical" : "ok",
-    message:
-      vulns.length > 0
-        ? chalk.redBright(`⚠ ${vulns.length} known vulnerabilities found`)
-        : chalk.green("No known Snyk vulnerabilities"),
-    vulns,
-    snykScore,
-    moreInfo: url,
-  };
 }
