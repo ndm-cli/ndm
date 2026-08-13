@@ -97,7 +97,7 @@ export const checkCommand = new Command()
 
     const selectedMeta = data.versions?.[selectedVersion];
 
-    if (!selectedMeta) {
+    if (!selectedMeta) {    //because of this we don't need so many try and catches, because this blocks the most
       spinner.fail(
         chalk.red(`Version '${selectedVersion}' not found for ${pkg}.`),
       );
@@ -122,7 +122,7 @@ export const checkCommand = new Command()
 
       const maintainerChange = maintainerChangeRaw ?? {
         level: "ok",
-        message: chalk.green(
+        message: chalk.yellowBright(
           "Maintainer data unavailable or insufficient versions",
         ),
       };
@@ -139,6 +139,7 @@ export const checkCommand = new Command()
 
       spinner.text = "Getting 'Popularity' ...";
       const popularity = await checkPopularity(pkg);
+      //there is already a check for this in the file itself
 
       spinner.text = "Checking 'Typosquatting' ...";
       const typosquatting = checkTyposquatting(pkg, popularity.downloads);
