@@ -1,10 +1,8 @@
 <p align="center">
-  <img src="Headline.png" alt="Headline" width="300">
+  <img src="NDM_titel.png" alt="Headline" width="300">
 </p>
 
-<h1 align="center">
-  Node Dependency Monitor
-</h1>
+![NDM Badge](https://custom-icon-badges.demolab.com/badge/Node_Dependency_Monitor-NDM?style=for-the-badge&logo=ndm&label=NDM&labelColor=white&color=gray)
 
 ---
 
