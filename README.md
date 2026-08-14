@@ -1,16 +1,34 @@
-<p align="center">
-  <img src="Headline.png" alt="Headline" width="300">
-</p>
+<div align="center">
 
-<h1 align="center">
-  Node Dependency Monitor
-</h1>
+  <div style="
+    background-color: azure;
+    border-radius: 16px;
+    border: 3px solid #00ffff;
+    padding: 32px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 16px;
+  ">
+    <img
+      src="NDM_Schriftzug.svg"
+      alt="NDM — Node Dependency Monitor"
+      style="max-width: 500px; width: 100%;"
+    />
+  </div>
+
+  <p><strong>Understand what your npm packages actually do.</strong></p>
+
+  <hr />
+
+  <p><strong>A Tool for Developers</strong></p>
+  <p><strong>Built for npm packages</strong></p>
+
+</div>
 
 ---
 
-**A Tool for Developers**
-
-**Built for npm packages**
+![stars](https://custom-icon-badges.demolab.com/github/stars/ndm-cli/ndm?logo=star&style=flat) ![issues](https://custom-icon-badges.demolab.com/github/issues-raw/ndm-cli/ndm?logo=issue) ![LISENCE](https://custom-icon-badges.demolab.com/github/license/ndm-cli/ndm?logo=law)
 
 ## Contents
 
@@ -70,7 +88,25 @@ The project consists of a CLI, a sandbox-based analysis backend, a behavior engi
 
 ## Getting Started
 
+![install](https://custom-icon-badges.demolab.com/badge/-Install%20Package-gold?style=for-the-badge&logo=package&logoColor=black)
+
+For npm:
+`npm install -g @node-dependency-monitor/ndm`
+
+For pnpm: 
+`pnpm add -g @node-dependency-monitor/ndm`
+
+For bun:
+`bun add -g @node-dependency-monitor/ndm`
+
+For Yarn:
+`yarn add -g @node-dependency-monitor/ndm`
+
+---
+
 ### Prerequisites
+
+When you want to contribute to ndm:
 
 Make sure you have the following installed:
 
@@ -155,7 +191,7 @@ ndm info
 * [ ] Make installation easy for users
 * [ ] Expand automated testing
 
-See the [open issues](https://github.com/ndm-cli/ndm/issues) for a full list of proposed features, improvements, and known issues.
+![issue](https://custom-icon-badges.demolab.com/badge/Issue-red.svg?logo=issue-opened&logoColor=fff) See the [open issues](https://github.com/ndm-cli/ndm/issues) for a full list of proposed features, improvements, and known issues.
 
 ## Contributing
 
@@ -163,13 +199,13 @@ Contributions are greatly appreciated and help improve NDM.
 
 ### Contribution Workflow
 
-1. **Fork** this repository.
+1. ![fork](https://custom-icon-badges.demolab.com/badge/Fork-orange.svg?logo=fork) **Fork** this repository. 
 2. **Clone** your fork locally.
 3. **Create a branch** for your changes.
 4. **Make and test** your changes.
 5. **Commit** your changes with a clear commit message.
 6. **Push** your branch to your fork.
-7. **Open a Pull Request** against the `main` branch of this repository.
+7. ![pr](https://custom-icon-badges.demolab.com/badge/Pull%20Request-purple.svg?logo=pr) **Open a Pull Request** against the `main` branch of this repository.
 
 Please do not make changes directly to the `main` branch.
 
@@ -183,7 +219,9 @@ See the **[LICENSE](LICENSE)** file for details.
 
 ## Contact
 
-* [ndm-cli@protonmail.com](mailto:ndm-cli@protonmail.com)
+![mail](https://custom-icon-badges.demolab.com/badge/Mail-E61B23.svg?logo=mail) 
+
+[ndm-cli@protonmail.com](mailto:ndm-cli@protonmail.com)
 
 ## Credits
 
