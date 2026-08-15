@@ -205,6 +205,15 @@ Please do not make changes directly to the `main` branch.
 
 Before opening an issue or submitting a Pull Request, please read our **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
+## Related Repositories
+
+| Repository                                                | Description                   |
+| --------------------------------------------------------- | ----------------------------- |
+| **[NDM CLI](https://github.com/ndm-cli/ndm)**             | This NDM command-line tool    |
+| **[NDM Frontend](https://github.com/ndm-cli/frontend)**   | The official NDM website      |
+| **[NDM Docs](https://github.com/ndm-cli/docs)**           | The documentation repository  |
+| **[NDM Backend](https://github.com/ndm-cli/ndm-backend)** | The NDM Backend for the CLI   |
+
 ## License
 
 Distributed under the **Apache License 2.0**.
