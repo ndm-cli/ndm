@@ -63,9 +63,10 @@ The project consists of a CLI, a sandbox-based analysis backend, a behavior engi
 
 ### Built With
 
-![NodeJS](https://img.shields.io/badge/node.js-6DA55F.svg?style=for-the-badge\&logo=node.js\&logoColor=white)
-![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge\&logo=typescript\&logoColor=white)
-![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge\&logo=git\&logoColor=white)
+![NodeJS](https://ziadoua.github.io/m3-Markdown-Badges/badges/NodeJS/nodejs1.svg)
+![TypeScript](https://ziadoua.github.io/m3-Markdown-Badges/badges/TypeScript/typescript1.svg)
+![Git](https://ziadoua.github.io/m3-Markdown-Badges/badges/Git/git2.svg)
+![Github](https://ziadoua.github.io/m3-Markdown-Badges/badges/Github/github1.svg)
 ![PNPM](https://img.shields.io/badge/pnpm-%234a4a4a.svg?style=for-the-badge\&logo=pnpm\&logoColor=f69220)
 
 #### Packages
@@ -78,6 +79,8 @@ The project consists of a CLI, a sandbox-based analysis backend, a behavior engi
 * [ora](https://github.com/sindresorhus/ora)
 
 ## Getting Started
+
+This pacakge is (or will be) published on ![npm](https://ziadoua.github.io/m3-Markdown-Badges/badges/npm/npm1.svg)
 
 ![install](https://custom-icon-badges.demolab.com/badge/-Install%20Package-gold?style=for-the-badge&logo=package&logoColor=black)
 
@@ -210,13 +213,14 @@ See the **[LICENSE](LICENSE)** file for details.
 
 ## Contact
 
-![mail](https://custom-icon-badges.demolab.com/badge/Mail-E61B23.svg?logo=mail) 
+![mail](https://img.shields.io/badge/ProtonMail-8B89CC?style=for-the-badge&logo=protonmail&logoColor=white) 
 
 [ndm-cli@protonmail.com](mailto:ndm-cli@protonmail.com)
 
 ## Credits
 
 * [README Template](https://github.com/othneildrew/Best-README-Template)
-* [Markdown Badges](https://github.com/Ileriayo/markdown-badges)
-* [Snyk Database](https://security.snyk.io/)
-* [npm](https://www.npmjs.com/)
+* [Markdown Badges](https://github.com/Ileriayo/markdown-badges)+
+* [Badges](https://github.com/ziadOUA/m3-Markdown-Badges)
+* ![Snyk](https://img.shields.io/badge/Snyk-4C4A73?style=for-the-badge&logo=snyk&logoColor=white) [Snyk Database](https://security.snyk.io/)  
+* ![npm](https://ziadoua.github.io/m3-Markdown-Badges/badges/npm/npm1.svg) [npm](https://www.npmjs.com/)
