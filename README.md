@@ -222,9 +222,9 @@ See the **[LICENSE](LICENSE)** file for details.
 
 ## Contact
 
-![mail](https://img.shields.io/badge/ProtonMail-8B89CC?style=for-the-badge&logo=protonmail&logoColor=white) 
+![mail](https://img.shields.io/badge/Mail-162833?style=for-the-badge&logo=maildotcom&logoColor=white) 
 
-[ndm-cli@protonmail.com](mailto:ndm-cli@protonmail.com)
+[support@ndm-cli.dev](mailto:support@ndm-cli.dev)
 
 ## Credits
 
