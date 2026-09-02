@@ -11,6 +11,10 @@ export function checkPackageSize(latestMeta: any) {
     };
   }
 
+  // CRITICAL: > 10 MB unpacked
+  // Reality: Only extremely large frameworks or packages containing binary files
+  // reach this size. Anything above this is very unusual and may
+  // indicate hidden payloads, obfuscated code, or unnecessary files.
   if (size > 10_000_000) {
     return {
       level: "critical",
@@ -21,6 +25,10 @@ export function checkPackageSize(latestMeta: any) {
     };
   }
 
+  // WARNING: > 5 MB unpacked
+  // Reality: Most npm packages are under 1 MB.
+  // Large frameworks (Next.js, Angular, Prisma) range from 2–5 MB.
+  // Anything over 5 MB is unusual and should be investigated.
   if (size > 5_000_000) {
     return {
       level: "warning",
@@ -31,6 +39,8 @@ export function checkPackageSize(latestMeta: any) {
     };
   }
 
+  // OK: <= 5 MB
+  // Reality: This is the typical range for 90% of all npm packages.
   return {
     level: "ok",
     message: chalk.green(
