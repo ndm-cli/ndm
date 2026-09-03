@@ -233,12 +233,22 @@ describe("checkRepoAge", () => {
 
   it("returns warning for a repository younger than 22 days", () => {
     const date = new Date();
-    date.setDate(date.getDate() - 10);
+    date.setDate(date.getDate() - 20);
 
     const result = checkRepoAge(date.toISOString());
 
     expect(result).not.toBeNull();
     expect(result?.level).toBe("warning");
+  });
+
+  it("returns critical for a repository younger than 10 days", () => {
+    const date = new Date();
+    date.setDate(date.getDate() - 9);
+
+    const result = checkRepoAge(date.toISOString());
+
+    expect(result).not.toBeNull();
+    expect(result?.level).toBe("critical");
   });
 
   it("returns ok for an older repository", () => {
