@@ -11,30 +11,46 @@ describe("calcHealthScore", () => {
     expect(calcHealthScore({})).toBe(0);
   });
 
-  it("calculates a healthy package score", () => {
-    const checks = {
-      security: { level: "ok" },
-      popularity: { level: "excellent" },
-      maintenance: { level: "ok" },
-      community: { level: "ok" },
-      typosquatting: { level: "ok" },
-      installScripts: { level: "ok" },
-      dependencyRisk: { level: "ok" },
-      packageSize: { level: "ok" },
-    };
+it("calculates a healthy package score", () => {
+  const checks = {
+    security: { level: "ok" },
+    popularity: { level: "excellent" },
+    maintenance: { level: "ok" },
+    community: { level: "ok" },
+    typosquatting: { level: "ok" },
+    installScripts: { level: "ok" },
+    dependencyRisk: { level: "ok" },
+    packageSize: { level: "ok" },
+  };
 
-    // 30 + 25 + 25 + 20 + 5 + 5 + 5 + 5 = 120
-    // Score is capped at 100.
-    expect(calcHealthScore(checks)).toBe(100);
-  });
+  expect(calcHealthScore(checks)).toBe(75);
+});
+
+it("calculates a perfectly healthy package score", () => {
+  const checks = {
+    repoAge: {level: "ok"},
+    lastUpdate: {level: "ok"},
+    security: { level: "ok" },
+    popularity: { level: "excellent" },
+    maintainerChange: { level: "ok" },
+    versionSecurity: { level: "ok" },
+    maintenance: { level: "ok" },
+    typosquatting: { level: "ok" },
+    installScripts: { level: "ok" },
+    dependencyRisk: { level: "ok" },
+    packageSize: { level: "ok" },
+  };
+
+  expect(calcHealthScore(checks)).toBe(100);
+});
 
   it("applies penalties for critical and malicious checks", () => {
     const checks = {
-      security: { level: "malicious" },
-      maintenance: { level: "critical" },
-      typosquatting: { level: "critical" },
-      dependencyRisk: { level: "critical" },
-      packageSize: { level: "critical" },
+      security: { level: "malicious" },   // -35
+      maintenance: { level: "critical" }, // -10
+      typosquatting: { level: "critical" }, // -10
+      dependencyRisk: { level: "critical" }, // -15
+      packageSize: { level: "critical" }, // -8
     };
 
     expect(calcHealthScore(checks)).toBe(0);
@@ -42,17 +58,15 @@ describe("calcHealthScore", () => {
 
   it("handles warning levels", () => {
     const checks = {
-      popularity: { level: "warning" },
-      maintenance: { level: "warning" },
-      community: { level: "warning" },
-      typosquatting: { level: "warning" },
-      installScripts: { level: "warning" },
-      dependencyRisk: { level: "warning" },
-      packageSize: { level: "warning" },
+      popularity: { level: "warning" },      // -5
+      maintenance: { level: "warning" },     // -5
+      community: { level: "warning" },       // -10
+      typosquatting: { level: "warning" },   // -5
+      installScripts: { level: "warning" },  // -10
+      dependencyRisk: { level: "warning" },  // -5
+      packageSize: { level: "warning" },     // -5
     };
 
-    // 5 + 10 + 8 - 10 - 10 - 5 - 5 = -7
-    // Score is clamped to 0.
     expect(calcHealthScore(checks)).toBe(0);
   });
 
@@ -83,67 +97,63 @@ describe("calcHealthScore", () => {
 });
 
 describe("calculateRiskScore", () => {
-  it("returns 0 for an empty array", () => {
-    expect(calculateRiskScore([])).toBe(0);
+  it("returns 0 for an empty object", () => {
+    expect(calculateRiskScore({})).toBe(0);
   });
 
-  it("adds risk for missing data", () => {
-    expect(calculateRiskScore([null])).toBe(15);
-  });
-
-  it("adds 35 points for a critical check", () => {
-    expect(calculateRiskScore([{ level: "critical" }])).toBe(35);
-  });
-
-  it("adds 20 points for a warning check", () => {
-    expect(calculateRiskScore([{ level: "warning" }])).toBe(20);
-  });
-
-  it("adds 60 points for a malicious check", () => {
-    expect(calculateRiskScore([{ level: "malicious" }])).toBe(60);
-  });
-
-  it("adds additional risk for many dependencies", () => {
-    expect(calculateRiskScore([{ total: 100 }])).toBe(20);
-  });
-
-  it("adds 10 points for more than 40 dependencies", () => {
-    expect(calculateRiskScore([{ total: 50 }])).toBe(10);
-  });
-
-  it("does not add dependency risk at exactly 40 dependencies", () => {
-    expect(calculateRiskScore([{ total: 40 }])).toBe(0);
-  });
-
-  it("adds additional risk for a large package", () => {
-    expect(calculateRiskScore([{ size: 20_000_000 }])).toBe(20);
-  });
-
-  it("adds 10 points for packages larger than 5 MB", () => {
-    expect(calculateRiskScore([{ size: 6_000_000 }])).toBe(10);
-  });
-
-  it("combines multiple risk factors", () => {
-    const check = {
-      level: "critical",
-      total: 100,
-      size: 20_000_000,
+  it("applies risk for critical and malicious checks", () => {
+    const checks = {
+      security: { level: "malicious" },     // +60
+      maintenance: { level: "critical" },   // +35
+      typosquatting: { level: "critical" }, // +20
+      dependencyRisk: { level: "critical" }, // +15
+      packageSize: { level: "critical" },   // +10
     };
 
-    // 35 critical + 20 dependencies + 20 size = 75
-    expect(calculateRiskScore([check])).toBe(75);
+    expect(calculateRiskScore(checks)).toBe(100);
   });
 
-  it("never returns more than 100", () => {
-    const checks = [
-      {
-        level: "malicious",
-        total: 100,
-        target: true,
-        size: 20_000_000,
-      },
-      null,
-    ];
+  it("reduces risk for ok levels", () => {
+    const checks = {
+      security: { level: "ok" },        // -30
+      maintenance: { level: "ok" },     // -20
+      dependencyRisk: { level: "ok" },  // -5
+      packageSize: { level: "ok" },     // -5
+    };
+
+    expect(calculateRiskScore(checks)).toBe(0);
+  });
+
+  it("handles warning levels", () => {
+    const checks = {
+      popularity: { level: "warning" },      // +10
+      maintenance: { level: "warning" },     // +10
+      typosquatting: { level: "warning" },   // +10
+      installScripts: { level: "warning" },  // +15
+      dependencyRisk: { level: "warning" },  // +5
+      packageSize: { level: "warning" },     // +5
+    };
+
+    expect(calculateRiskScore(checks)).toBe(55);
+  });
+
+  it("never returns below 0", () => {
+    const checks = {
+      security: { level: "ok" },        // -30
+      maintenance: { level: "ok" },     // -20
+    };
+
+    expect(calculateRiskScore(checks)).toBe(0);
+  });
+
+  it("never returns above 100", () => {
+    const checks = {
+      security: { level: "malicious" },     // +60
+      lastUpdate: { level: "critical" },    // +25
+      maintainerChange: { level: "critical" }, // +25
+      dependencyRisk: { level: "critical" }, // +15
+      packageSize: { level: "critical" },   // +10
+    };
 
     expect(calculateRiskScore(checks)).toBe(100);
   });
@@ -308,15 +318,4 @@ describe("checkLastUpdate", () => {
 
     expect(result.level).toBe("ok");
   });
-});
-
-it("adds additional risk when a target is present", () => {
-  expect(
-    calculateRiskScore([
-      {
-        level: "critical",
-        target: true,
-      },
-    ]),
-  ).toBe(70);
 });
