@@ -97,7 +97,8 @@ export const checkCommand = new Command()
 
     const selectedMeta = data.versions?.[selectedVersion];
 
-    if (!selectedMeta) {    //because of this we don't need so many try and catches, because this blocks the most
+    if (!selectedMeta) {
+      //because of this we don't need so many try and catches, because this blocks the most
       spinner.fail(
         chalk.red(`Version '${selectedVersion}' not found for ${pkg}.`),
       );
@@ -110,7 +111,7 @@ export const checkCommand = new Command()
       spinner.start("Getting 'RepoAge' ...");
       const repoAge = checkRepoAge(data.time?.created);
 
-      if(repoAge?.er){
+      if (repoAge?.er) {
         ErrorOccurred(repoAge, spinner);
       }
 
@@ -179,17 +180,20 @@ export const checkCommand = new Command()
       spinner.succeed("The check has been completed.");
       spinner.start("generating output");
 
-      const riskScore = calculateRiskScore([
+      const riskScore = calculateRiskScore({
         repoAge,
         lastUpdate,
         maintainerChange,
         security,
         versionSecurity,
+        popularity,
+        maintenance,
+        community,
         dependencyRisk,
         packageSize,
         installScripts,
         typosquatting,
-      ]);
+      });
 
       const healthScore = calcHealthScore({
         security,
@@ -289,8 +293,9 @@ export const checkCommand = new Command()
     process.exit(0);
   });
 
-  function ErrorOccurred(step: any, spinner: any){    //FIXME: should not be any 
-    console.log(chalk.redBright(step.er));
-    spinner.fail("An error occurred!");
-    process.exit(1);
-  }
+function ErrorOccurred(step: any, spinner: any) {
+  //FIXME: should not be any
+  console.log(chalk.redBright(step.er));
+  spinner.fail("An error occurred!");
+  process.exit(1);
+}

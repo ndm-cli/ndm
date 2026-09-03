@@ -1,33 +1,63 @@
-export function calculateRiskScore(checks: any[]) {
+export function calculateRiskScore(checks: any) {
   let score = 0;
 
-  for (const c of checks) {
-    if (!c) {
-      score += 15; // missing data = suspicious
-      continue;
-    }
+  // --- RepoAge ---
+  if (checks.repoAge?.level === "ok") score -= 5;
+  if (checks.repoAge?.level === "warning") score += 5;
+  if (checks.repoAge?.level === "critical") score += 15;
 
-    if (c.level === "critical") score += 35;
-    if (c.level === "warning") score += 20;
-    if (c.level === "malicious") score += 60;
+  // --- LastUpdate ---
+  if (checks.lastUpdate?.level === "ok") score -= 10;
+  if (checks.lastUpdate?.level === "warning") score += 10;
+  if (checks.lastUpdate?.level === "critical") score += 25;
 
-    // Extra nuance: dependency count
-    if (typeof c.total === "number") {
-      if (c.total > 80) score += 20;
-      else if (c.total > 40) score += 10;
-    }
-    if (c.target) {
-      // typosquatting detected
-      if (c.level === "critical") score += 35;
-      if (c.level === "warning") score += 15;
-    }
+  // --- MaintainerChanges ---
+  if (checks.maintainerChange?.level === "ok") score -= 15;
+  if (checks.maintainerChange?.level === "warning") score += 10;
+  if (checks.maintainerChange?.level === "critical") score += 25;
 
-    // Extra nuance: package size
-    if (typeof c.size === "number") {
-      if (c.size > 10_000_000) score += 20;
-      else if (c.size > 5_000_000) score += 10;
-    }
-  }
+  // --- Security (Snyk) ---
+  if (checks.security?.level === "ok") score -= 30;
+  if (checks.security?.level === "critical") score += 35;
+  if (checks.security?.level === "malicious") score += 60;
 
-  return Math.min(score, 100);
+  // --- Version Security (npmjs.org) ---
+  if (checks.versionSecurity?.level === "ok") score -= 20;
+  if (checks.versionSecurity?.level === "warning") score += 15;
+  if (checks.versionSecurity?.level === "critical") score += 35;
+
+  // --- Popularity ---
+  if (checks.popularity?.level === "excellent") score -= 5;
+  if (checks.popularity?.level === "good") score -= 2;
+  if (checks.popularity?.level === "warning") score += 10;
+
+  // --- Maintenance (repoAge + lastUpdate) ---
+  if (checks.maintenance?.level === "ok") score -= 20;
+  if (checks.maintenance?.level === "warning") score += 10;
+  if (checks.maintenance?.level === "critical") score += 35;
+
+  // --- Community ---
+  if (checks.community?.level === "ok") score -= 10;
+  if (checks.community?.level === "warning") score += 8;
+
+  // --- Typosquatting ---
+  if (checks.typosquatting?.level === "ok") score -= 5;
+  if (checks.typosquatting?.level === "warning") score += 10;
+  if (checks.typosquatting?.level === "critical") score += 20;
+
+  // --- Install scripts ---
+  if (checks.installScripts?.level === "ok") score -= 5;
+  if (checks.installScripts?.level === "warning") score += 15;
+
+  // --- Dependency risk ---
+  if (checks.dependencyRisk?.level === "ok") score -= 5;
+  if (checks.dependencyRisk?.level === "warning") score += 5;
+  if (checks.dependencyRisk?.level === "critical") score += 15;
+
+  // --- Package size ---
+  if (checks.packageSize?.level === "ok") score -= 5;
+  if (checks.packageSize?.level === "warning") score += 5;
+  if (checks.packageSize?.level === "critical") score += 10;
+
+  return Math.min(Math.max(score, 0), 100);
 }
