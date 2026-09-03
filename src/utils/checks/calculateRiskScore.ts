@@ -36,10 +36,6 @@ export function calculateRiskScore(checks: any) {
   if (checks.maintenance?.level === "warning") score += 10;
   if (checks.maintenance?.level === "critical") score += 35;
 
-  // --- Community ---
-  if (checks.community?.level === "ok") score -= 10;
-  if (checks.community?.level === "warning") score += 8;
-
   // --- Typosquatting ---
   if (checks.typosquatting?.level === "ok") score -= 5;
   if (checks.typosquatting?.level === "warning") score += 10;

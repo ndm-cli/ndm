@@ -188,7 +188,6 @@ export const checkCommand = new Command()
         versionSecurity,
         popularity,
         maintenance,
-        community,
         dependencyRisk,
         packageSize,
         installScripts,
@@ -196,15 +195,17 @@ export const checkCommand = new Command()
       });
 
       const healthScore = calcHealthScore({
+        repoAge,
+        lastUpdate,
+        maintainerChange,
         security,
         versionSecurity,
         popularity,
         maintenance,
-        community,
-        typosquatting,
-        installScripts,
         dependencyRisk,
         packageSize,
+        installScripts,
+        typosquatting,
       });
 
       console.log(
@@ -265,8 +266,6 @@ export const checkCommand = new Command()
 
       console.log(chalk.bold("Maintenance:"));
       console.log("  " + maintenance.message + "\n");
-
-      console.log(chalk.bold("Community:"));
       console.log("  " + community.message + "\n");
 
       console.log(chalk.bold("Typosquatting:"));
@@ -294,7 +293,7 @@ export const checkCommand = new Command()
   });
 
 function ErrorOccurred(step: any, spinner: any) {
-  //FIXME: should not be any
+  //FIXME: should not be any type
   console.log(chalk.redBright(step.er));
   spinner.fail("An error occurred!");
   process.exit(1);

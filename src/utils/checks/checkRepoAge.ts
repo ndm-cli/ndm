@@ -11,10 +11,17 @@ export function checkRepoAge(created: string) {
     let level = "ok";
     let message = chalk.green(`Repo age: ${Math.floor(ageDays)} days`);
 
-    if (ageDays < 22) {
+    if (ageDays <= 10) {
+      level = "critical";
+      message = chalk.redBright(
+        `⚠ Repo is very new (${Math.floor(ageDays)} days)`,
+      );
+    }
+
+    if (ageDays > 10 && ageDays < 22) {
       level = "warning";
       message = chalk.yellowBright(
-        `⚠ Repo is very new (${Math.floor(ageDays)} days)`,
+        `⚠ Repo is new (${Math.floor(ageDays)} days)`,
       );
     }
 
