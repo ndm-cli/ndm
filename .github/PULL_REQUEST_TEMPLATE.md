@@ -2,7 +2,7 @@
 
 ## Description
 
-Please describe your changes.
+<!-- Please describe your changes. -->
 
 ---
 
@@ -36,7 +36,7 @@ Fixes #
 
 ## Testing
 
-Describe how you tested your changes.
+<!-- Describe how you tested your changes. -->
 
 - [ ] Local testing
 - [ ] Existing tests pass
@@ -56,4 +56,4 @@ Describe how you tested your changes.
 
 ## Additional Notes
 
-Anything else reviewers should know?
+<!-- Anything else reviewers should know? -->

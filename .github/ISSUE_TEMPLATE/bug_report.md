@@ -8,7 +8,7 @@ assignees: ""
 
 ## Description
 
-A clear and concise description of the bug.
+<!-- A clear and concise description of the bug. -->
 
 ---
 
@@ -22,13 +22,13 @@ A clear and concise description of the bug.
 
 ## Expected Behavior
 
-What should happen?
+<!-- What should happen? -->
 
 ---
 
 ## Actual Behavior
 
-What happened instead?
+<!-- What happened instead? -->
 
 ---
 
@@ -43,4 +43,4 @@ What happened instead?
 
 ## Logs
 
-Paste any relevant logs here.
+<!-- Paste any relevant logs here. -->
