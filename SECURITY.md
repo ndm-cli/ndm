@@ -8,7 +8,7 @@ If you discover a security vulnerability, **please do not disclose it publicly**
 
 Instead, report the issue privately by email:
 
-**ndm-cli@protonmail.com**
+**support@ndm-cli.dev**
 
 Please include as much information as possible, such as:
 
