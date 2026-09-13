@@ -1,0 +1,25 @@
+version: 2
+
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+
+    schedule:
+      interval: "daily"
+
+    open-pull-requests-limit: 10
+
+    groups:
+      pnpm-dependencies:
+        patterns:
+          - "*"
+
+    labels:
+      - "dependabot"
+      - "security"
+      - "pnpm"
+
+    reviewers:
+      - "entenute"
+
+    rebase-strategy: "auto"
