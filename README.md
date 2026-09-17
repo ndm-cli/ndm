@@ -164,14 +164,14 @@ ndm info
 * [x] Define initial CLI commands
 * [ ] Develop the Python-powered sandbox backend
 
-  * [ ] Start CubeSandbox and install packages inside it
+  * [ ] Start Open Sandbox and install packages inside it
 
     * [ ] Sandbox hardening
     * [ ] Intercept network traffic with mitmproxy
   * [ ] Execute installed packages
 
     * [ ] Run `npm install` and capture lifecycle scripts
-    * [ ] Run a dynamic fuzzing harness
+    * [ ] Run a script, that gets the functions of a package
   * [ ] Collect system activity and logs
 
     * [ ] Collect system calls with `strace`
