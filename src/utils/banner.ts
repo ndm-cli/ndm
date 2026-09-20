@@ -6,7 +6,7 @@ export function printBanner() {
     chalk.cyan(
       figlet.textSync("NDM", {
         horizontalLayout: "full",
-      }),
-    ),
+      })
+    )
   );
 }

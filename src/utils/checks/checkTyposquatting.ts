@@ -40,7 +40,7 @@ function levenshtein(a: string, b: string): number {
       matrix[i][j] = Math.min(
         matrix[i - 1][j] + 1,
         matrix[i][j - 1] + 1,
-        matrix[i - 1][j - 1] + cost,
+        matrix[i - 1][j - 1] + cost
       );
     }
   }
@@ -95,7 +95,7 @@ export function checkTyposquatting(pkg: string, popularityDownloads: number) {
         level: "ok",
         er: false,
         message: chalk.green(
-          `Name is similar to '${target}', but popularity is high (${popularityDownloads.toLocaleString()} downloads).`,
+          `Name is similar to '${target}', but popularity is high (${popularityDownloads.toLocaleString()} downloads).`
         ),
         target,
       };
@@ -106,7 +106,7 @@ export function checkTyposquatting(pkg: string, popularityDownloads: number) {
         level: "warning",
         er: false,
         message: chalk.yellow(
-          `Name is similar to '${target}' — possible typosquatting. Popularity is moderate (${popularityDownloads.toLocaleString()} downloads).`,
+          `Name is similar to '${target}' — possible typosquatting. Popularity is moderate (${popularityDownloads.toLocaleString()} downloads).`
         ),
         target,
       };
@@ -116,7 +116,7 @@ export function checkTyposquatting(pkg: string, popularityDownloads: number) {
       level: "critical",
       er: false,
       message: chalk.redBright(
-        `Name is similar to '${target}' — HIGH RISK of typosquatting. Very low popularity (${popularityDownloads.toLocaleString()} downloads).`,
+        `Name is similar to '${target}' — HIGH RISK of typosquatting. Very low popularity (${popularityDownloads.toLocaleString()} downloads).`
       ),
       target,
     };

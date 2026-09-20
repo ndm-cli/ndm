@@ -73,7 +73,7 @@ describe("checkVersionVulns", () => {
       "fetch",
       vi.fn().mockResolvedValue({
         ok: false,
-      }),
+      })
     );
 
     const result = await checkVersionVulns("example-package", "1.0.0");
@@ -83,10 +83,7 @@ describe("checkVersionVulns", () => {
   });
 
   it("returns unknown when fetch throws an error", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockRejectedValue(new Error("Network error")),
-    );
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Network error")));
 
     const result = await checkVersionVulns("example-package", "1.0.0");
 
@@ -102,7 +99,7 @@ describe("checkVersionVulns", () => {
         json: async () => ({
           deprecated: "This version is no longer supported",
         }),
-      }),
+      })
     );
 
     const result = await checkVersionVulns("example-package", "1.0.0");
@@ -131,7 +128,7 @@ describe("checkVersionVulns", () => {
         json: async () => ({
           vulnerabilities,
         }),
-      }),
+      })
     );
 
     const result = await checkVersionVulns("example-package", "1.0.0");
@@ -146,7 +143,7 @@ describe("checkVersionVulns", () => {
       vi.fn().mockResolvedValue({
         ok: true,
         json: async () => ({}),
-      }),
+      })
     );
 
     const result = await checkVersionVulns("example-package", "1.0.0");

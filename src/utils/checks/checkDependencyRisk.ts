@@ -16,9 +16,7 @@ export function checkDependencyRisk(pkgJson: any) {
   if (total > 80) {
     return {
       level: "critical",
-      message: chalk.red(
-        `Package has a very large dependency graph (${total} dependencies)`,
-      ),
+      message: chalk.red(`Package has a very large dependency graph (${total} dependencies)`),
       total,
     };
   }
@@ -26,9 +24,7 @@ export function checkDependencyRisk(pkgJson: any) {
   if (total > 40) {
     return {
       level: "warning",
-      message: chalk.yellow(
-        `Package has a large dependency graph (${total} dependencies)`,
-      ),
+      message: chalk.yellow(`Package has a large dependency graph (${total} dependencies)`),
       total,
     };
   }

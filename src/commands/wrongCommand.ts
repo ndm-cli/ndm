@@ -6,9 +6,7 @@ import { spawn } from "child_process";
 
 function getLevenshteinDistance(a: string, b: string): number {
   const matrix = Array.from({ length: a.length + 1 }, (_, i) =>
-    Array.from({ length: b.length + 1 }, (_, j) =>
-      i === 0 ? j : j === 0 ? i : 0,
-    ),
+    Array.from({ length: b.length + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0))
   );
   for (let i = 1; i <= a.length; i++) {
     for (let j = 1; j <= b.length; j++) {
@@ -18,7 +16,7 @@ function getLevenshteinDistance(a: string, b: string): number {
         matrix[i][j] = Math.min(
           matrix[i - 1][j] + 1,
           matrix[i][j - 1] + 1,
-          matrix[i - 1][j - 1] + 1,
+          matrix[i - 1][j - 1] + 1
         );
       }
     }
@@ -29,7 +27,7 @@ function getLevenshteinDistance(a: string, b: string): number {
 export async function wrongCommandAction(
   unknownCommand: string,
   extraArgs: string[],
-  mainProgram: Command,
+  mainProgram: Command
 ) {
   const availableCommands = mainProgram.commands;
 
@@ -46,43 +44,36 @@ export async function wrongCommandAction(
 
   console.error(
     chalk.redBright(
-      `\n✕ Error: The command "${chalk.yellowBright(unknownCommand)}" is not a valid command.`,
-    ),
+      `\n✕ Error: The command "${chalk.yellowBright(unknownCommand)}" is not a valid command.`
+    )
   );
 
   if (bestMatch) {
-    console.log(
-      chalk.cyan(`? Did you mean "${bestMatch.name()}"? Let's fix that:\n`),
-    );
+    console.log(chalk.cyan(`? Did you mean "${bestMatch.name()}"? Let's fix that:\n`));
     //when there is a similar command the CLI asks the user what he wants to do
     try {
-      const answers = await select(
-      
-        {
-          message: "Select an action:",
-          choices: [
-            {
-              name: `Run: ndm ${bestMatch.name()}`, //run the command that looks similar
-              value: "run",
-            },
-            {
-              name: "Show help (ndm help)", //run the help command
-              value: "help",
-            },
-            {
-              name: "Exit", //or just exit the menue
-              value: "exit",
-            },
-          ],
-        },
-      );
+      const answers = await select({
+        message: "Select an action:",
+        choices: [
+          {
+            name: `Run: ndm ${bestMatch.name()}`, //run the command that looks similar
+            value: "run",
+          },
+          {
+            name: "Show help (ndm help)", //run the help command
+            value: "help",
+          },
+          {
+            name: "Exit", //or just exit the menue
+            value: "exit",
+          },
+        ],
+      });
 
       if (answers === "run") {
         //runs the similar command
         console.log("");
-        const spinner = ora(
-          chalk.blue(`Initializing "${bestMatch.name()}"...`),
-        ).start();
+        const spinner = ora(chalk.blue(`Initializing "${bestMatch.name()}"...`)).start();
 
         const fullArgs = [bestMatch.name(), ...extraArgs].toString();
 

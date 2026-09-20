@@ -18,9 +18,7 @@ export function checkPackageSize(latestMeta: any) {
   if (size > 10_000_000) {
     return {
       level: "critical",
-      message: chalk.red(
-        `Package is very large (${Math.round(size / 1024 / 1024)} MB unpacked)`,
-      ),
+      message: chalk.red(`Package is very large (${Math.round(size / 1024 / 1024)} MB unpacked)`),
       size,
     };
   }
@@ -32,9 +30,7 @@ export function checkPackageSize(latestMeta: any) {
   if (size > 5_000_000) {
     return {
       level: "warning",
-      message: chalk.yellow(
-        `Package is large (${Math.round(size / 1024 / 1024)} MB unpacked)`,
-      ),
+      message: chalk.yellow(`Package is large (${Math.round(size / 1024 / 1024)} MB unpacked)`),
       size,
     };
   }
@@ -43,9 +39,7 @@ export function checkPackageSize(latestMeta: any) {
   // Reality: This is the typical range for 90% of all npm packages.
   return {
     level: "ok",
-    message: chalk.green(
-      `Package size: ${Math.round(size / 1024 / 1024 * 10) / 10} MB unpacked`,
-    ),
+    message: chalk.green(`Package size: ${Math.round((size / 1024 / 1024) * 10) / 10} MB unpacked`),
     size,
   };
 }

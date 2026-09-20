@@ -23,9 +23,7 @@ export async function checkSnykVulns(pkg: string) {
     if (html.includes("Malicious Package")) {
       return {
         level: "malicious",
-        message: chalk.redBright(
-          "⚠ This package is marked as MALICIOUS by Snyk",
-        ),
+        message: chalk.redBright("⚠ This package is marked as MALICIOUS by Snyk"),
         vulns: ["MALICIOUS PACKAGE"],
         snykScore: 0,
         moreInfo: url,

@@ -33,8 +33,8 @@ export const checkCommand = new Command()
     if (!pkg) {
       console.log(
         chalk.yellow(
-          `You can also run this command directly as: ${chalk.rgb(183, 85, 253)("ndm check <package> <version>")}\n`,
-        ),
+          `You can also run this command directly as: ${chalk.rgb(183, 85, 253)("ndm check <package> <version>")}\n`
+        )
       );
 
       pkg = await askForPackageName("Which package should be checked?");
@@ -77,8 +77,8 @@ export const checkCommand = new Command()
     if (!carryOn) {
       console.log(
         chalk.redBright(
-          `${chalk.cyanBright("ndm")} stopped checking package: '${chalk.yellowBright(pkg)}'`,
-        ),
+          `${chalk.cyanBright("ndm")} stopped checking package: '${chalk.yellowBright(pkg)}'`
+        )
       );
       process.exit(1);
     }
@@ -99,9 +99,7 @@ export const checkCommand = new Command()
 
     if (!selectedMeta) {
       //because of this we don't need so many try and catches, because this blocks the most
-      spinner.fail(
-        chalk.red(`Version '${selectedVersion}' not found for ${pkg}.`),
-      );
+      spinner.fail(chalk.red(`Version '${selectedVersion}' not found for ${pkg}.`));
       process.exit(1);
     }
 
@@ -123,9 +121,7 @@ export const checkCommand = new Command()
 
       const maintainerChange = maintainerChangeRaw ?? {
         level: "ok",
-        message: chalk.yellowBright(
-          "Maintainer data unavailable or insufficient versions",
-        ),
+        message: chalk.yellowBright("Maintainer data unavailable or insufficient versions"),
       };
 
       spinner.text = "Getting 'Security Information' from Snyk ...";
@@ -209,11 +205,7 @@ export const checkCommand = new Command()
       });
 
       console.log(
-        chalk.bold.rgb(
-          183,
-          85,
-          253,
-        )(`=== SECURITY REPORT for ${pkg}@${selectedVersion} ===\n`),
+        chalk.bold.rgb(183, 85, 253)(`=== SECURITY REPORT for ${pkg}@${selectedVersion} ===\n`)
       );
 
       console.log(repoAge?.message);
@@ -223,9 +215,7 @@ export const checkCommand = new Command()
 
       if (security.snykScore !== null) {
         console.log(
-          chalk.bold(`Snyk Health Score:`) +
-            " " +
-            chalk.cyan(`${security.snykScore}/100 \n`),
+          chalk.bold(`Snyk Health Score:`) + " " + chalk.cyan(`${security.snykScore}/100 \n`)
         );
       }
 

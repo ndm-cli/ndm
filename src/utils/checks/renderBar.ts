@@ -4,19 +4,14 @@ type NamedColor = "green" | "red" | "yellow";
 type RGB = `(${number}, ${number}, ${number})`;
 type HEX = `#${string}`;
 
-export function renderBar(
-  score: number,
-  color: NamedColor | RGB | HEX = "green"
-) {
+export function renderBar(score: number, color: NamedColor | RGB | HEX = "green") {
   const total = 30;
   const filled = Math.round((score / 100) * total);
   const empty = total - filled;
 
   const colorFn = resolveColor(color);
 
-  const bar =
-    colorFn("█".repeat(filled)) +
-    chalk.gray("░".repeat(empty));
+  const bar = colorFn("█".repeat(filled)) + chalk.gray("░".repeat(empty));
 
   return `${bar} ${score}/100`;
 }
