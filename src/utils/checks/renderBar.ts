@@ -29,12 +29,18 @@ function resolveColor(color: NamedColor | RGB | HEX) {
 
   // 3. RGB (r, g, b)
   if (color.startsWith("(") && color.endsWith(")")) {
-    const [r, g, b] = color
+    const values = color
       .slice(1, -1)
       .split(",")
-      .map((n) => Number(n.trim()));
+      .map((value) => Number(value.trim()));
 
-    return chalk.rgb(r, g, b);
+    if (values.length === 3) {
+      const [r, g, b] = values;
+
+      if (r !== undefined && g !== undefined && b !== undefined) {
+        return chalk.rgb(r, g, b);
+      }
+    }
   }
 
   // 4. Fallback

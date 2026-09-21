@@ -23,9 +23,18 @@ export function checkMaintainerChange(data: any, selectedVersion: string) {
 
   const currentMaintainers = versions[selectedVersion]?.maintainers || [];
 
-  // ⭐ HYBRID MODE: If fewer than 3 previous versions → old behavior
+  // HYBRID MODE: If fewer than 3 previous versions old behavior
   if (previousVersions.length < 3) {
-    const prevVersion = previousVersions[previousVersions.length - 1].version;
+    const previousVersion = previousVersions.at(-1);
+
+    if (previousVersion === undefined) {
+      return {
+        level: "unknown",
+        message: chalk.gray("Not enough version history to evaluate maintainer changes"),
+      };
+    }
+
+    const prevVersion = previousVersion.version;
     const prevMaintainers = versions[prevVersion]?.maintainers || [];
 
     const changed = JSON.stringify(currentMaintainers) !== JSON.stringify(prevMaintainers);
@@ -43,7 +52,7 @@ export function checkMaintainerChange(data: any, selectedVersion: string) {
     };
   }
 
-  // ⭐ NEW SYSTEM: full stability analysis
+  // NEW SYSTEM: full stability analysis
   const cleanVersions = previousVersions.filter((v) => {
     const m = versions[v.version]?.maintainers;
     if (!Array.isArray(m) || m.length === 0) return false;

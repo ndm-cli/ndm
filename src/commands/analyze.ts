@@ -33,7 +33,7 @@ export const analyzeCommand = new Command()
         console.log(chalk.red(`Package '${pkg}' not found on npm.\n`));
         pkg = await askForPackageName("Which package should be analysed?");
       }
-    } catch (error) {
+    } catch {
       console.log(chalk.redBright("An error has occurred"));
     }
 
@@ -81,9 +81,8 @@ export const analyzeCommand = new Command()
 
     try {
       await getAnalysViaServer(pkg, selectedVersion);
-    } catch (error) {
-      spinner.fail("Analysis via Server failed!");
-      console.error(chalk.redBright(error));
+    } catch {
+      console.log(chalk.redBright("An error has occurred"));
       process.exit(1);
     }
     spinner.succeed(chalk.green("Analysis via Server finished"));

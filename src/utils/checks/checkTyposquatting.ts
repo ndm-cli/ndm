@@ -28,41 +28,52 @@ const COMMON_PACKAGES = [
 // --- Levenshtein ---
 function levenshtein(a: string, b: string): number {
   const matrix: number[][] = [];
+
   const alen = a.length;
   const blen = b.length;
 
-  for (let i = 0; i <= alen; i++) matrix[i] = [i];
-  for (let j = 0; j <= blen; j++) matrix[0][j] = j;
+  for (let i = 0; i <= alen; i++) {
+    matrix[i] = [i];
+  }
+
+  for (let j = 0; j <= blen; j++) {
+    matrix[0]![j] = j;
+  }
 
   for (let i = 1; i <= alen; i++) {
     for (let j = 1; j <= blen; j++) {
       const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      matrix[i][j] = Math.min(
-        matrix[i - 1][j] + 1,
-        matrix[i][j - 1] + 1,
-        matrix[i - 1][j - 1] + cost
+
+      matrix[i]![j] = Math.min(
+        matrix[i - 1]![j]! + 1,
+        matrix[i]![j - 1]! + 1,
+        matrix[i - 1]![j - 1]! + cost
       );
     }
   }
 
-  return matrix[alen][blen];
+  return matrix[alen]![blen]!;
 }
 
-// --- Normalize package name ---
 function normalizeName(pkg: string): string {
   pkg = pkg.toLowerCase();
 
   // Remove scope
   if (pkg.startsWith("@")) {
-    pkg = pkg.split("/")[1] || pkg;
+    const unscopedName = pkg.split("/")[1];
+
+    if (unscopedName !== undefined) {
+      pkg = unscopedName;
+    }
   }
 
   // Split by hyphens
   const parts = pkg.split("-");
+  const firstPart = parts[0];
 
   // If first part matches a known package, return it
-  if (COMMON_PACKAGES.includes(parts[0])) {
-    return parts[0];
+  if (firstPart !== undefined && COMMON_PACKAGES.includes(firstPart)) {
+    return firstPart;
   }
 
   // Otherwise return full name

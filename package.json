@@ -24,6 +24,8 @@
     "prepare": "pnpm run build",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint . --fix",
     "test": "vitest run",
     "test:watch": "vitest"
   },
@@ -70,6 +72,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.5.1",
+    "oxlint": "^1.83.0",
     "prettier": "^3.9.7",
     "ts-node": "^10.9.2",
     "typescript": "^7.0.2",

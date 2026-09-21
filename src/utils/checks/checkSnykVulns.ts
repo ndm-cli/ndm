@@ -35,13 +35,18 @@ export async function checkSnykVulns(pkg: string) {
     const vulns: string[] = [];
     let match;
     while ((match = vulnRegex.exec(html)) !== null) {
-      vulns.push(match[1]);
+      const vulnerability = match[1];
+
+      if (vulnerability !== undefined) {
+        vulns.push(vulnerability);
+      }
     }
 
     // Health score
     const scoreRegex = /Package Health Score[^]*?(\d{1,3})\/100/;
     const scoreMatch = html.match(scoreRegex);
-    const snykScore = scoreMatch ? parseInt(scoreMatch[1], 10) : null;
+
+    const snykScore = scoreMatch?.[1] !== undefined ? parseInt(scoreMatch[1], 10) : null;
 
     return {
       level: vulns.length > 0 ? "critical" : "ok",

@@ -48,7 +48,7 @@ export const checkCommand = new Command()
         console.log(chalk.red(`Package '${pkg}' not found on npm.\n`));
         pkg = await askForPackageName("Which package should be checked?");
       }
-    } catch (error) {
+    } catch {
       console.log(chalk.redBright("An error has occurred"));
     }
     pkg = pkg.trim();
@@ -274,9 +274,8 @@ export const checkCommand = new Command()
       console.log("  " + renderBar(healthScore, "green") + "\n");
 
       spinner.succeed(chalk.rgb(183, 85, 253)("ndm check finished"));
-    } catch (error) {
-      spinner.fail("Something went wrong :(");
-      console.error(chalk.red(`Error Message: ${error}`));
+    } catch {
+      console.log(chalk.redBright("An error has occurred"));
       process.exit(1);
     }
     process.exit(0);
