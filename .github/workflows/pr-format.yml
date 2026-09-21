@@ -16,11 +16,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
 
       - name: Setup pnpm
         uses: pnpm/action-setup@fe02b34f77f8bc703788d5817da081398fad5dd2 # v4 (nicht die aktuellste Version)
         with:
-          version: 11
+          version: 11.17.0
 
       - name: Setup Node.js
         uses: actions/setup-node@8f152de45cc393bb48ce5d89d36b731f54556e65 # v4 (nicht die aktuellste Version)
@@ -36,28 +38,53 @@ jobs:
         run: pnpm format:check
         continue-on-error: true
 
-      - name: Comment on PR
+      - name: Create or update formatting comment
         if: steps.format.outcome == 'failure'
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         with:
           script: |
-            github.rest.issues.createComment({
+            const marker = '<!-- ndm-format-check -->';
+
+            const body = [
+              marker,
+              '',
+              '🎨 **Formatting check failed.**',
+              '',
+              'Some files are not formatted according to the NDM code style.',
+              '',
+              'Please run:',
+              '```bash',
+              'pnpm format',
+              '```',
+              '',
+              'and push the formatting changes to this pull request.'
+            ].join('\n');
+
+            const { data: comments } = await github.rest.issues.listComments({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              issue_number: context.issue.number,
-              body: [
-                "🎨 **Formatting check failed.**",
-                "",
-                "Some files are not formatted according to the NDM code style.",
-                "",
-                "Please run:",
-                "```bash",
-                "pnpm format",
-                "```",
-                "",
-                "and push the formatting changes to this pull request."
-              ].join('\n')
-            })
+              issue_number: context.issue.number
+            });
+
+            const existing = comments.find(comment =>
+              comment.body?.includes(marker)
+            );
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body
+              });
+            }
 
       - name: Fail workflow if formatting is incorrect
         if: steps.format.outcome == 'failure'
