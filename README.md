@@ -12,10 +12,10 @@
 </div>
 
 ---
+
 <div align="center">
 
 ![NDM Badge](https://custom-icon-badges.demolab.com/badge/Node_Dependency_Monitor-NDM?style=for-the-badge&logo=ndm&label=NDM&labelColor=white&color=gray)
-
 
 ![stars](https://custom-icon-badges.demolab.com/github/stars/ndm-cli/ndm?logo=star&style=flat) ![issues](https://custom-icon-badges.demolab.com/github/issues-raw/ndm-cli/ndm?logo=issue) ![LISENCE](https://custom-icon-badges.demolab.com/github/license/ndm-cli/ndm?logo=law)
 
@@ -23,15 +23,15 @@
 
 ## Contents
 
-* [About](#about-the-project)
-* [Features](#features)
-* [Built With](#built-with)
-* [Getting Started](#getting-started)
-* [Installation](#installation-development)
-* [Roadmap](#roadmap)
-* [Contributing](#contributing)
-* [License](#license)
-* [Contact](#contact)
+- [About](#about-the-project)
+- [Features](#features)
+- [Built With](#built-with)
+- [Getting Started](#getting-started)
+- [Installation](#installation-development)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [License](#license)
+- [Contact](#contact)
 
 # Node Dependency Monitor
 
@@ -51,15 +51,15 @@ The project consists of a CLI, a sandbox-based analysis backend, a behavior engi
 
 ## Features
 
-* Static npm package analysis (`ndm check`)
-* Dynamic sandbox execution (`ndm analyze`)
-* Isolated package execution
-* Behavior scoring engine
-* Event and activity timeline
-* Risk reports
-* Filesystem, network, process and other behavior monitoring
-* CLI interface
-* Python-powered sandbox backend
+- Static npm package analysis (`ndm check`)
+- Dynamic sandbox execution (`ndm analyze`)
+- Isolated package execution
+- Behavior scoring engine
+- Event and activity timeline
+- Risk reports
+- Filesystem, network, process and other behavior monitoring
+- CLI interface
+- Python-powered sandbox backend
 
 ### Built With
 
@@ -67,16 +67,16 @@ The project consists of a CLI, a sandbox-based analysis backend, a behavior engi
 ![TypeScript](https://ziadoua.github.io/m3-Markdown-Badges/badges/TypeScript/typescript1.svg)
 ![Git](https://ziadoua.github.io/m3-Markdown-Badges/badges/Git/git2.svg)
 ![Github](https://ziadoua.github.io/m3-Markdown-Badges/badges/Github/github1.svg)
-![PNPM](https://img.shields.io/badge/pnpm-%234a4a4a.svg?style=for-the-badge\&logo=pnpm\&logoColor=f69220)
+![PNPM](https://img.shields.io/badge/pnpm-%234a4a4a.svg?style=for-the-badge&logo=pnpm&logoColor=f69220)
 
 #### Packages
 
-* [Commander](https://github.com/tj/commander.js)
-* [chalk](https://github.com/chalk/chalk)
-* [inquirer](https://github.com/SBoudrias/Inquirer.js/)
-* [configstore](https://github.com/sindresorhus/configstore)
-* [figlet](https://github.com/patorjk/figlet-cli)
-* [ora](https://github.com/sindresorhus/ora)
+- [Commander](https://github.com/tj/commander.js)
+- [chalk](https://github.com/chalk/chalk)
+- [inquirer](https://github.com/SBoudrias/Inquirer.js/)
+- [configstore](https://github.com/sindresorhus/configstore)
+- [figlet](https://github.com/patorjk/figlet-cli)
+- [ora](https://github.com/sindresorhus/ora)
 
 ## Getting Started
 
@@ -87,7 +87,7 @@ This pacakge is (or will be) published on ![npm](https://ziadoua.github.io/m3-Ma
 For npm:
 `npm install -g @node-dependency-monitor/ndm`
 
-For pnpm: 
+For pnpm:
 `pnpm add -g @node-dependency-monitor/ndm`
 
 For bun:
@@ -104,9 +104,9 @@ When you want to contribute to ndm:
 
 Make sure you have the following installed:
 
-* [Node.js](https://nodejs.org/)
-* [pnpm](https://pnpm.io/)
-* Git
+- [Node.js](https://nodejs.org/)
+- [pnpm](https://pnpm.io/)
+- Git
 
 ### Installation (Development)
 
@@ -161,29 +161,33 @@ ndm info
 
 ## Roadmap
 
-* [x] Define initial CLI commands
-* [ ] Develop the Python-powered sandbox backend
+- [x] Define initial CLI commands
+- [ ] Develop the Python-powered sandbox backend
 
-  * [ ] Start Open Sandbox and install packages inside it
+  - [ ] Start Open Sandbox and install packages inside it
 
-    * [ ] Sandbox hardening
-    * [ ] Intercept network traffic with mitmproxy
-  * [ ] Execute installed packages
+    - [ ] Sandbox hardening
+    - [ ] Intercept network traffic with mitmproxy
 
-    * [ ] Run `npm install` and capture lifecycle scripts
-    * [ ] Run a script, that gets the functions of a package
-  * [ ] Collect system activity and logs
+  - [ ] Execute installed packages
 
-    * [ ] Collect system calls with `strace`
-    * [ ] Process and analyze collected logs
-  * [ ] Build an activity timeline
-  * [ ] Define behavior rules and scoring
-  * [ ] Integrate the Behavior Engine
-  * [ ] Create a report generator
-  * [ ] Send analysis results to the Node.js CLI in a structured format
-* [ ] Improve CLI output
-* [ ] Make installation easy for users
-* [ ] Expand automated testing
+    - [ ] Run `npm install` and capture lifecycle scripts
+    - [ ] Run a script, that gets the functions of a package
+
+  - [ ] Collect system activity and logs
+
+    - [ ] Collect system calls with `strace`
+    - [ ] Process and analyze collected logs
+
+  - [ ] Build an activity timeline
+  - [ ] Define behavior rules and scoring
+  - [ ] Integrate the Behavior Engine
+  - [ ] Create a report generator
+  - [ ] Send analysis results to the Node.js CLI in a structured format
+
+- [ ] Improve CLI output
+- [ ] Make installation easy for users
+- [ ] Expand automated testing
 
 ![issue](https://custom-icon-badges.demolab.com/badge/Issue-red.svg?logo=issue-opened&logoColor=fff) See the [open issues](https://github.com/ndm-cli/ndm/issues) for a full list of proposed features, improvements, and known issues.
 
@@ -193,7 +197,7 @@ Contributions are greatly appreciated and help improve NDM.
 
 ### Contribution Workflow
 
-1. ![fork](https://custom-icon-badges.demolab.com/badge/Fork-orange.svg?logo=fork) **Fork** this repository. 
+1. ![fork](https://custom-icon-badges.demolab.com/badge/Fork-orange.svg?logo=fork) **Fork** this repository.
 2. **Clone** your fork locally.
 3. **Create a branch** for your changes.
 4. **Make and test** your changes.
@@ -207,12 +211,12 @@ Before opening an issue or submitting a Pull Request, please read our **[CONTRIB
 
 ## Related Repositories
 
-| Repository                                                | Description                   |
-| --------------------------------------------------------- | ----------------------------- |
-| **[NDM CLI](https://github.com/ndm-cli/ndm)**             | This NDM command-line tool    |
-| **[NDM Frontend](https://github.com/ndm-cli/frontend)**   | The official NDM website      |
-| **[NDM Docs](https://github.com/ndm-cli/docs)**           | The documentation repository  |
-| **[NDM Backend](https://github.com/ndm-cli/ndm-backend)** | The NDM Backend for the CLI   |
+| Repository                                                | Description                  |
+| --------------------------------------------------------- | ---------------------------- |
+| **[NDM CLI](https://github.com/ndm-cli/ndm)**             | This NDM command-line tool   |
+| **[NDM Frontend](https://github.com/ndm-cli/frontend)**   | The official NDM website     |
+| **[NDM Docs](https://github.com/ndm-cli/docs)**           | The documentation repository |
+| **[NDM Backend](https://github.com/ndm-cli/ndm-backend)** | The NDM Backend for the CLI  |
 
 ## License
 
@@ -222,15 +226,15 @@ See the **[LICENSE](LICENSE)** file for details.
 
 ## Contact
 
-![mail](https://img.shields.io/badge/Mail-162833?style=for-the-badge&logo=maildotcom&logoColor=white) 
+![mail](https://img.shields.io/badge/Mail-162833?style=for-the-badge&logo=maildotcom&logoColor=white)
 
 [support@ndm-cli.dev](mailto:support@ndm-cli.dev)
 
 ## Credits
 
-* [README Template](https://github.com/othneildrew/Best-README-Template)
-* [Markdown Badges](https://github.com/Ileriayo/markdown-badges)
-* [Badges](https://github.com/ziadOUA/m3-Markdown-Badges)
-* [Awesome Badges](https://github.com/envoy1084/awesome-badges)
-* [![Snyk](https://img.shields.io/badge/Snyk-4C4A73?style=for-the-badge&logo=snyk&logoColor=white)](https://security.snyk.io/)  
-* [![npm](https://ziadoua.github.io/m3-Markdown-Badges/badges/npm/npm1.svg)](https://www.npmjs.com/)
+- [README Template](https://github.com/othneildrew/Best-README-Template)
+- [Markdown Badges](https://github.com/Ileriayo/markdown-badges)
+- [Badges](https://github.com/ziadOUA/m3-Markdown-Badges)
+- [Awesome Badges](https://github.com/envoy1084/awesome-badges)
+- [![Snyk](https://img.shields.io/badge/Snyk-4C4A73?style=for-the-badge&logo=snyk&logoColor=white)](https://security.snyk.io/)
+- [![npm](https://ziadoua.github.io/m3-Markdown-Badges/badges/npm/npm1.svg)](https://www.npmjs.com/)

@@ -3,9 +3,7 @@ import { printBanner } from "../../src/utils/banner";
 
 describe("printBanner", () => {
   it("prints the NDM banner", () => {
-    const consoleSpy = vi
-      .spyOn(console, "log")
-      .mockImplementation(() => {});
+    const consoleSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
     printBanner();
 

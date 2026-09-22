@@ -39,9 +39,6 @@ export function checkLastUpdate(versionReleaseDate: string | undefined) {
 
   return {
     level: "ok",
-    message: chalk.green(
-      `Version released on ${release.toISOString()} (${diffDays} days ago)`
-    ),
+    message: chalk.green(`Version released on ${release.toISOString()} (${diffDays} days ago)`),
   };
 }
-

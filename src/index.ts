@@ -11,21 +11,18 @@ import { configSetCommand } from "./commands/config-set";
 async function main() {
   const program = new Command();
 
+  //TEST for the formater action:
+
   program
     .name("ndm")
-    .description(
-      "NDM CLI Tool – Node Dependency Monitor -understand how packages work.",
-    )
+    .description("NDM CLI Tool – Node Dependency Monitor -understand how packages work.")
     .version("0.1.0");
 
   //Register of Commands:
   program.addCommand(infoCommand);
   program.addCommand(analyzeCommand);
   program.addCommand(checkCommand);
-  program
-    .addCommand(configCommand)
-    .addCommand(configSetCommand)
-    .addCommand(configResetCommand);
+  program.addCommand(configCommand).addCommand(configSetCommand).addCommand(configResetCommand);
 
   //catch if user types a wrong command
   const enteredArgs = process.argv.slice(2);
@@ -35,11 +32,11 @@ async function main() {
 
   // ignore help/version flags
   const builtinFlags = ["help", "--help", "-h", "--version", "-V"];
-  if (builtinFlags.includes(first)) {
+
+  if (first && builtinFlags.includes(first)) {
     await program.parseAsync(process.argv);
     return;
   }
-
   if (process.env.NDM_INTERNAL_CALL === "1") {
     await program.parseAsync(process.argv);
     return;

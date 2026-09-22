@@ -16,28 +16,24 @@ export const analyzeCommand = new Command()
   .argument("[package]", "The package to analyse")
   .argument("[version]", "The version to analyse")
   .action(async (pkg, version) => {
-
     // 1) PACKAGE INPUT
     if (!pkg) {
       console.log(
-        chalk.yellow(
-          "You can also run this command directly as: ndm analyze <package> <version>\n",
-        ),
+        chalk.yellow("You can also run this command directly as: ndm analyze <package> <version>\n")
       );
 
       pkg = await askForPackageName("Which package should be analysed?");
     }
 
     // check if package exist:
-    try{
-    const answ = await fetch(`https://registry.npmjs.org/${pkg}`);
+    try {
+      const answ = await fetch(`https://registry.npmjs.org/${pkg}`);
 
-    if(!answ.ok){
-      console.log(chalk.red(`Package '${pkg}' not found on npm.\n`));
-      pkg = await askForPackageName("Which package should be analysed?");
-    }
-      
-    }catch(error){
+      if (!answ.ok) {
+        console.log(chalk.red(`Package '${pkg}' not found on npm.\n`));
+        pkg = await askForPackageName("Which package should be analysed?");
+      }
+    } catch {
       console.log(chalk.redBright("An error has occurred"));
     }
 
@@ -65,9 +61,7 @@ export const analyzeCommand = new Command()
 
     if (result.isVeryNew || result.isUpdatedNew) {
       console.log(
-        chalk.yellowBright(
-          "⚠ Proceed with caution! Please read the logs for more information!",
-        ),
+        chalk.yellowBright("⚠ Proceed with caution! Please read the logs for more information!")
       );
     }
     const carryOn = await confirm({ message: "Should ndm proceed?" });
@@ -75,8 +69,8 @@ export const analyzeCommand = new Command()
     if (!carryOn) {
       console.log(
         chalk.redBright(
-          `${chalk.cyanBright("ndm")} stopped analysing package: '${chalk.yellowBright(pkg)}'`,
-        ),
+          `${chalk.cyanBright("ndm")} stopped analysing package: '${chalk.yellowBright(pkg)}'`
+        )
       );
       process.exit(1);
     }
@@ -87,9 +81,8 @@ export const analyzeCommand = new Command()
 
     try {
       await getAnalysViaServer(pkg, selectedVersion);
-    } catch (error) {
-      spinner.fail("Analysis via Server failed!");
-      console.error(chalk.redBright(error));
+    } catch {
+      console.log(chalk.redBright("An error has occurred"));
       process.exit(1);
     }
     spinner.succeed(chalk.green("Analysis via Server finished"));
@@ -103,9 +96,8 @@ async function getAnalysViaServer(pkg: string, version: string) {
   console.log(
     chalk.greenBright(
       `NDM will request analysis from: ${chalk.cyan(server)}\n` +
-      `Package: ${chalk.cyan(pkg)}\n` +
-      `Version: ${chalk.cyan(version)}`
+        `Package: ${chalk.cyan(pkg)}\n` +
+        `Version: ${chalk.cyan(version)}`
     )
   );
 }
-

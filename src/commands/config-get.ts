@@ -44,15 +44,13 @@ export const configCommand = new Command()
         message: chalk.blueBright(`Enter new value for '${keyToEdit}':`),
       });
 
-      if (keyToEdit === "server"  && !isValidUrl(newValue)) {
+      if (keyToEdit === "server" && !isValidUrl(newValue)) {
         console.log(chalk.red("Invalid URL. Example: http://192.168.1.50:3000"));
         process.exit(1);
       }
       ndmConfig.set(keyToEdit, newValue);
 
-      console.log(
-        chalk.green(`Updated config '${keyToEdit}' to '${newValue}'.`),
-      );
+      console.log(chalk.green(`Updated config '${keyToEdit}' to '${newValue}'.`));
       return;
     }
 

@@ -57,4 +57,3 @@ export function calcHealthScore(checks: any) {
 
   return Math.min(Math.max(score, 0), 100);
 }
-

@@ -9,7 +9,7 @@ export function checkMaintainerChange(data: any, selectedVersion: string) {
     .map(([version, date]) => ({ version, date: new Date(date as string) }))
     .sort((a, b) => a.date.getTime() - b.date.getTime());
 
-  const index = versionTimes.findIndex(v => v.version === selectedVersion);
+  const index = versionTimes.findIndex((v) => v.version === selectedVersion);
 
   if (index <= 0) {
     return {
@@ -23,20 +23,26 @@ export function checkMaintainerChange(data: any, selectedVersion: string) {
 
   const currentMaintainers = versions[selectedVersion]?.maintainers || [];
 
-  // ⭐ HYBRID MODE: If fewer than 3 previous versions → old behavior
+  // HYBRID MODE: If fewer than 3 previous versions old behavior
   if (previousVersions.length < 3) {
-    const prevVersion = previousVersions[previousVersions.length - 1].version;
+    const previousVersion = previousVersions.at(-1);
+
+    if (previousVersion === undefined) {
+      return {
+        level: "unknown",
+        message: chalk.gray("Not enough version history to evaluate maintainer changes"),
+      };
+    }
+
+    const prevVersion = previousVersion.version;
     const prevMaintainers = versions[prevVersion]?.maintainers || [];
 
-    const changed =
-      JSON.stringify(currentMaintainers) !== JSON.stringify(prevMaintainers);
+    const changed = JSON.stringify(currentMaintainers) !== JSON.stringify(prevMaintainers);
 
     if (changed) {
       return {
         level: "warning",
-        message: chalk.yellow(
-          `Maintainers changed between ${prevVersion} → ${selectedVersion}`
-        ),
+        message: chalk.yellow(`Maintainers changed between ${prevVersion} → ${selectedVersion}`),
       };
     }
 
@@ -46,11 +52,11 @@ export function checkMaintainerChange(data: any, selectedVersion: string) {
     };
   }
 
-  // ⭐ NEW SYSTEM: full stability analysis
-  const cleanVersions = previousVersions.filter(v => {
+  // NEW SYSTEM: full stability analysis
+  const cleanVersions = previousVersions.filter((v) => {
     const m = versions[v.version]?.maintainers;
     if (!Array.isArray(m) || m.length === 0) return false;
-    const valid = m.every(x => typeof x === "object" && (x.email || x.name));
+    const valid = m.every((x) => typeof x === "object" && (x.email || x.name));
     return valid;
   });
 
@@ -78,9 +84,7 @@ export function checkMaintainerChange(data: any, selectedVersion: string) {
   if (newMaintainers.length > 0) {
     return {
       level: "warning",
-      message: chalk.yellow(
-        `New maintainers detected: ${newMaintainers.join(", ")}`
-      ),
+      message: chalk.yellow(`New maintainers detected: ${newMaintainers.join(", ")}`),
     };
   }
 
@@ -95,8 +99,6 @@ export function checkMaintainerChange(data: any, selectedVersion: string) {
 
   return {
     level: "ok",
-    message: chalk.green(
-      `Maintainers stable across the last ${cleanVersions.length} versions`
-    ),
+    message: chalk.green(`Maintainers stable across the last ${cleanVersions.length} versions`),
   };
 }

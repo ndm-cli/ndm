@@ -2,4 +2,4 @@ minimumReleaseAge: 4320 # 4320 minutes are 3 days
 allowBuilds:
   puppeteer: false
 overrides:
-  ndm-cli: 'link:'
+  ndm-cli: "link:"

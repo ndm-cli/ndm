@@ -58,16 +58,14 @@ describe("askForPackageName", () => {
       "fetch",
       vi.fn().mockResolvedValue({
         ok: true,
-      }),
+      })
     );
 
     const result = await askForPackageName("Enter package name:");
 
     expect(result).toBe("react");
     expect(input).toHaveBeenCalledOnce();
-    expect(fetch).toHaveBeenCalledWith(
-      "https://registry.npmjs.org/react",
-    );
+    expect(fetch).toHaveBeenCalledWith("https://registry.npmjs.org/react");
   });
 
   it("trims whitespace from the package name", async () => {
@@ -77,7 +75,7 @@ describe("askForPackageName", () => {
       "fetch",
       vi.fn().mockResolvedValue({
         ok: true,
-      }),
+      })
     );
 
     const result = await askForPackageName("Enter package name:");
@@ -86,9 +84,7 @@ describe("askForPackageName", () => {
   });
 
   it("asks again when the package does not exist", async () => {
-    vi.mocked(input)
-      .mockResolvedValueOnce("does-not-exist")
-      .mockResolvedValueOnce("react");
+    vi.mocked(input).mockResolvedValueOnce("does-not-exist").mockResolvedValueOnce("react");
 
     vi.stubGlobal(
       "fetch",
@@ -99,7 +95,7 @@ describe("askForPackageName", () => {
         })
         .mockResolvedValueOnce({
           ok: true,
-        }),
+        })
     );
 
     const result = await askForPackageName("Enter package name:");
@@ -123,16 +119,14 @@ describe("askForPackageVersion", () => {
             latest: "1.2.3",
           },
         }),
-      }),
+      })
     );
 
     const result = await askForPackageVersion("react");
 
     expect(result).toBe("1.2.3");
     expect(select).toHaveBeenCalledOnce();
-    expect(fetch).toHaveBeenCalledWith(
-      "https://registry.npmjs.org/react",
-    );
+    expect(fetch).toHaveBeenCalledWith("https://registry.npmjs.org/react");
   });
 
   it("asks for a specific version when specific is selected", async () => {
@@ -148,7 +142,7 @@ describe("askForPackageVersion", () => {
             "1.2.3": {},
           },
         }),
-      }),
+      })
     );
 
     const result = await askForPackageVersion("react");
@@ -164,7 +158,7 @@ describe("analyzePackage", () => {
       "fetch",
       vi.fn().mockResolvedValue({
         ok: false,
-      }),
+      })
     );
 
     const result = await analyzePackage("does-not-exist");
@@ -184,7 +178,7 @@ describe("analyzePackage", () => {
           versions: {},
           time: {},
         }),
-      }),
+      })
     );
 
     const result = await analyzePackage("example", "1.0.0");
@@ -222,7 +216,7 @@ describe("analyzePackage", () => {
           ],
           description: "Fallback description",
         }),
-      }),
+      })
     );
 
     const result = await analyzePackage("example");
@@ -271,7 +265,7 @@ describe("analyzePackage", () => {
             "2.0.0": "2026-01-01T00:00:00.000Z",
           },
         }),
-      }),
+      })
     );
 
     const result = await analyzePackage("example", "1.0.0");
@@ -306,7 +300,7 @@ describe("analyzePackage", () => {
           ],
           description: "Package description",
         }),
-      }),
+      })
     );
 
     const result = await analyzePackage("example");
@@ -316,10 +310,7 @@ describe("analyzePackage", () => {
   });
 
   it("returns null when fetching package information throws", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockRejectedValue(new Error("Network error")),
-    );
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Network error")));
 
     const result = await analyzePackage("example");
 

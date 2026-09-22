@@ -9,35 +9,27 @@ export const infoCommand = new Command()
     printBanner();
 
     console.log(chalk.green("NDM – Node Dependency Monitor"));
+    console.log(chalk.white("A CLI tool for analysing Node packages in a controlled environment."));
     console.log(
-      chalk.white(
-        "A CLI tool for analysing Node packages in a controlled environment.",
-      ),
-    );
-    console.log(
-      chalk.white(
-        "Use NDM to understand how a Node package actually behaves at runtime. \n",
-      ),
+      chalk.white("Use NDM to understand how a Node package actually behaves at runtime. \n")
     );
 
     console.log("\n" + chalk.cyan("THE MOST IMPROTAND COMMANDS OF NDM"));
 
-    console.log(
-      "\n" + chalk.bold.rgb(72, 170, 2)("=== NDM ANALYZE ===") + "\n",
-    );
+    console.log("\n" + chalk.bold.rgb(72, 170, 2)("=== NDM ANALYZE ===") + "\n");
 
     console.log(
       chalk.white(
-        `${chalk.rgb(72, 170, 2)("ndm analyze")} executes the selected package inside a fully isolated sandbox environment on a server and observes its real behaviour at runtime.\n`,
-      ),
+        `${chalk.rgb(72, 170, 2)("ndm analyze")} executes the selected package inside a fully isolated sandbox environment on a server and observes its real behaviour at runtime.\n`
+      )
     );
 
     console.log(
       chalk.white(
         `${chalk.rgb(72, 170, 2)("ndm analyze")} supports both:\n` +
           `  • ${chalk.bold("ndm analyze <package>")} – analyze the latest version\n` +
-          `  • ${chalk.bold("ndm analyze <package> <version>")} – analyze a specific version\n`,
-      ),
+          `  • ${chalk.bold("ndm analyze <package> <version>")} – analyze a specific version\n`
+      )
     );
 
     console.log(
@@ -48,14 +40,14 @@ export const infoCommand = new Command()
           `  • Install‑script and lifecycle‑script behaviour\n` +
           `  • Suspicious or unexpected runtime actions\n` +
           `  • Dependency loading behaviour\n` +
-          `  • Timing anomalies and sandbox‑evasion attempts\n`,
-      ),
+          `  • Timing anomalies and sandbox‑evasion attempts\n`
+      )
     );
 
     console.log(
       chalk.white(
-        `In future versions, ${chalk.rgb(72, 170, 2)("ndm analyze")} will run packages inside a ${chalk.bold("Cube Sandbox")} on an NDM server.\n`,
-      ),
+        `In future versions, ${chalk.rgb(72, 170, 2)("ndm analyze")} will run packages inside a ${chalk.bold("Cube Sandbox")} on an NDM server.\n`
+      )
     );
 
     console.log(
@@ -65,30 +57,28 @@ export const infoCommand = new Command()
           `  • Deep behavioural logging\n` +
           `  • Fuzzing‑based runtime exploration\n` +
           `  • Strong isolation against malicious packages\n` +
-          `  • Community‑hosted and homelab‑friendly server deployments\n`,
-      ),
+          `  • Community‑hosted and homelab‑friendly server deployments\n`
+      )
     );
 
     console.log(
       chalk.white(
-        `Use ${chalk.rgb(72, 170, 2)("ndm analyze <package> <version>")} when you want to know what a package ${chalk.bold("actually does")} — not just what it claims to do.\n`,
-      ),
+        `Use ${chalk.rgb(72, 170, 2)("ndm analyze <package> <version>")} when you want to know what a package ${chalk.bold("actually does")} — not just what it claims to do.\n`
+      )
     );
 
+    console.log("\n" + chalk.bold.rgb(183, 85, 253)("=== NDM CHECK ===") + "\n");
+
     console.log(
-      "\n" + chalk.bold.rgb(183, 85, 253)("=== NDM CHECK ===") + "\n",
+      chalk.white(
+        `NDM also introduces the ${chalk.rgb(183, 85, 253)("ndm check")} command, a dedicated security and quality audit for any npm package and version.\n`
+      )
     );
 
     console.log(
       chalk.white(
-        `NDM also introduces the ${chalk.rgb(183, 85, 253)("ndm check")} command, a dedicated security and quality audit for any npm package and version.\n`,
-      ),
-    );
-
-    console.log(
-      chalk.white(
-        `${chalk.rgb(183, 85, 253)("ndm check")} performs an in‑depth static analysis including:`,
-      ),
+        `${chalk.rgb(183, 85, 253)("ndm check")} performs an in‑depth static analysis including:`
+      )
     );
 
     console.log(
@@ -100,13 +90,13 @@ export const infoCommand = new Command()
           `  • Dependency graph risk evaluation\n` +
           `  • Install‑script and lifecycle‑script inspection\n` +
           `  • Typosquatting detection with popularity‑aware heuristics\n` +
-          `  • Package size and distribution metadata checks\n`,
-      ),
+          `  • Package size and distribution metadata checks\n`
+      )
     );
 
     console.log(
       chalk.white(
-        `Use ${chalk.rgb(183, 85, 253)("ndm check <package> <version>")} to quickly understand how trustworthy, stable and safe a dependency is before installing it.\n`,
-      ),
+        `Use ${chalk.rgb(183, 85, 253)("ndm check <package> <version>")} to quickly understand how trustworthy, stable and safe a dependency is before installing it.\n`
+      )
     );
   });

@@ -24,11 +24,7 @@ export async function analyzePackage(rawPkg: string, rawVersion?: string) {
     const selectedVersion = version || latestVersion;
 
     if (!data.versions[selectedVersion]) {
-      spinner.fail(
-        chalk.red(
-          `Version "${selectedVersion}" does not exist for package "${pkg}".`,
-        ),
-      );
+      spinner.fail(chalk.red(`Version "${selectedVersion}" does not exist for package "${pkg}".`));
       return null;
     }
 
@@ -47,8 +43,7 @@ export async function analyzePackage(rawPkg: string, rawVersion?: string) {
       data.maintainers?.map((m: any) => m.name).join(", ") ||
       "Unknown";
 
-    const description =
-      versionData.description || data.description || "No description";
+    const description = versionData.description || data.description || "No description";
 
     // -----------------------------
     // WARNINGS
@@ -56,26 +51,20 @@ export async function analyzePackage(rawPkg: string, rawVersion?: string) {
     let createdWarning = "";
     if (created) {
       const createdDate = new Date(created);
-      const ageDays =
-        (Date.now() - createdDate.getTime()) / (1000 * 60 * 60 * 24);
+      const ageDays = (Date.now() - createdDate.getTime()) / (1000 * 60 * 60 * 24);
 
       if (ageDays < 7) {
-        createdWarning = chalk.yellowBright(
-          "⚠ This package is younger than 7 days!",
-        );
+        createdWarning = chalk.yellowBright("⚠ This package is younger than 7 days!");
       }
     }
 
     let updatedWarning = "";
     if (modified) {
       const modifiedDate = new Date(modified);
-      const ageDays =
-        (Date.now() - modifiedDate.getTime()) / (1000 * 60 * 60 * 24);
+      const ageDays = (Date.now() - modifiedDate.getTime()) / (1000 * 60 * 60 * 24);
 
       if (ageDays < 2) {
-        updatedWarning = chalk.yellowBright(
-          "⚠ This version was updated less than 2 days ago!",
-        );
+        updatedWarning = chalk.yellowBright("⚠ This version was updated less than 2 days ago!");
       }
     }
 

@@ -3,7 +3,7 @@ name: NDM CI
 on:
   push:
     branches:
-      - 'main'
+      - "main"
 
   pull_request:
     types:
@@ -56,7 +56,7 @@ jobs:
       # Create Issue on Failure
       - name: Create CI Failure Issue
         if: failure()
-        uses: actions/github-script@e69ef5462fd455e02edcaf4dd7708eda96b9eda0   # v7.0.0
+        uses: actions/github-script@e69ef5462fd455e02edcaf4dd7708eda96b9eda0 # v7.0.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |

@@ -10,18 +10,17 @@ export const configSetCommand = new Command()
   .argument("<key>", "Config key")
   .argument("<value>", "New value")
   .action((key, value) => {
-  if (key === "server" && !isValidUrl(value)) {
-    console.log(chalk.red("Invalid URL. Example: http://192.168.1.50:3000"));
-    return;
-  }
-  const store = ndmConfig.all;
-  const keys = Object.keys(store);
-  if(!keys.includes(key)){
-    console.log(chalk.red("Invalid Key. This key doesn't exist."));
-    return;
-  }
+    if (key === "server" && !isValidUrl(value)) {
+      console.log(chalk.red("Invalid URL. Example: http://192.168.1.50:3000"));
+      return;
+    }
+    const store = ndmConfig.all;
+    const keys = Object.keys(store);
+    if (!keys.includes(key)) {
+      console.log(chalk.red("Invalid Key. This key doesn't exist."));
+      return;
+    }
 
-  ndmConfig.set(key, value);
-  console.log(chalk.green(`Updated config: ${key} = ${value}`));
-});
-
+    ndmConfig.set(key, value);
+    console.log(chalk.green(`Updated config: ${key} = ${value}`));
+  });

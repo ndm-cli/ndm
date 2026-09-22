@@ -3,9 +3,7 @@ import chalk from "chalk";
 
 export async function askForPackageVersion(pkg: string): Promise<string> {
   const mode = await select({
-    message: chalk.blueBright(
-      `Use newest version or specify a version for ${pkg}?`,
-    ),
+    message: chalk.blueBright(`Use newest version or specify a version for ${pkg}?`),
     choices: [
       { name: "Newest version", value: "latest" },
       { name: "Specific version", value: "specific" },

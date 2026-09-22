@@ -153,7 +153,7 @@ describe("checkPopularity", () => {
       "fetch",
       vi.fn().mockResolvedValue({
         ok: false,
-      }),
+      })
     );
 
     const result = await checkPopularity("example-package");
@@ -163,10 +163,7 @@ describe("checkPopularity", () => {
   });
 
   it("returns unknown when fetch throws an error", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockRejectedValue(new Error("Network error")),
-    );
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Network error")));
 
     const result = await checkPopularity("example-package");
 
@@ -182,7 +179,7 @@ describe("checkPopularity", () => {
         json: async () => ({
           downloads: 5_000,
         }),
-      }),
+      })
     );
 
     const result = await checkPopularity("example-package");
@@ -199,7 +196,7 @@ describe("checkPopularity", () => {
         json: async () => ({
           downloads: 1_000_000,
         }),
-      }),
+      })
     );
 
     const result = await checkPopularity("example-package");
@@ -216,7 +213,7 @@ describe("checkPopularity", () => {
         json: async () => ({
           downloads: 6_000_000,
         }),
-      }),
+      })
     );
 
     const result = await checkPopularity("example-package");
@@ -279,7 +276,7 @@ describe("checkSnykVulns", () => {
       "fetch",
       vi.fn().mockResolvedValue({
         ok: false,
-      }),
+      })
     );
 
     const result = await checkSnykVulns("example-package");
@@ -295,7 +292,7 @@ describe("checkSnykVulns", () => {
       vi.fn().mockResolvedValue({
         ok: true,
         text: async () => "This package is marked as Malicious Package",
-      }),
+      })
     );
 
     const result = await checkSnykVulns("example-package");
@@ -311,7 +308,7 @@ describe("checkSnykVulns", () => {
       vi.fn().mockResolvedValue({
         ok: true,
         text: async () => "No vulnerabilities found",
-      }),
+      })
     );
 
     const result = await checkSnykVulns("example-package");
@@ -325,9 +322,8 @@ describe("checkSnykVulns", () => {
       "fetch",
       vi.fn().mockResolvedValue({
         ok: true,
-        text: async () =>
-          '<a href="/vuln/npm/test-vulnerability">Test Vulnerability</a>',
-      }),
+        text: async () => '<a href="/vuln/npm/test-vulnerability">Test Vulnerability</a>',
+      })
     );
 
     const result = await checkSnykVulns("example-package");
