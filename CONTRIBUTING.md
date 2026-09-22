@@ -73,6 +73,20 @@ Please follow these guidelines:
 - Follow the existing project structure.
 - Avoid unnecessary dependencies.
 
+## Formatting
+
+We use the formatter **Prettier** ![Prettier](https://img.shields.io/badge/prettier-1A2C34?style=for-the-badge&logo=prettier&logoColor=F7BA3E) to keep our code clean and readable.
+
+Please run `pnpm format` before committing your new code. This is how the project can be maintained.
+
+## Linter
+
+We use the linter **Oxlint** ![Oxc](https://img.shields.io/badge/oxc-%233451b2.svg?style=for-the-badge&logo=oxc&logoColor=white&logoSize=auto)
+
+This way, we can guarantee that our code stays clean and buildable.
+
+You should run `pnpm lint` before committing new code.
+
 ---
 
 # Pull Request Process
