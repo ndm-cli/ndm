@@ -11,10 +11,9 @@ import { configSetCommand } from "./commands/config-set";
 async function main() {
   const program = new Command();
 
-  program
-    .name("ndm")
-    .description("NDM CLI Tool – Node Dependency Monitor -understand how packages work.")
-    .version("0.1.0");
+  //TEST for the formater action:
+
+  program.name("ndm").description("NDM CLI Tool – Node Dependency Monitor -understand how packages work.").version("0.1.0");  
 
   //Register of Commands:
   program.addCommand(infoCommand);
