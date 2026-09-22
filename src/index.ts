@@ -13,7 +13,10 @@ async function main() {
 
   //TEST for the formater action:
 
-  program.name("ndm").description("NDM CLI Tool – Node Dependency Monitor -understand how packages work.").version("0.1.0");  
+  program
+    .name("ndm")
+    .description("NDM CLI Tool – Node Dependency Monitor -understand how packages work.")
+    .version("0.1.0");
 
   //Register of Commands:
   program.addCommand(infoCommand);
