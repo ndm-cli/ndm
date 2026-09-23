@@ -18,17 +18,21 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@fe02b34f77f8bc703788d5817da081398fad5dd2 # v4 (nicht die aktuellste Version)
-        with:
-          version: 11.17.0
-
       - name: Setup Node.js
         uses: actions/setup-node@8f152de45cc393bb48ce5d89d36b731f54556e65 # v4 (nicht die aktuellste Version)
         with:
           node-version: 22
-          cache: pnpm
 
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check pnpm version
+        run: pnpm --version
+
+      # Install dependencies
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
