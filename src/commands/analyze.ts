@@ -80,7 +80,7 @@ export const analyzeCommand = new Command()
     spinner.start();
 
     try {
-      await getAnalysViaServer(pkg, selectedVersion);
+      await getAnalysisViaServer(pkg, selectedVersion);
     } catch {
       console.log(chalk.redBright("An error has occurred"));
       process.exit(1);
@@ -89,8 +89,8 @@ export const analyzeCommand = new Command()
     process.exit(0);
   });
 
-// Server request:
-async function getAnalysViaServer(pkg: string, version: string) {
+// Test function:
+async function getAnalysisViaServer(pkg: string, version: string) {
   const server = ndmConfig.get("server");
 
   console.log(
@@ -100,4 +100,32 @@ async function getAnalysViaServer(pkg: string, version: string) {
         `Version: ${chalk.cyan(version)}`
     )
   );
+
+  try {
+    const res = await fetch(`${server}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        package: pkg,
+        version: version,
+      }),
+    });
+
+    if (!res.ok) {
+      throw new Error(`${res.status} ${res.statusText}`);
+    }
+
+    const data = await res.text();
+
+    console.log(chalk.gray("\nServer response:\n"));
+    console.log(chalk.gray(data));
+  } catch (error) {
+    console.error(
+      chalk.red(`Request failed: ${error instanceof Error ? error.message : String(error)}`)
+    );
+
+    process.exit(1);
+  }
 }
