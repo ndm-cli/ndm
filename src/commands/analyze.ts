@@ -89,6 +89,18 @@ export const analyzeCommand = new Command()
     process.exit(0);
   });
 
+interface AnalysisResult {
+  package: string;
+  version: string;
+  cached: boolean;
+  analysis: {
+    status: "success" | "error";
+    output: string;
+  };
+  created_at: string;
+  duration_ms: number;
+}
+
 // Test function:
 async function getAnalysisViaServer(pkg: string, version: string) {
   const server = ndmConfig.get("server");
@@ -117,10 +129,26 @@ async function getAnalysisViaServer(pkg: string, version: string) {
       throw new Error(`${res.status} ${res.statusText}`);
     }
 
-    const data = await res.text();
+    const rawResponse = await res.clone().text();
+    const data: AnalysisResult = await res.json();
 
-    console.log(chalk.gray("\nServer response:\n"));
-    console.log(chalk.gray(data));
+    console.log(chalk.whiteBright("\nServer response:\n"));
+    try {
+      const gray: string = "#424141";
+      console.log(chalk.bgHex(gray)("Package:"), chalk.yellowBright(data.package));
+      console.log(chalk.bgHex(gray)("Version:"), chalk.yellowBright(data.version));
+      console.log(chalk.bgHex(gray)("Status:"), chalk.greenBright(data.analysis.status));
+      console.log(chalk.bgHex(gray)("Output:"), chalk.white(data.analysis.output));
+
+      console.log(chalk.gray("\nRaw server response:"));
+      console.log(chalk.gray(rawResponse));
+    } catch (error) {
+      console.error(
+        chalk.red(`Request failed: ${error instanceof Error ? error.message : String(error)}`)
+      );
+
+      process.exit(1);
+    }
   } catch (error) {
     console.error(
       chalk.red(`Request failed: ${error instanceof Error ? error.message : String(error)}`)
