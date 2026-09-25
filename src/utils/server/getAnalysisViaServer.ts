@@ -26,7 +26,7 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
   );
 
   try {
-    const res = await fetch(`${server}`, {
+    const res = await fetch(`${server}/analyze/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

@@ -8,13 +8,19 @@ import { analyzePackage } from "../utils/existsPackage";
 import { askForPackageName } from "../utils/askForPackageName";
 import { askForPackageVersion } from "../utils/askForPackageVersion";
 import { getAnalysisViaServer } from "../utils/server/getAnalysisViaServer";
+import { getHealth } from "../utils/server/getHealth";
 
 export const analyzeCommand = new Command()
   .name("analyze")
   .description("Analyze a Node package in a controlled environment")
   .argument("[package]", "The package to analyse")
   .argument("[version]", "The version to analyse")
-  .action(async (pkg, version) => {
+  .option("--health", "get the health of the server")
+  .action(async (pkg, version, options) => {
+    if (options.health) {
+      await getHealth();
+      process.exit(0);
+    }
     // 1) PACKAGE INPUT
     if (!pkg) {
       console.log(
