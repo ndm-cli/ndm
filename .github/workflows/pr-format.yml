@@ -52,7 +52,7 @@ jobs:
             const body = [
               marker,
               '',
-              '🎨 **Formatting check failed.**',
+              '❖ **Formatting check failed.**',
               '',
               'Some files are not formatted according to the NDM code style.',
               '',

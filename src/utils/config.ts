@@ -1,7 +1,7 @@
 import Configstore from "configstore";
 
 export const ndmConfig = new Configstore("ndm-cli", {
-  server: "https://api.ndm-cli.dev/api/v1/analyze/", // TODO: Change to the real one when it is out
+  server: "https://api.ndm-cli.dev/api/v1", // TODO: Change to the real one when it is out
 });
 
 //important to check if the Input is a URL
