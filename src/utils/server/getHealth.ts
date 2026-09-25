@@ -7,10 +7,11 @@ interface HealthResponse {
   service: string;
 }
 
+//get health of server
 export async function getHealth() {
   const server = ndmConfig.get("server");
 
-  const spinner = ora(`GEtting th Health...`).start();
+  const spinner = ora(`Getting the Health...`).start();
   spinner.color = "green";
 
   try {
@@ -22,12 +23,12 @@ export async function getHealth() {
     });
 
     if (!res.ok) {
-      console.log(chalk.red("Du bist doff"));
       throw new Error(`${res.status} ${res.statusText}`);
     }
 
     const rawResponse = await res.clone().text();
     const data: HealthResponse = await res.json();
+
     console.log(chalk.whiteBright("\nServer Health response:\n"));
     try {
       const green: string = "#04ea68";

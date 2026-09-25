@@ -13,7 +13,7 @@ interface AnalysisResult {
   duration_ms: number;
 }
 
-// Test function:
+// get dynamic analysis
 export async function getAnalysisViaServer(pkg: string, version: string) {
   const server = ndmConfig.get("server");
 

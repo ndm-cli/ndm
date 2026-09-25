@@ -7,6 +7,8 @@ import { confirm } from "@inquirer/prompts";
 import { analyzePackage } from "../utils/existsPackage";
 import { askForPackageName } from "../utils/askForPackageName";
 import { askForPackageVersion } from "../utils/askForPackageVersion";
+
+// Request functions:
 import { getAnalysisViaServer } from "../utils/server/getAnalysisViaServer";
 import { getHealth } from "../utils/server/getHealth";
 
@@ -17,10 +19,12 @@ export const analyzeCommand = new Command()
   .argument("[version]", "The version to analyse")
   .option("--health", "get the health of the server")
   .action(async (pkg, version, options) => {
+    // Health option:
     if (options.health) {
       await getHealth();
       process.exit(0);
     }
+
     // 1) PACKAGE INPUT
     if (!pkg) {
       console.log(
