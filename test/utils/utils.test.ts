@@ -46,7 +46,7 @@ describe("isValidUrl", () => {
 
 describe("ndmConfig", () => {
   it("has the default NDM server configured", () => {
-    expect(ndmConfig.get("server")).toBe("https://api.ndm-cli.dev/api/v1/analyze/");
+    expect(ndmConfig.get("server")).toBe("https://api.ndm-cli.dev/api/v1");
   });
 });
 
