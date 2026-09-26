@@ -64,9 +64,9 @@
     "ora": "^9.4.1"
   },
   "devDependencies": {
-    "@types/node": "^26.5.1",
+    "@types/node": "^26.6.2",
     "oxlint": "^1.83.0",
-    "prettier": "^3.9.7",
+    "prettier": "^3.9.8",
     "ts-node": "^10.9.2",
     "typescript": "^7.0.2",
     "vitest": "^5.0.1"
