@@ -2,11 +2,6 @@ import chalk from "chalk";
 import ora from "ora";
 import { ndmConfig } from "../config";
 
-interface HealthResponse {
-  status: string;
-  service: string;
-}
-
 //get health of server
 export async function getHealth() {
   const server = ndmConfig.get("server");
@@ -26,24 +21,41 @@ export async function getHealth() {
       throw new Error(`${res.status} ${res.statusText}`);
     }
 
-    const rawResponse = await res.clone().text();
-    const data: HealthResponse = await res.json();
+    const data = (await res.json()) as Record<string, string>;
+
+    const green = "#04ea68";
+    const red = "#ea0404";
+    const orange = "#ea7b04";
 
     console.log(chalk.whiteBright("\nServer Health response:\n"));
-    try {
-      const green: string = "#04ea68";
-      console.log(chalk.hex(green)("Status: "), chalk.yellowBright(data.status));
-      console.log(chalk.hex(green)("Service: "), chalk.whiteBright(data.service));
 
-      console.log(chalk.gray("\nRaw server response:"));
-      console.log(chalk.gray(rawResponse));
-    } catch (error) {
-      spinner.fail(chalk.red("An error occurred!"));
-      console.error(
-        chalk.red(`Request failed: ${error instanceof Error ? error.message : String(error)}`)
-      );
+    for (const [key, value] of Object.entries(data)) {
+      const normalizedValue = value.toLowerCase();
 
-      process.exit(1);
+      // Farbe des Wertes anhand des Status
+      let valueColor: (text: string) => string;
+
+      switch (normalizedValue) {
+        case "healthy":
+          valueColor = chalk.hex(green);
+          break;
+
+        case "unhealthy":
+          valueColor = chalk.hex(red);
+          break;
+
+        default:
+          valueColor = chalk.yellowBright;
+          break;
+      }
+
+      if (key === "service" && value === "ndm-backend") {
+        valueColor = chalk.hex(orange);
+      }
+
+      const displayName = key.charAt(0).toUpperCase() + key.slice(1);
+
+      console.log(chalk.blueBright(`${displayName}: `), valueColor(value));
     }
   } catch (error) {
     spinner.fail(chalk.red("An error occurred!"));
