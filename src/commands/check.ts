@@ -268,7 +268,7 @@ export const checkCommand = new Command()
 
       console.log(chalk.bold("Security:"));
       console.log("  " + security.message);
-      console.log("  " + "OSV Data:");
+      console.log("  OSV Data:");
       console.log("  " + osv.message + "\n");
 
       console.log(chalk.bold("Popularity:"));
