@@ -1,6 +1,9 @@
-minimumReleaseAge: 4320 # 4320 minutes are 3 days
+minimumReleaseAge: 10080 # 10080 minutes are 7 days
 allowBuilds:
   puppeteer: false
 overrides:
   ndm-cli: "link:"
   nanoid: 3.3.18
+trustPolicy: no-downgrade
+strictDepBuilds: true
+blockExoticSubdeps: true
