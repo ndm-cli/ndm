@@ -24,6 +24,8 @@ import { checkInstallScripts } from "../utils/checks/checkInstallScripts";
 import { checkDependencyRisk } from "../utils/checks/checkDependencyRisk";
 import { checkPackageSize } from "../utils/checks/checkPackageSize";
 
+import { checkOSV } from "../utils/checks/checkOSV";
+
 export const checkCommand = new Command()
   .name("check")
   .description("The package is checked for any suspicious data.")
@@ -134,6 +136,9 @@ export const checkCommand = new Command()
       spinner.text = "Getting 'Security Information' from npmjs.org ...";
       const versionSecurity = await checkVersionVulns(pkg, selectedVersion);
 
+      spinner.text = "Getting 'Security Information' from OSV ...";
+      const osv = await checkOSV(pkg, selectedVersion);
+
       spinner.text = "Getting 'Popularity' ...";
       const popularity = await checkPopularity(pkg);
       //there is already a check for this in the file itself
@@ -188,6 +193,7 @@ export const checkCommand = new Command()
         packageSize,
         installScripts,
         typosquatting,
+        osv,
       });
 
       const healthScore = calcHealthScore({
@@ -202,6 +208,7 @@ export const checkCommand = new Command()
         packageSize,
         installScripts,
         typosquatting,
+        osv,
       });
 
       console.log(
@@ -229,7 +236,18 @@ export const checkCommand = new Command()
         versionSecurity.vulns.forEach((v: any) => console.log(" - " + v.title));
       }
 
-      console.log(typosquatting.message);
+      console.log(chalk.bold("\nOSV Data:"));
+      console.log(osv.message);
+      if (osv.vulns.length > 0) {
+        console.log(chalk.red("Vulnerabilities in OSV:"));
+        console.log(`${osv.vulns}`);
+      }
+      if (osv?.moreInfo) {
+        console.log(`For more information visit:`);
+        console.log(`  ${osv.moreInfo}`);
+      }
+
+      console.log(`\n${typosquatting.message}`);
       console.log(installScripts.message);
       console.log(dependencyRisk.message);
       console.log(packageSize.message);
@@ -249,7 +267,9 @@ export const checkCommand = new Command()
       console.log("\n" + chalk.bold("=== PACKAGE HEALTH REPORT ===") + "\n");
 
       console.log(chalk.bold("Security:"));
-      console.log("  " + security.message + "\n");
+      console.log("  " + security.message);
+      console.log("  " + "OSV Data:");
+      console.log("  " + osv.message + "\n");
 
       console.log(chalk.bold("Popularity:"));
       console.log("  " + popularity.message + "\n");

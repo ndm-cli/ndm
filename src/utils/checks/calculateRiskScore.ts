@@ -26,6 +26,12 @@ export function calculateRiskScore(checks: any) {
   if (checks.versionSecurity?.level === "warning") score += 15;
   if (checks.versionSecurity?.level === "critical") score += 35;
 
+  // OSV Vulns
+  if (checks.osv?.level === "ok") score -= 15;
+  if (checks.osv?.level === "warning") score += 5;
+  if (checks.osv?.level === "critical") score += 25;
+  if (checks.osv?.level === "malicious") score += 65;
+
   // --- Popularity ---
   if (checks.popularity?.level === "excellent") score -= 5;
   if (checks.popularity?.level === "good") score -= 2;
