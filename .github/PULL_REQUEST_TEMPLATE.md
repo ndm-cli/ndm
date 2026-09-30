@@ -34,6 +34,12 @@ Fixes #
 
 ---
 
+# Linter and formatter
+
+- [ ] I ran `pnpm lint` and `pnpm format`, then fixed the issues.
+
+---
+
 ## Testing
 
 <!-- Describe how you tested your changes. -->
