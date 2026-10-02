@@ -67,7 +67,7 @@ The project consists of a CLI, a sandbox-based analysis backend, a behavior engi
 
 ## Getting Started
 
-This pacakge is (or will be) published on ![npm](https://ziadoua.github.io/m3-Markdown-Badges/badges/npm/npm1.svg)
+This package is (or will be) published on ![npm](https://ziadoua.github.io/m3-Markdown-Badges/badges/npm/npm1.svg)
 
 ![install](https://custom-icon-badges.demolab.com/badge/-Install%20Package-gold?style=for-the-badge&logo=package&logoColor=black)
 
