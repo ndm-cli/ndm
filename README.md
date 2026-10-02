@@ -48,18 +48,6 @@ NDM analyzes packages, observes their behavior in an isolated environment, and g
 
 The project consists of a CLI, a sandbox-based analysis backend, a behavior engine, and a report generation system.
 
-## Features
-
-- Static npm package analysis (`ndm check`)
-- Dynamic sandbox execution (`ndm analyze`)
-- Isolated package execution
-- Behavior scoring engine
-- Event and activity timeline
-- Risk reports
-- Filesystem, network, process and other behavior monitoring
-- CLI interface
-- Python-powered sandbox backend
-
 ### Built With
 
 ![NodeJS](https://ziadoua.github.io/m3-Markdown-Badges/badges/NodeJS/nodejs1.svg)
@@ -96,6 +84,26 @@ For Yarn:
 `yarn add -g @node-dependency-monitor/ndm`
 
 ---
+
+### Features
+
+- Static npm package analysis (`ndm check`)
+- Dynamic sandbox execution (`ndm analyze`)
+- Isolated package execution
+- Behavior scoring engine
+- Event and activity timeline
+- Risk reports
+- Filesystem, network, process and other behavior monitoring
+- CLI interface
+- Python-powered sandbox backend
+
+## For Future Developers
+
+We would be very pleased if other open-source developers helped with the further development of NDM. Only when multiple sets of eyes review the code can we guarantee that it remains secure.
+
+Our goal is to provide a functional and reliable security tool in the future.
+
+Thank you to everyone contributing to the NDM project.
 
 ### Prerequisites
 
