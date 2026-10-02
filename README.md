@@ -83,8 +83,6 @@ For bun:
 For Yarn:
 `yarn add -g @node-dependency-monitor/ndm`
 
----
-
 ### Features
 
 - Static npm package analysis (`ndm check`)
@@ -96,6 +94,16 @@ For Yarn:
 - Filesystem, network, process and other behavior monitoring
 - CLI interface
 - Python-powered sandbox backend
+
+### Commands
+
+- `ndm check` for static analysis
+- `ndm analyze` for dynamic analysis
+- `ndm config` to change the configurations
+
+Read our [documentation](https://docs.ndm-cli.dev) to understand what the commands are doing and how NDM was built.
+
+---
 
 ## For Future Developers
 
