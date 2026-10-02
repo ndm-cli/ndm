@@ -41,6 +41,16 @@ Please explain:
 
 # Development Setup
 
+## Prerequisites
+
+When you want to contribute to ndm:
+
+Make sure you have the following installed:
+
+- [Node.js](https://nodejs.org/)
+- [pnpm](https://pnpm.io/)
+- Git
+
 Clone the repository
 
 ```bash

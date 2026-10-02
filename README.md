@@ -83,6 +83,12 @@ For bun:
 For Yarn:
 `yarn add -g @node-dependency-monitor/ndm`
 
+after installation veryfy, that it is working by runnig:
+
+```bash
+ndm info
+```
+
 ### Features
 
 - Static npm package analysis (`ndm check`)
@@ -97,9 +103,25 @@ For Yarn:
 
 ### Commands
 
-- `ndm check` for static analysis
-- `ndm analyze` for dynamic analysis
-- `ndm config` to change the configurations
+Run these for:
+
+- static analysis:
+
+```bash
+ndm check
+```
+
+- dynamic analysis:
+
+```bash
+ndm analyze
+```
+
+- change the configurations:
+
+```bash
+ndm config
+```
 
 Read our [documentation](https://docs.ndm-cli.dev) to understand what the commands are doing and how NDM was built.
 
@@ -112,67 +134,6 @@ We would be very pleased if other open-source developers helped with the further
 Our goal is to provide a functional and reliable security tool in the future.
 
 Thank you to everyone contributing to the NDM project.
-
-### Prerequisites
-
-When you want to contribute to ndm:
-
-Make sure you have the following installed:
-
-- [Node.js](https://nodejs.org/)
-- [pnpm](https://pnpm.io/)
-- Git
-
-### Installation (Development)
-
-If you want to contribute to NDM, **fork this repository first**.
-
-Then clone your fork:
-
-```bash
-git clone https://github.com/<YOUR-USERNAME>/ndm.git
-cd ndm
-pnpm install
-```
-
-### Create a Branch
-
-Create a separate branch for your changes:
-
-```bash
-git checkout -b feature/my-change
-```
-
-Use a descriptive branch name that explains what you are working on.
-
-For example:
-
-```text
-feature/add-analysis-command
-fix/cli-output
-docs/update-readme
-refactor/behavior-engine
-```
-
-### Build and Link the CLI
-
-Build the CLI:
-
-```bash
-pnpm build
-```
-
-Then link it globally for local development:
-
-```bash
-pnpm link --global
-```
-
-Verify the installation:
-
-```bash
-ndm info
-```
 
 ## Roadmap
 
@@ -253,3 +214,7 @@ See the **[LICENSE](LICENSE)** file for details.
 - [Awesome Badges](https://github.com/envoy1084/awesome-badges)
 - [![Snyk](https://img.shields.io/badge/Snyk-4C4A73?style=for-the-badge&logo=snyk&logoColor=white)](https://security.snyk.io/)
 - [![npm](https://ziadoua.github.io/m3-Markdown-Badges/badges/npm/npm1.svg)](https://www.npmjs.com/)
+
+```
+
+```
