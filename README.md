@@ -4,12 +4,12 @@
 
   <p><strong>Understand what your npm packages actually do.</strong></p>
 
-  <hr />
-
-  <p><strong>A Tool for Developers</strong></p>
-  <p><strong>Built for npm packages</strong></p>
-
 </div>
+
+- <p><strong>Static analyze - `ndm check`</strong></p>
+- <p><strong>Dynamic analyze - `ndm analyze`</strong></p>
+- <p><strong>Everything executed on a secure sandbox server</strong></p>
+- <p><strong>Find out exactly what your packages do during the runtime</strong></p>
 
 ---
 
@@ -21,21 +21,20 @@
 
 </div>
 
-## Contents
+# Node Dependency Monitor | NDM
 
-- [About](#about-the-project)
-- [Features](#features)
-- [Built With](#built-with)
-- [Getting Started](#getting-started)
-- [Installation](#installation-development)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
-- [License](#license)
-- [Contact](#contact)
-
-# Node Dependency Monitor
+## Background
 
 Welcome to **Node Dependency Monitor (NDM)**!
+
+Due to the large-scale attacks on the supply chain infrastructure in NPM, we have developed software that shows developers what their dependencies are actually doing.
+
+| Attack                                                                                                                                                      | Numbers                                      |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| [Tanstack Hack ](https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem#compromised-packages) | 172 packages                                 |
+| [Axios Hack ](https://www.stepsecurity.io/blog/axios-compromised-on-npm-malicious-versions-drop-remote-access-trojan)                                       | over 100 million downloads a week            |
+| [Megalodon](https://www.stepsecurity.io/blog/megalodon-mass-github-actions-secret-exfiltration-across-5-500-public-repositories)                            | +5500 Repositoreis injected                  |
+| [Red Hat](https://www.golem.de/news/wurm-im-npm-oekosystem-mehrere-softwarepakete-von-red-hat-kompromittiert-2606-209295.html)                              | over 117.000 downloads a week in 32 packages |
 
 NDM is a security-focused tool for analyzing Node.js and npm packages. It combines static analysis with dynamic sandbox execution to help developers identify potentially suspicious package behavior and also understand how a package works.
 
