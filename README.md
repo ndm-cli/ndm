@@ -135,6 +135,8 @@ Our goal is to provide a functional and reliable security tool in the future.
 
 Thank you to everyone contributing to the NDM project.
 
+Please read [Contributing](CONTRIBUTING.md) before contributing to the NDM project.
+
 ## Roadmap
 
 - [x] Define initial CLI commands
