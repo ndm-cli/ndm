@@ -139,33 +139,7 @@ Please read [Contributing](CONTRIBUTING.md) before contributing to the NDM proje
 
 ## Roadmap
 
-- [x] Define initial CLI commands
-- [ ] Develop the Python-powered sandbox backend
-
-  - [ ] Start Open Sandbox and install packages inside it
-
-    - [ ] Sandbox hardening
-    - [ ] Intercept network traffic with mitmproxy
-
-  - [ ] Execute installed packages
-
-    - [ ] Run `npm install` and capture lifecycle scripts
-    - [ ] Run a script, that gets the functions of a package
-
-  - [ ] Collect system activity and logs
-
-    - [ ] Collect system calls with `strace`
-    - [ ] Process and analyze collected logs
-
-  - [ ] Build an activity timeline
-  - [ ] Define behavior rules and scoring
-  - [ ] Integrate the Behavior Engine
-  - [ ] Create a report generator
-  - [ ] Send analysis results to the Node.js CLI in a structured format
-
-- [ ] Improve CLI output
-- [ ] Make installation easy for users
-- [ ] Expand automated testing
+[This is our planned future for the NDM project.](ROADMAP.md)
 
 ![issue](https://custom-icon-badges.demolab.com/badge/Issue-red.svg?logo=issue-opened&logoColor=fff) See the [open issues](https://github.com/ndm-cli/ndm/issues) for a full list of proposed features, improvements, and known issues.
 
