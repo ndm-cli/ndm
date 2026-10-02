@@ -147,7 +147,8 @@ Please read [Contributing](CONTRIBUTING.md) before contributing to the NDM proje
 
 Contributions are greatly appreciated and help improve NDM.
 
-### Contribution Workflow
+<details><summary><h3>Contribution Workflow</h3></summary>
+<p>
 
 1. ![fork](https://custom-icon-badges.demolab.com/badge/Fork-orange.svg?logo=fork) **Fork** this repository.
 2. **Clone** your fork locally.
@@ -160,6 +161,9 @@ Contributions are greatly appreciated and help improve NDM.
 Please do not make changes directly to the `main` branch.
 
 Before opening an issue or submitting a Pull Request, please read our **[CONTRIBUTING.md](CONTRIBUTING.md)**.
+
+</p>
+</details>
 
 ## Related Repositories
 
