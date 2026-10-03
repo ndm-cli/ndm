@@ -85,6 +85,8 @@ export const checkCommand = new Command()
       process.exit(1);
     }
 
+    const timeStart = Date.now();
+
     spinner.text = `Checking ${pkg}...`;
     spinner.start();
 
@@ -293,7 +295,15 @@ export const checkCommand = new Command()
       console.log(chalk.bold(`Overall ${chalk.green("Health")} Score:`));
       console.log("  " + renderBar(healthScore, "green") + "\n");
 
-      spinner.succeed(chalk.rgb(183, 85, 253)("ndm check finished"));
+      const timeEnd = Date.now();
+
+      const timeTotal = timeEnd - timeStart;
+      const formattedTime =
+        timeTotal < 1000 ? `${timeTotal}ms` : `${(timeTotal / 1000).toFixed(2)}s`;
+
+      spinner.succeed(
+        `${chalk.rgb(183, 85, 253)("ndm check finished")} in ${chalk.cyan.bold(formattedTime)} `
+      );
     } catch {
       console.log(chalk.redBright("An error has occurred"));
       process.exit(1);

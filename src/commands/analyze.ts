@@ -103,6 +103,8 @@ export const analyzeCommand = new Command()
 
     const formattedTime = timeTotal < 1000 ? `${timeTotal}ms` : `${(timeTotal / 1000).toFixed(2)}s`;
 
-    spinner.succeed(`Analysis via Server finished in ${chalk.cyan.bold(formattedTime)}`);
+    spinner.succeed(
+      `${chalk.rgb(72, 170, 2)("Analysis via Server finished")} in ${chalk.cyan.bold(formattedTime)}`
+    );
     process.exit(0);
   });
