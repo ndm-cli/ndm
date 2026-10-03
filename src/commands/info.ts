@@ -46,7 +46,7 @@ export const infoCommand = new Command()
 
     console.log(
       chalk.white(
-        `In future versions, ${chalk.rgb(72, 170, 2)("ndm analyze")} will run packages inside a ${chalk.bold("Cube Sandbox")} on an NDM server.\n`
+        `In future versions, ${chalk.rgb(72, 170, 2)("ndm analyze")} will run packages inside a ${chalk.bold("Open Sandbox")} on an NDM server.\n`
       )
     );
 
@@ -55,7 +55,7 @@ export const infoCommand = new Command()
         `This next‑generation sandbox will provide:\n` +
           `  • Deterministic and reproducible execution\n` +
           `  • Deep behavioural logging\n` +
-          `  • Fuzzing‑based runtime exploration\n` +
+          `  • Runtime exploration of the package\n` +
           `  • Strong isolation against malicious packages\n` +
           `  • Community‑hosted and homelab‑friendly server deployments\n`
       )
@@ -85,7 +85,7 @@ export const infoCommand = new Command()
       chalk.white(
         `  • Repository age and update frequency\n` +
           `  • Maintainer stability and ownership changes\n` +
-          `  • Security insights powered by Snyk and other Security insight from npmjs.org\n` +
+          `  • Security insights powered by Snyk and other Security insight from npmjs.org and OSV\n` +
           `  • Popularity and ecosystem relevance\n` +
           `  • Dependency graph risk evaluation\n` +
           `  • Install‑script and lifecycle‑script inspection\n` +
