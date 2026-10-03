@@ -84,6 +84,8 @@ export const analyzeCommand = new Command()
       process.exit(1);
     }
 
+    const timeStart = Date.now();
+
     spinner.text = "Analysing package via the Server ...";
     spinner.color = "yellow";
     spinner.start();
@@ -94,6 +96,13 @@ export const analyzeCommand = new Command()
       console.log(chalk.redBright("An error has occurred"));
       process.exit(1);
     }
-    spinner.succeed(chalk.green("Analysis via Server finished"));
+
+    const timeEnd = Date.now();
+
+    const timeTotal = timeEnd - timeStart;
+
+    const formattedTime = timeTotal < 1000 ? `${timeTotal}ms` : `${(timeTotal / 1000).toFixed(2)}s`;
+
+    spinner.succeed(`Analysis via Server finished in ${chalk.cyan.bold(formattedTime)}`);
     process.exit(0);
   });
