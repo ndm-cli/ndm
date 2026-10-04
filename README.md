@@ -194,7 +194,3 @@ See the **[LICENSE](LICENSE)** file for details.
 - [Awesome Badges](https://github.com/envoy1084/awesome-badges)
 - [![Snyk](https://img.shields.io/badge/Snyk-4C4A73?style=for-the-badge&logo=snyk&logoColor=white)](https://security.snyk.io/)
 - [![npm](https://ziadoua.github.io/m3-Markdown-Badges/badges/npm/npm1.svg)](https://www.npmjs.com/)
-
-```
-
-```
