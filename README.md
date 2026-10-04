@@ -50,10 +50,10 @@ The project consists of a CLI, a sandbox-based analysis backend, a behavior engi
 
 ### Built With
 
-![NodeJS](https://ziadoua.github.io/m3-Markdown-Badges/badges/NodeJS/nodejs1.svg)
-![TypeScript](https://ziadoua.github.io/m3-Markdown-Badges/badges/TypeScript/typescript1.svg)
-![Git](https://ziadoua.github.io/m3-Markdown-Badges/badges/Git/git2.svg)
-![Github](https://ziadoua.github.io/m3-Markdown-Badges/badges/Github/github1.svg)
+![NodeJS](https://img.shields.io/badge/node.js-%236DA55F.svg?style=for-the-badge&logo=node.js&logoColor=white)
+![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)
 ![PNPM](https://img.shields.io/badge/pnpm-%234a4a4a.svg?style=for-the-badge&logo=pnpm&logoColor=f69220)
 
 #### Packages
@@ -67,7 +67,7 @@ The project consists of a CLI, a sandbox-based analysis backend, a behavior engi
 
 ## Getting Started
 
-This package is (or will be) published on ![npm](https://ziadoua.github.io/m3-Markdown-Badges/badges/npm/npm1.svg)
+This package is (or will be) published on ![NPM](https://img.shields.io/badge/NPM-%23CB3837.svg?style=for-the-badge&logo=npm&logoColor=white)
 
 ![install](https://custom-icon-badges.demolab.com/badge/-Install%20Package-gold?style=for-the-badge&logo=package&logoColor=black)
 
@@ -190,7 +190,6 @@ See the **[LICENSE](LICENSE)** file for details.
 
 - [README Template](https://github.com/othneildrew/Best-README-Template)
 - [Markdown Badges](https://github.com/Ileriayo/markdown-badges)
-- [Badges](https://github.com/ziadOUA/m3-Markdown-Badges)
 - [Awesome Badges](https://github.com/envoy1084/awesome-badges)
 - [![Snyk](https://img.shields.io/badge/Snyk-4C4A73?style=for-the-badge&logo=snyk&logoColor=white)](https://security.snyk.io/)
-- [![npm](https://ziadoua.github.io/m3-Markdown-Badges/badges/npm/npm1.svg)](https://www.npmjs.com/)
+- [![NPM](https://img.shields.io/badge/NPM-%23CB3837.svg?style=for-the-badge&logo=npm&logoColor=white)](https://www.npmjs.com/)
