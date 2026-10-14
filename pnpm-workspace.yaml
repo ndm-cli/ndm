@@ -8,3 +8,5 @@ overrides:
 trustPolicy: no-downgrade
 strictDepBuilds: true
 blockExoticSubdeps: true
+
+pmOnFail: ignore
