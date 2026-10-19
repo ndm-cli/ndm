@@ -23,6 +23,10 @@
 
 # Node Dependency Monitor | NDM
 
+Analyze a package before installing it.
+
+With an open source variant!
+
 ## Background
 
 Welcome to **Node Dependency Monitor (NDM)**!
@@ -46,7 +50,7 @@ Node Dependency Monitor is designed to give developers deeper insight into what 
 
 NDM analyzes packages, observes their behavior in an isolated environment, and generates information that can help developers identify potential security risks in their dependencies.
 
-The project consists of a CLI, a sandbox-based analysis backend, a behavior engine, and a report generation system.
+**The project consists of a CLI, a sandbox-based analysis backend, a behavior engine, and a report generation system.**
 
 ### Built With
 
@@ -67,9 +71,7 @@ The project consists of a CLI, a sandbox-based analysis backend, a behavior engi
 
 ## Getting Started
 
-This package is (or will be) published on ![NPM](https://img.shields.io/badge/NPM-%23CB3837.svg?style=for-the-badge&logo=npm&logoColor=white)
-
-![install](https://custom-icon-badges.demolab.com/badge/-Install%20Package-gold?style=for-the-badge&logo=package&logoColor=black)
+**Install:**
 
 For npm:
 `npm install -g @node-dependency-monitor/ndm`
@@ -89,10 +91,22 @@ after installation veryfy, that it is working by runnig:
 ndm info
 ```
 
-### Features
+### Features to try:
 
-- Static npm package analysis (`ndm check`)
-- Dynamic sandbox execution (`ndm analyze`)
+- Static npm package analysis
+
+```bash
+ndm check
+```
+
+- Dynamic sandbox execution
+
+```bash
+ndm analyze
+```
+
+### Features behind the scenes:
+
 - Isolated package execution
 - Behavior scoring engine
 - Event and activity timeline
@@ -101,7 +115,7 @@ ndm info
 - CLI interface
 - Python-powered sandbox backend
 
-### Commands
+### All commands
 
 Run these for:
 
