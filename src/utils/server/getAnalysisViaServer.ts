@@ -1,6 +1,8 @@
 import chalk from "chalk";
 import { ndmConfig } from "../config";
+import { EventSource } from "eventsource";
 
+/*
 interface AnalysisResult {
   package: string;
   version: string;
@@ -11,6 +13,12 @@ interface AnalysisResult {
   };
   created_at: string;
   duration_ms: number;
+}
+ */
+
+interface AnalysisStartResult {
+  job_id: string;
+  status: "started" | "error";
 }
 
 // get dynamic analysis
@@ -41,9 +49,38 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
       throw new Error(`${res.status} ${res.statusText}`);
     }
 
-    const rawResponse = await res.clone().text();
-    const data: AnalysisResult = await res.json();
+    //const rawResponse = await res.clone().text();
+    const data: AnalysisStartResult = await res.json();
+    const jobID = data.job_id;
 
+    const evtSource = new EventSource(`${server}/status/${jobID}`);
+    console.log("SSE connection opened");
+
+    evtSource.onopen = () => {
+      console.log("SSE OPEN");
+    };
+
+    evtSource.addEventListener("status", (event) => {
+      const data = JSON.parse(event.data);
+
+      console.log("Status Update:");
+      console.log(data);
+    });
+
+    await new Promise<void>((resolve, reject) => {
+      evtSource.addEventListener("completed", (event) => {
+        console.log(event.data);
+        evtSource.close();
+        resolve();
+      });
+
+      evtSource.onerror = (error) => {
+        evtSource.close();
+        reject(error);
+      };
+    });
+
+    /*
     console.log(chalk.whiteBright("\nServer response:\n"));
     try {
       const gray: string = "#424141";
@@ -61,6 +98,7 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
 
       process.exit(1);
     }
+     */
   } catch (error) {
     console.error(
       chalk.red(`Request failed: ${error instanceof Error ? error.message : String(error)}`)
