@@ -49,7 +49,7 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
     }
 
     if (res.status === 200) {
-      console.log(chalk.greenBright("Analysis cached, no need to wait for SSE events."));
+      console.log(chalk.greenBright("Analysis"), chalk.yellowBright("cached"), chalk.greenBright(" need to wait for SSE events."));
       const data: AnalysisResult = await res.json();
       console.log(chalk.greenBright("Analysis Result:"));
       console.log(chalk.bgHex("#424141")("Package:"), chalk.yellowBright(data.package));
