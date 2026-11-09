@@ -55,7 +55,8 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
     });
 
     if (!res.ok) {
-      throw new Error(`${res.status} ${res.statusText}`);
+      console.error(chalk.red(`Request failed: ${res.status} ${res.statusText}`));
+      process.exit(1);
     }
 
     if (res.status === 200) {
