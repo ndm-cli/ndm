@@ -24,6 +24,12 @@ interface StausUpdate {
   status: {status: string}; // Data structure probably a bit stupid, could be improved in the future
 }
 
+interface AnalysisCompleted {
+  job_id: string;
+  status: {status: string};
+  result: AnalysisResult;
+}
+
 // get dynamic analysis
 export async function getAnalysisViaServer(pkg: string, version: string) {
   const server = ndmConfig.get("server");
@@ -88,8 +94,29 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
 
     await new Promise<void>((resolve, reject) => {
       evtSource.addEventListener("completed", (event) => {
-
-        console.log(event.data);
+        const data = JSON.parse(event.data);
+        const analysisCompleted: AnalysisCompleted = {
+          job_id: data.job_id,
+          status: data.status,
+          result: data.result,
+        };
+        console.log("\n Analysis results:");
+        console.log(
+          chalk.bgHex("#424141")("Package:"),
+          chalk.yellowBright(analysisCompleted.result.package)
+        );
+        console.log(
+          chalk.bgHex("#424141")("Version:"),
+          chalk.yellowBright(analysisCompleted.result.version)
+        );
+        console.log(
+          chalk.bgHex("#424141")("Status:"),
+          chalk.greenBright(analysisCompleted.result.analysis.status)
+        );
+        console.log(
+          chalk.bgHex("#424141")("Output:"),
+          chalk.white(analysisCompleted.result.analysis.output)
+        );
         evtSource.close();
         resolve();
       });
@@ -100,25 +127,6 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
       };
     });
 
-    /*
-    console.log(chalk.whiteBright("\nServer response:\n"));
-    try {
-      const gray: string = "#424141";
-      console.log(chalk.bgHex(gray)("Package:"), chalk.yellowBright(data.package));
-      console.log(chalk.bgHex(gray)("Version:"), chalk.yellowBright(data.version));
-      console.log(chalk.bgHex(gray)("Status:"), chalk.greenBright(data.analysis.status));
-      console.log(chalk.bgHex(gray)("Output:"), chalk.white(data.analysis.output));
-
-      console.log(chalk.gray("\nRaw server response:"));
-      console.log(chalk.gray(rawResponse));
-    } catch (error) {
-      console.error(
-        chalk.red(`Request failed: ${error instanceof Error ? error.message : String(error)}`)
-      );
-
-      process.exit(1);
-    }
-     */
   } catch (error) {
     console.error(
       chalk.red(`Request failed: ${error instanceof Error ? error.message : String(error)}`)
