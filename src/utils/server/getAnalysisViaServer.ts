@@ -2,7 +2,6 @@ import chalk from "chalk";
 import { ndmConfig } from "../config";
 import { EventSource } from "eventsource";
 
-/*
 interface AnalysisResult {
   package: string;
   version: string;
@@ -14,7 +13,7 @@ interface AnalysisResult {
   created_at: string;
   duration_ms: number;
 }
- */
+
 
 interface AnalysisStartResult {
   job_id: string;
@@ -47,6 +46,17 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
 
     if (!res.ok) {
       throw new Error(`${res.status} ${res.statusText}`);
+    }
+
+    if (res.status === 200) {
+      console.log(chalk.greenBright("Analysis cached, no need to wait for SSE events."));
+      const data: AnalysisResult = await res.json();
+      console.log(chalk.greenBright("Analysis Result:"));
+      console.log(chalk.bgHex("#424141")("Package:"), chalk.yellowBright(data.package));
+      console.log(chalk.bgHex("#424141")("Version:"), chalk.yellowBright(data.version));
+      console.log(chalk.bgHex("#424141")("Status:"), chalk.greenBright(data.analysis.status));
+      console.log(chalk.bgHex("#424141")("Output:"), chalk.white(data.analysis.output));
+      return;
     }
 
     //const rawResponse = await res.clone().text();
