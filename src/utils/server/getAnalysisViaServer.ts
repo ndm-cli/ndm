@@ -74,7 +74,6 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
       return;
     }
 
-    //const rawResponse = await res.clone().text();
     const data: AnalysisStartResult = await res.json();
     const jobID = data.job_id;
 
