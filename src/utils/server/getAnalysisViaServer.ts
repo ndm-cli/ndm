@@ -21,12 +21,12 @@ interface AnalysisStartResult {
 
 interface StausUpdate {
   job_id: string;
-  status: {status: string}; // Data structure probably a bit stupid, could be improved in the future
+  status: { status: string }; // Data structure probably a bit stupid, could be improved in the future
 }
 
 interface AnalysisCompleted {
   job_id: string;
-  status: {status: string};
+  status: { status: string };
   result: AnalysisResult;
 }
 
@@ -60,7 +60,11 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
     }
 
     if (res.status === 200) {
-      console.log(chalk.greenBright("Analysis"), chalk.yellowBright("cached"), chalk.greenBright(" need to wait for SSE events."));
+      console.log(
+        chalk.greenBright("Analysis"),
+        chalk.yellowBright("cached"),
+        chalk.greenBright(" need to wait for SSE events.")
+      );
       const data: AnalysisResult = await res.json();
       console.log(chalk.greenBright("Analysis Result:"));
       console.log(chalk.bgHex("#424141")("Package:"), chalk.yellowBright(data.package));
@@ -127,7 +131,6 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
         reject(error);
       };
     });
-
   } catch (error) {
     console.error(
       chalk.red(`Request failed: ${error instanceof Error ? error.message : String(error)}`)
