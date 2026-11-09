@@ -82,10 +82,10 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
     };
 
     evtSource.addEventListener("status", (event) => {
-      const data = JSON.parse(event.data);
+      const data_status = JSON.parse(event.data);
       const statusUpdate: StausUpdate = {
-        job_id: data.job_id,
-        status: data.status,
+        job_id: data_status.job_id,
+        status: data_status.status,
       };
 
       console.log("\n Status Update:");
@@ -95,11 +95,11 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
 
     await new Promise<void>((resolve, reject) => {
       evtSource.addEventListener("completed", (event) => {
-        const data = JSON.parse(event.data);
+        const data_complete = JSON.parse(event.data);
         const analysisCompleted: AnalysisCompleted = {
-          job_id: data.job_id,
-          status: data.status,
-          result: data.result,
+          job_id: data_complete.job_id,
+          status: data_complete.status,
+          result: data_complete.result,
         };
         console.log("\n Analysis results:");
         console.log(
