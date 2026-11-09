@@ -14,10 +14,14 @@ interface AnalysisResult {
   duration_ms: number;
 }
 
-
 interface AnalysisStartResult {
   job_id: string;
   status: "started" | "error";
+}
+
+interface StausUpdate {
+  job_id: string;
+  status: {status: string}; // Data structure probably a bit stupid, could be improved in the future
 }
 
 // get dynamic analysis
@@ -72,13 +76,19 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
 
     evtSource.addEventListener("status", (event) => {
       const data = JSON.parse(event.data);
+      const statusUpdate: StausUpdate = {
+        job_id: data.job_id,
+        status: data.status,
+      };
 
-      console.log("Status Update:");
-      console.log(data);
+      console.log("\n Status Update:");
+      console.log(chalk.bgHex("#424141")("Job id:"), chalk.yellowBright(statusUpdate.job_id));
+      console.log(chalk.bgHex("#424141")("Status:"), chalk.greenBright(statusUpdate.status.status));
     });
 
     await new Promise<void>((resolve, reject) => {
       evtSource.addEventListener("completed", (event) => {
+
         console.log(event.data);
         evtSource.close();
         resolve();
