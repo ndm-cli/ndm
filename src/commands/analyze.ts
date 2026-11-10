@@ -19,7 +19,10 @@ export const analyzeCommand = new Command()
   .argument("[version]", "The version to analyse")
   .option("--health", "get the health of the server")
   .option("-n, --newest-version", "directly use the newest version of the package")
-  .option("-d, --direct-execution", "the CLI doesn't ask again if you want to run the analyze")
+  .option(
+    "-d, --direct-execution",
+    "the CLI doesn't ask again if you want to run the analyze. You still need to enter a version or use the newest-version flag."
+  )
   .action(async (pkg, version, options) => {
     // Health option:
     if (options.health) {
