@@ -18,6 +18,8 @@ export const analyzeCommand = new Command()
   .argument("[package]", "The package to analyse")
   .argument("[version]", "The version to analyse")
   .option("--health", "get the health of the server")
+  .option("-n, --newest-version", "directly use the newest version of the package")
+  .option("-d, --direct-execution", "the CLI doesn't ask again if you want to run the analyze")
   .action(async (pkg, version, options) => {
     // Health option:
     if (options.health) {
@@ -51,7 +53,9 @@ export const analyzeCommand = new Command()
     // 2) VERSION INPUT
     let selectedVersion = version?.trim();
 
-    if (!selectedVersion) {
+    if (options.newestVersion) {
+      selectedVersion = await getNewestVersion(pkg);
+    } else if (!selectedVersion) {
       selectedVersion = await askForPackageVersion(pkg);
     }
 
@@ -73,15 +77,19 @@ export const analyzeCommand = new Command()
         chalk.yellowBright("⚠ Proceed with caution! Please read the logs for more information!")
       );
     }
-    const carryOn = await confirm({ message: "Should ndm proceed?" });
 
-    if (!carryOn) {
-      console.log(
-        chalk.redBright(
-          `${chalk.cyanBright("ndm")} stopped analysing package: '${chalk.yellowBright(pkg)}'`
-        )
-      );
-      process.exit(1);
+    //skip carryon question, if direct Execution flag is true
+    if (!options.directExecution) {
+      const carryOn = await confirm({ message: "Should ndm proceed?" });
+
+      if (!carryOn) {
+        console.log(
+          chalk.redBright(
+            `${chalk.cyanBright("ndm")} stopped analysing package: '${chalk.yellowBright(pkg)}'`
+          )
+        );
+        process.exit(1);
+      }
     }
 
     const timeStart = Date.now();
@@ -108,3 +116,10 @@ export const analyzeCommand = new Command()
     );
     process.exit(0);
   });
+
+// for the --newest-version flag
+async function getNewestVersion(pkg: string) {
+  const res = await fetch(`https://registry.npmjs.org/${pkg}`);
+  const data = await res.json();
+  return data["dist-tags"].latest;
+}
