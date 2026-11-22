@@ -2,13 +2,48 @@ import chalk from "chalk";
 import { ndmConfig } from "../config";
 import { EventSource } from "eventsource";
 
+interface DataAccess {
+  unique_files: number;
+  opened_files: number;
+  read_files: number;
+  written_files: number;
+  file_extensions: Record<string, number>;
+}
+
+interface Network {
+  connect_events: number;
+  unique_ips: number;
+  unique_ports: number;
+  unique_targets: number;
+}
+
+interface Process {
+  executed_processes: number;
+  clone_events: number;
+  fork_events: number;
+  execve_events: number;
+}
+
+interface DataQuality {
+  total_events: number;
+  dropped_events: number;
+  malformed_events: number;
+}
+
 interface AnalysisResult {
   package: string;
   version: string;
   cached: boolean;
   analysis: {
+    implementation: string;
     status: "success" | "error";
     output: string;
+    metrics: {
+      data_access: DataAccess;
+      network: Network;
+      process: Process;
+      data_quality: DataQuality;
+    };
   };
   created_at: string;
   duration_ms: number;
