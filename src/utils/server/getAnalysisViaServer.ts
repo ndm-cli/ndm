@@ -106,6 +106,14 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
       console.log(chalk.bgHex("#424141")("Version:"), chalk.yellowBright(data.version));
       console.log(chalk.bgHex("#424141")("Status:"), chalk.greenBright(data.analysis.status));
       console.log(chalk.bgHex("#424141")("Output:"), chalk.white(data.analysis.output));
+      console.log(chalk.bgHex("#424141")("Implementation:"), chalk.gray(data.analysis.implementation));
+      console.log(chalk.bgHex("#424141")("Metrics:"));
+      console.log(chalk.bgHex("#f1f127")("Data Access:"), chalk.white(JSON.stringify(data.analysis.metrics.data_access, null, 2)));
+      console.log(chalk.bgHex("#f1f127")("Network:"), chalk.white(JSON.stringify(data.analysis.metrics.network, null, 2)));
+      console.log(chalk.bgHex("#f1f127")("Process:"), chalk.white(JSON.stringify(data.analysis.metrics.process, null, 2)));
+      console.log(chalk.bgHex("#424141")("Data Quality:"), chalk.white(JSON.stringify(data.analysis.metrics.data_quality, null, 2)));
+      console.log(chalk.bgHex("#424141")("Created at:"), chalk.gray(data.created_at));
+      console.log(chalk.bgHex("#424141")("Duration (ms):"), chalk.gray(data.duration_ms));
       return;
     }
 
@@ -155,6 +163,39 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
         console.log(
           chalk.bgHex("#424141")("Output:"),
           chalk.white(analysisCompleted.result.analysis.output)
+        );
+        console.log(
+          chalk.bgHex("#424141")("Implementation:"),
+          chalk.gray(analysisCompleted.result.analysis.implementation)
+        );
+        console.log(chalk.bgHex("#424141")("Metrics:"));
+        console.log(
+          chalk.bgHex("#f1f127")("Data Access:"),
+          chalk.white(
+            JSON.stringify(analysisCompleted.result.analysis.metrics.data_access, null, 2)
+          )
+        );
+        console.log(
+          chalk.bgHex("#f1f127")("Network:"),
+          chalk.white(JSON.stringify(analysisCompleted.result.analysis.metrics.network, null, 2))
+        );
+        console.log(
+          chalk.bgHex("#f1f127")("Process:"),
+          chalk.white(JSON.stringify(analysisCompleted.result.analysis.metrics.process, null, 2))
+        );
+        console.log(
+          chalk.bgHex("#424141")("Data Quality:"),
+          chalk.white(
+            JSON.stringify(analysisCompleted.result.analysis.metrics.data_quality, null, 2)
+          )
+        );
+        console.log(
+          chalk.bgHex("#424141")("Created at:"),
+          chalk.gray(analysisCompleted.result.created_at)
+        );
+        console.log(
+          chalk.bgHex("#424141")("Duration (ms):"),
+          chalk.gray(analysisCompleted.result.duration_ms)
         );
         evtSource.close();
         resolve();
