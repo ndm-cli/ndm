@@ -181,12 +181,12 @@ Before opening an issue or submitting a Pull Request, please read our **[CONTRIB
 
 ## Related Repositories
 
-| Repository                                                | Description                  |
-| --------------------------------------------------------- | ---------------------------- |
-| **[NDM CLI](https://github.com/ndm-cli/ndm)**             | This NDM command-line tool   |
-| **[NDM Frontend](https://github.com/ndm-cli/ndm-frontend)**   | The official NDM website     |
-| **[NDM Docs](https://github.com/ndm-cli/docs)**           | The documentation repository |
-| **[NDM Backend](https://github.com/ndm-cli/ndm-backend)** | The NDM Backend for the CLI  |
+| Repository                                                  | Description                  |
+| ----------------------------------------------------------- | ---------------------------- |
+| **[NDM CLI](https://github.com/ndm-cli/ndm)**               | This NDM command-line tool   |
+| **[NDM Frontend](https://github.com/ndm-cli/ndm-frontend)** | The official NDM website     |
+| **[NDM Docs](https://github.com/ndm-cli/docs)**             | The documentation repository |
+| **[NDM Backend](https://github.com/ndm-cli/ndm-backend)**   | The NDM Backend for the CLI  |
 
 ## License
 
