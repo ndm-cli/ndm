@@ -1,4 +1,4 @@
-export interface DataAccess {
+interface DataAccess {
   unique_files: number;
   opened_files: number;
   read_files: number;
@@ -6,21 +6,21 @@ export interface DataAccess {
   file_extensions: Record<string, number>;
 }
 
-export interface Network {
+interface Network {
   connect_events: number;
   unique_ips: number;
   unique_ports: number;
   unique_targets: number;
 }
 
-export interface Process {
+interface Process {
   executed_processes: number;
   clone_events: number;
   fork_events: number;
   execve_events: number;
 }
 
-export interface DataQuality {
+interface DataQuality {
   total_events: number;
   dropped_events: number;
   malformed_events: number;
