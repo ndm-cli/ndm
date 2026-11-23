@@ -7,6 +7,7 @@ import { wrongCommandAction } from "./commands/wrongCommand";
 import { configCommand } from "./commands/config-get";
 import { configResetCommand } from "./commands/config-reset";
 import { configSetCommand } from "./commands/config-set";
+import { serverStatusCommand } from "./commands/server";
 
 async function main() {
   const program = new Command();
@@ -22,6 +23,7 @@ async function main() {
   program.addCommand(infoCommand);
   program.addCommand(analyzeCommand);
   program.addCommand(checkCommand);
+  program.addCommand(serverStatusCommand);
   program.addCommand(configCommand).addCommand(configSetCommand).addCommand(configResetCommand);
 
   //catch if user types a wrong command
