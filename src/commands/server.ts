@@ -2,7 +2,7 @@ import { Command } from "commander";
 import { getHealth } from "../utils/server/getHealth";
 import { getUptime } from "../utils/server/getUptime";
 
-export const analyzeCommand = new Command()
+export const serverStatusCommand = new Command()
   .name("server")
   .description("Get server data.")
   .option("--health", "get the health of the server")
