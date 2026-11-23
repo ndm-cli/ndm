@@ -10,26 +10,18 @@ import { askForPackageVersion } from "../utils/askForPackageVersion";
 
 // Request functions:
 import { getAnalysisViaServer } from "../utils/server/getAnalysisViaServer";
-import { getHealth } from "../utils/server/getHealth";
 
 export const analyzeCommand = new Command()
   .name("analyze")
   .description("Analyze a Node package in a controlled environment")
   .argument("[package]", "The package to analyse")
   .argument("[version]", "The version to analyse")
-  .option("--health", "get the health of the server")
   .option("-n, --newest-version", "directly use the newest version of the package")
   .option(
     "-d, --direct-execution",
     "the CLI doesn't ask again if you want to run the analyze. You still need to enter a version or use the newest-version flag."
   )
   .action(async (pkg, version, options) => {
-    // Health option:
-    if (options.health) {
-      await getHealth();
-      process.exit(0);
-    }
-
     // 1) PACKAGE INPUT
     if (!pkg) {
       console.log(
