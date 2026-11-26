@@ -85,7 +85,7 @@ For bun:
 For Yarn:
 `yarn add -g @node-dependency-monitor/ndm`
 
-after installation veryfy, that it is working by runnig:
+after installation verify, that it is working by runnig:
 
 ```bash
 ndm info
@@ -143,7 +143,7 @@ Read our [documentation](https://docs.ndm-cli.dev) to understand what the comman
 
 ## For Future Developers
 
-We would be very pleased if other open-source developers helped with the further development of NDM. Only when multiple sets of eyes review the code can we guarantee that it remains secure.
+We would be very pleased if other open-source developers helped with the further development of NDM. We can only guarantee that the code is secure when it is checked by more than one person.
 
 Our goal is to provide a functional and reliable security tool in the future.
 
