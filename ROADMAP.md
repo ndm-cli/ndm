@@ -30,3 +30,8 @@ The plan for version 1.0.0 is to have a working CLI, that sends requests to the 
   - [x] Save analysis results in a database for future requests
   - [x] Implement SSE to send analysis progress to the CLI
   - [x] Implement a FIFO queue to handle multiple requests
+
+## Version 2.0.0
+
+The main goal of version 2.0.0 is to add a reliable way to determine if a package is malicious or not.
+How exactly this will be done is still to be determined, but the plan is to use data analysis to find common patterns in malicious packages and use that to determine if a package is malicious or not. This will be done by analyzing the system calls and logs collected during the analysis process.
