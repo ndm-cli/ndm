@@ -3,6 +3,10 @@ import { ndmConfig } from "../config";
 import { EventSource } from "eventsource";
 import { AnalysisCompleted, AnalysisResult, AnalysisStartResult, StausUpdate } from "./types";
 
+//Set the colors so that they can easily be swapped.
+const grayColor = chalk.hex("#626161");
+const yellowColor = chalk.hex("#f1f127");
+
 // get dynamic analysis
 export async function getAnalysisViaServer(pkg: string, version: string) {
   const server = ndmConfig.get("server");
@@ -40,33 +44,30 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
       );
       const data: AnalysisResult = await res.json();
       console.log(chalk.greenBright("Analysis Result:"));
-      console.log(chalk.bgHex("#424141")("Package:"), chalk.yellowBright(data.package));
-      console.log(chalk.bgHex("#424141")("Version:"), chalk.yellowBright(data.version));
-      console.log(chalk.bgHex("#424141")("Status:"), chalk.greenBright(data.analysis.status));
-      console.log(chalk.bgHex("#424141")("Output:"), chalk.white(data.analysis.output));
+      console.log(grayColor("Package:"), chalk.yellowBright(data.package));
+      console.log(grayColor("Version:"), chalk.yellowBright(data.version));
+      console.log(grayColor("Status:"), chalk.greenBright(data.analysis.status));
+      console.log(grayColor("Output:"), chalk.white(data.analysis.output));
+      console.log(grayColor("Implementation:"), chalk.gray(data.analysis.implementation));
+      console.log(grayColor("Metrics:"));
       console.log(
-        chalk.bgHex("#424141")("Implementation:"),
-        chalk.gray(data.analysis.implementation)
-      );
-      console.log(chalk.bgHex("#424141")("Metrics:"));
-      console.log(
-        chalk.bgHex("#f1f127")("Data Access:"),
+        chalk.hex("#f1f127")("Data Access:"),
         chalk.white(JSON.stringify(data.analysis.metrics.data_access, null, 2))
       );
       console.log(
-        chalk.bgHex("#f1f127")("Network:"),
+        chalk.hex("#f1f127")("Network:"),
         chalk.white(JSON.stringify(data.analysis.metrics.network, null, 2))
       );
       console.log(
-        chalk.bgHex("#f1f127")("Process:"),
+        chalk.hex("#f1f127")("Process:"),
         chalk.white(JSON.stringify(data.analysis.metrics.process, null, 2))
       );
       console.log(
-        chalk.bgHex("#424141")("Data Quality:"),
+        chalk.hex("#424141")("Data Quality:"),
         chalk.white(JSON.stringify(data.analysis.metrics.data_quality, null, 2))
       );
-      console.log(chalk.bgHex("#424141")("Created at:"), chalk.gray(data.created_at));
-      console.log(chalk.bgHex("#424141")("Duration (ms):"), chalk.gray(data.duration_ms));
+      console.log(grayColor("Created at:"), chalk.gray(data.created_at));
+      console.log(grayColor("Duration (ms):"), chalk.gray(data.duration_ms));
       return;
     }
 
@@ -88,8 +89,8 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
       };
 
       console.log("\n Status Update:");
-      console.log(chalk.bgHex("#424141")("Job id:"), chalk.yellowBright(statusUpdate.job_id));
-      console.log(chalk.bgHex("#424141")("Status:"), chalk.greenBright(statusUpdate.status.status));
+      console.log(grayColor("Job id:"), chalk.yellowBright(statusUpdate.job_id));
+      console.log(grayColor("Status:"), chalk.greenBright(statusUpdate.status.status));
     });
 
     await new Promise<void>((resolve, reject) => {
@@ -101,55 +102,40 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
           result: data_complete.result,
         };
         console.log("\n Analysis results:");
+        console.log(grayColor("Package:"), chalk.yellowBright(analysisCompleted.result.package));
+        console.log(grayColor("Version:"), chalk.yellowBright(analysisCompleted.result.version));
         console.log(
-          chalk.bgHex("#424141")("Package:"),
-          chalk.yellowBright(analysisCompleted.result.package)
-        );
-        console.log(
-          chalk.bgHex("#424141")("Version:"),
-          chalk.yellowBright(analysisCompleted.result.version)
-        );
-        console.log(
-          chalk.bgHex("#424141")("Status:"),
+          grayColor("Status:"),
           chalk.greenBright(analysisCompleted.result.analysis.status)
         );
+        console.log(grayColor("Output:"), chalk.white(analysisCompleted.result.analysis.output));
         console.log(
-          chalk.bgHex("#424141")("Output:"),
-          chalk.white(analysisCompleted.result.analysis.output)
-        );
-        console.log(
-          chalk.bgHex("#424141")("Implementation:"),
+          grayColor("Implementation:"),
           chalk.gray(analysisCompleted.result.analysis.implementation)
         );
-        console.log(chalk.bgHex("#424141")("Metrics:"));
+        console.log(grayColor("Metrics:"));
         console.log(
-          chalk.bgHex("#f1f127")("Data Access:"),
+          yellowColor("Data Access:"),
           chalk.white(
             JSON.stringify(analysisCompleted.result.analysis.metrics.data_access, null, 2)
           )
         );
         console.log(
-          chalk.bgHex("#f1f127")("Network:"),
+          yellowColor("Network:"),
           chalk.white(JSON.stringify(analysisCompleted.result.analysis.metrics.network, null, 2))
         );
         console.log(
-          chalk.bgHex("#f1f127")("Process:"),
+          yellowColor("Process:"),
           chalk.white(JSON.stringify(analysisCompleted.result.analysis.metrics.process, null, 2))
         );
         console.log(
-          chalk.bgHex("#424141")("Data Quality:"),
+          grayColor("Data Quality:"),
           chalk.white(
             JSON.stringify(analysisCompleted.result.analysis.metrics.data_quality, null, 2)
           )
         );
-        console.log(
-          chalk.bgHex("#424141")("Created at:"),
-          chalk.gray(analysisCompleted.result.created_at)
-        );
-        console.log(
-          chalk.bgHex("#424141")("Duration (ms):"),
-          chalk.gray(analysisCompleted.result.duration_ms)
-        );
+        console.log(grayColor("Created at:"), chalk.gray(analysisCompleted.result.created_at));
+        console.log(grayColor("Duration (ms):"), chalk.gray(analysisCompleted.result.duration_ms));
         evtSource.close();
         resolve();
       });
