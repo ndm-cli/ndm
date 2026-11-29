@@ -10,6 +10,7 @@ const yellowColor = chalk.hex("#f1f127");
 // get dynamic analysis
 export async function getAnalysisViaServer(pkg: string, version: string) {
   const server = ndmConfig.get("server");
+  const apiKey = ndmConfig.get("apikey") as string;
 
   console.log(
     chalk.greenBright(
@@ -20,14 +21,20 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
   );
 
   try {
+    const headers: HeadersInit = {
+      "Content-Type": "application/json",
+    };
+
+    if (apiKey !== "") {
+      headers["X-API-Key"] = apiKey;
+    }
+
     const res = await fetch(`${server}/analyze/`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers,
       body: JSON.stringify({
         package: pkg,
-        version: version,
+        version,
       }),
     });
 

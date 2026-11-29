@@ -10,11 +10,13 @@ export async function getHealth() {
   spinner.color = "green";
 
   try {
+    const headers: HeadersInit = {
+      "Content-Type": "application/json",
+    };
+
     const res = await fetch(`${server}/health/`, {
       method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers,
     });
 
     if (!res.ok) {
@@ -57,6 +59,7 @@ export async function getHealth() {
 
       console.log(chalk.blueBright(`${displayName}: `), valueColor(value));
     }
+    spinner.succeed("Got Health Data");
   } catch (error) {
     spinner.fail(chalk.red("An error occurred!"));
     console.error(

@@ -31,6 +31,7 @@ type MonitorResponse = {
 
 export async function getUptime() {
   const server: string | undefined = ndmConfig.get("server");
+  const apiKey = ndmConfig.get("apikey") as string;
 
   if (!server) {
     console.error(chalk.red("No server configured."));
@@ -43,11 +44,16 @@ export async function getUptime() {
   spinner.color = "green";
 
   try {
+    const headers: HeadersInit = {
+      "Content-Type": "application/json",
+    };
+
+    if (apiKey !== "") {
+      headers["X-API-Key"] = apiKey;
+    }
     const res = await fetch(`${server_uptime}/monitoring/api/uptime/`, {
       method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers,
     });
 
     if (!res.ok) {
