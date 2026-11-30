@@ -37,6 +37,7 @@ jobs:
         run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Check release version
+        if: github.event_name == 'release'
         run: |
           node -e "
             const version = require('./package.json').version;
@@ -145,6 +146,7 @@ jobs:
           "
 
       - name: Check release version
+        if: github.event_name == 'release'
         run: |
           node -e "
             const version = require('./package.json').version;
