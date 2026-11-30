@@ -50,31 +50,36 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
         chalk.greenBright(" need to wait for SSE events.")
       );
       const data: AnalysisResult = await res.json();
+
       console.log(chalk.greenBright("Analysis Result:"));
       console.log(grayColor("Package:"), chalk.yellowBright(data.package));
       console.log(grayColor("Version:"), chalk.yellowBright(data.version));
       console.log(grayColor("Status:"), chalk.greenBright(data.analysis.status));
-      console.log(grayColor("Output:"), chalk.white(data.analysis.output));
       console.log(grayColor("Implementation:"), chalk.gray(data.analysis.implementation));
-      console.log(grayColor("Metrics:"));
-      console.log(
-        chalk.hex("#f1f127")("Data Access:"),
-        chalk.white(JSON.stringify(data.analysis.metrics.data_access, null, 2))
-      );
-      console.log(
-        chalk.hex("#f1f127")("Network:"),
-        chalk.white(JSON.stringify(data.analysis.metrics.network, null, 2))
-      );
-      console.log(
-        chalk.hex("#f1f127")("Process:"),
-        chalk.white(JSON.stringify(data.analysis.metrics.process, null, 2))
-      );
-      console.log(
-        chalk.hex("#424141")("Data Quality:"),
-        chalk.white(JSON.stringify(data.analysis.metrics.data_quality, null, 2))
-      );
-      console.log(grayColor("Created at:"), chalk.gray(data.created_at));
-      console.log(grayColor("Duration (ms):"), chalk.gray(data.duration_ms));
+
+      if (data.analysis.metrics.code) {
+        console.log(yellowColor(data.analysis.metrics.message));
+      } else {
+        console.log(grayColor("Metrics:"));
+        console.log(
+          yellowColor("Data Access:"),
+          chalk.white(JSON.stringify(data.analysis.metrics.data_access, null, 2))
+        );
+        console.log(
+          yellowColor("Network:"),
+          chalk.white(JSON.stringify(data.analysis.metrics.network, null, 2))
+        );
+        console.log(
+          yellowColor("Process:"),
+          chalk.white(JSON.stringify(data.analysis.metrics.process, null, 2))
+        );
+        console.log(
+          grayColor("Data Quality:"),
+          chalk.white(JSON.stringify(data.analysis.metrics.data_quality, null, 2))
+        );
+        console.log(grayColor("Created at:"), chalk.gray(data.created_at));
+        console.log(grayColor("Duration (ms):"), chalk.gray(data.duration_ms));
+      }
       return;
     }
 
@@ -120,29 +125,36 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
           grayColor("Implementation:"),
           chalk.gray(analysisCompleted.result.analysis.implementation)
         );
-        console.log(grayColor("Metrics:"));
-        console.log(
-          yellowColor("Data Access:"),
-          chalk.white(
-            JSON.stringify(analysisCompleted.result.analysis.metrics.data_access, null, 2)
-          )
-        );
-        console.log(
-          yellowColor("Network:"),
-          chalk.white(JSON.stringify(analysisCompleted.result.analysis.metrics.network, null, 2))
-        );
-        console.log(
-          yellowColor("Process:"),
-          chalk.white(JSON.stringify(analysisCompleted.result.analysis.metrics.process, null, 2))
-        );
-        console.log(
-          grayColor("Data Quality:"),
-          chalk.white(
-            JSON.stringify(analysisCompleted.result.analysis.metrics.data_quality, null, 2)
-          )
-        );
-        console.log(grayColor("Created at:"), chalk.gray(analysisCompleted.result.created_at));
-        console.log(grayColor("Duration (ms):"), chalk.gray(analysisCompleted.result.duration_ms));
+        if (analysisCompleted.result.analysis.metrics.code) {
+          console.log(yellowColor(analysisCompleted.result.analysis.metrics.message));
+        } else {
+          console.log(grayColor("Metrics:"));
+          console.log(
+            yellowColor("Data Access:"),
+            chalk.white(
+              JSON.stringify(analysisCompleted.result.analysis.metrics.data_access, null, 2)
+            )
+          );
+          console.log(
+            yellowColor("Network:"),
+            chalk.white(JSON.stringify(analysisCompleted.result.analysis.metrics.network, null, 2))
+          );
+          console.log(
+            yellowColor("Process:"),
+            chalk.white(JSON.stringify(analysisCompleted.result.analysis.metrics.process, null, 2))
+          );
+          console.log(
+            grayColor("Data Quality:"),
+            chalk.white(
+              JSON.stringify(analysisCompleted.result.analysis.metrics.data_quality, null, 2)
+            )
+          );
+          console.log(grayColor("Created at:"), chalk.gray(analysisCompleted.result.created_at));
+          console.log(
+            grayColor("Duration (ms):"),
+            chalk.gray(analysisCompleted.result.duration_ms)
+          );
+        }
         evtSource.close();
         resolve();
       });
@@ -157,6 +169,6 @@ export async function getAnalysisViaServer(pkg: string, version: string) {
       chalk.red(`Request failed: ${error instanceof Error ? error.message : String(error)}`)
     );
 
-    process.exit(1);
+    throw Error;
   }
 }

@@ -96,6 +96,7 @@ export const analyzeCommand = new Command()
     try {
       await getAnalysisViaServer(pkg, selectedVersion);
     } catch {
+      spinner.fail();
       console.log(chalk.redBright("An error has occurred"));
       process.exit(1);
     }

@@ -35,6 +35,8 @@ export interface AnalysisResult {
     status: "success" | "error";
     output: string;
     metrics: {
+      code: string | undefined;
+      message: string | undefined;
       data_access: DataAccess;
       network: Network;
       process: Process;
