@@ -1,7 +1,7 @@
 {
   "name": "@node-dependency-monitor/ndm",
   "author": "NDM Developers",
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0-beta.1.1",
   "description": "Node Dependency Monitor CLI",
   "type": "commonjs",
   "main": "./dist/index.js",
