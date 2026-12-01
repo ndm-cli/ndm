@@ -43,7 +43,7 @@ jobs:
             const version = require('./package.json').version;
             const tag = process.env.GITHUB_REF_NAME;
 
-            if (tag !== version) {
+            if (tag !== 'v' + version) {
               throw new Error(
                 'Release tag ' + tag +
                 ' does not match package.json version ' + version
@@ -173,7 +173,7 @@ jobs:
             const version = require('./package.json').version;
             const tag = process.env.GITHUB_REF_NAME;
 
-            if (tag !== version) {
+            if (tag !== 'v' + version) {
               throw new Error(
                 'Release tag ' + tag +
                 ' does not match package.json version ' + version
@@ -182,4 +182,4 @@ jobs:
           "
 
       - name: Stage npm package
-        run: npm stage publish --tag beta --ignore-scripts # TODO: remove beta, when beta version is over
+        run: npm stage publish --ignore-scripts
