@@ -18,6 +18,7 @@
 ![NDM Badge](https://custom-icon-badges.demolab.com/badge/Node_Dependency_Monitor-NDM?style=for-the-badge&logo=ndm&label=NDM&labelColor=white&color=gray)
 
 ![stars](https://custom-icon-badges.demolab.com/github/stars/ndm-cli/ndm?logo=star&style=flat) ![issues](https://custom-icon-badges.demolab.com/github/issues-raw/ndm-cli/ndm?logo=issue) ![LISENCE](https://custom-icon-badges.demolab.com/github/license/ndm-cli/ndm?logo=law)
+[![NDM CI](https://github.com/ndm-cli/ndm/actions/workflows/ci.yml/badge.svg)](https://github.com/ndm-cli/ndm/actions/workflows/ci.yml)
 
 </div>
 
