@@ -1,6 +1,7 @@
 import { Command } from "commander";
 import { getHealth } from "../utils/server/getHealth";
 import { getUptime } from "../utils/server/getUptime";
+import chalk from "chalk";
 
 export const serverStatusCommand = new Command()
   .name("server")
@@ -12,9 +13,10 @@ export const serverStatusCommand = new Command()
     // Health option:
     if (options.health) {
       await getHealth();
-    }
-    if (options.uptime) {
+    } else if (options.uptime) {
       await getUptime();
+    } else {
+      console.log(chalk.yellowBright("Please use --health or --uptime"));
     }
     process.exit(0);
   });
