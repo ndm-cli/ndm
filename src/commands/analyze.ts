@@ -21,6 +21,7 @@ export const analyzeCommand = new Command()
     "-d, --direct-execution",
     "the CLI doesn't ask again if you want to run the analyze. You still need to enter a version or use the newest-version flag."
   )
+  .option("-s, --skip", "Skip the request, if the package exists")
   .action(async (pkg, version, options) => {
     // 1) PACKAGE INPUT
     if (!pkg) {
@@ -32,15 +33,17 @@ export const analyzeCommand = new Command()
     }
 
     // check if package exist:
-    try {
-      const answ = await fetch(`https://registry.npmjs.org/${pkg}`);
+    if (!options.skip) {
+      try {
+        const answ = await fetch(`https://registry.npmjs.org/${pkg}`);
 
-      if (!answ.ok) {
-        console.log(chalk.red(`Package '${pkg}' not found on npm.\n`));
-        pkg = await askForPackageName("Which package should be analysed?");
+        if (!answ.ok) {
+          console.log(chalk.red(`Package '${pkg}' not found on npm.\n`));
+          pkg = await askForPackageName("Which package should be analysed?");
+        }
+      } catch {
+        console.log(chalk.redBright("An error has occurred"));
       }
-    } catch {
-      console.log(chalk.redBright("An error has occurred"));
     }
 
     pkg = pkg.trim();
@@ -56,21 +59,24 @@ export const analyzeCommand = new Command()
 
     pkg = pkg.trim();
 
-    // 2) Exist Package?
-    const result = await analyzePackage(pkg, selectedVersion);
-
     const spinner = ora(`Preparing analysis for ${chalk.cyan(pkg)}...`).start();
-    if (!result) {
-      spinner.fail(chalk.red("Package not found."));
-      process.exit(1);
-    }
 
-    spinner.succeed(chalk.green("Analysis request accepted"));
+    if (!options.skip) {
+      // 2) Exist Package?
+      const result = await analyzePackage(pkg, selectedVersion);
 
-    if (result.isVeryNew || result.isUpdatedNew) {
-      console.log(
-        chalk.yellowBright("⚠ Proceed with caution! Please read the logs for more information!")
-      );
+      if (!result) {
+        spinner.fail(chalk.red("Package not found."));
+        process.exit(1);
+      }
+
+      spinner.succeed(chalk.green("Analysis request accepted"));
+
+      if (result.isVeryNew || result.isUpdatedNew) {
+        console.log(
+          chalk.yellowBright("⚠ Proceed with caution! Please read the logs for more information!")
+        );
+      }
     }
 
     //skip carryon question, if direct Execution flag is true
