@@ -21,7 +21,7 @@ export const analyzeCommand = new Command()
     "-d, --direct-execution",
     "the CLI doesn't ask again if you want to run the analyze. You still need to enter a version or use the newest-version flag."
   )
-  .option("--skip", "Skip the request, if the package exists")
+  .option("-s, --skip", "Skip the request, if the package exists")
   .action(async (pkg, version, options) => {
     // 1) PACKAGE INPUT
     if (!pkg) {
