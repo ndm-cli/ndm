@@ -5,6 +5,7 @@ overrides:
   ndm-cli: "link:"
   nanoid: 3.3.18
   source-map-js: 1.2.2
+  vite: 8.2.6
 trustPolicy: no-downgrade
 strictDepBuilds: true
 blockExoticSubdeps: true
