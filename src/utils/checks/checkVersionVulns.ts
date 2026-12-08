@@ -1,8 +1,23 @@
 import chalk from "chalk";
 
 export async function checkVersionVulns(pkg: string, version: string) {
+  let url;
+
   try {
-    const res = await fetch(`https://registry.npmjs.org/${pkg}/${version}`);
+    url = new URL(
+      `${encodeURIComponent(pkg)}/${encodeURIComponent(version)}`,
+      "https://registry.npmjs.org/"
+    );
+  } catch {
+    return {
+      level: "unknown",
+      message: chalk.gray("Could not fetch version-specific vulnerability data"),
+      vulns: [],
+    };
+  }
+
+  try {
+    const res = await fetch(url);
 
     if (!res.ok) {
       return {
