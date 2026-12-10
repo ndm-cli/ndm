@@ -8,6 +8,7 @@ import { configCommand } from "./commands/config-get";
 import { configResetCommand } from "./commands/config-reset";
 import { configSetCommand } from "./commands/config-set";
 import { serverStatusCommand } from "./commands/server";
+import chalk from "chalk";
 
 async function main() {
   const program = new Command();
@@ -53,4 +54,12 @@ async function main() {
   await program.parseAsync(process.argv);
 }
 
-main();
+main().catch((error) => {
+  if (error.name === "ExitPromptError") {
+    console.log(chalk.redBright("\nExecution canceled"));
+    process.exit(0);
+  }
+
+  console.error(error);
+  process.exit(1);
+});
