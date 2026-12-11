@@ -7,6 +7,7 @@ import { confirm } from "@inquirer/prompts";
 import { analyzePackage } from "../utils/existsPackage";
 import { askForPackageName } from "../utils/askForPackageName";
 import { askForPackageVersion } from "../utils/askForPackageVersion";
+import { getNewestVersion } from "../utils/getNewestVersion";
 
 // Request functions:
 import { getAnalysisViaServer } from "../utils/server/getAnalysisViaServer";
@@ -118,10 +119,3 @@ export const analyzeCommand = new Command()
     );
     process.exit(0);
   });
-
-// for the --newest-version flag
-async function getNewestVersion(pkg: string) {
-  const res = await fetch(`https://registry.npmjs.org/${pkg}`);
-  const data = await res.json();
-  return data["dist-tags"].latest;
-}
