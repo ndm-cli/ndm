@@ -6,6 +6,7 @@ import { confirm } from "@inquirer/prompts";
 import { askForPackageName } from "../utils/askForPackageName";
 import { analyzePackage } from "../utils/existsPackage";
 import { askForPackageVersion } from "../utils/askForPackageVersion";
+import { getNewestVersion } from "../utils/getNewestVersion";
 
 import { checkLastUpdate } from "../utils/checks/checkLastUpdate";
 import { checkMaintainerChange } from "../utils/checks/checkMaintainerChange";
@@ -31,7 +32,8 @@ export const checkCommand = new Command()
   .description("The package is checked for any suspicious data.")
   .argument("[package]", "The package to check")
   .argument("[version]", "The version to check")
-  .action(async (pkg, version) => {
+  .option("-n, --newest-version", "directly use the newest version of the package")
+  .action(async (pkg, version, options) => {
     if (!pkg) {
       console.log(
         chalk.yellow(
@@ -58,7 +60,9 @@ export const checkCommand = new Command()
     // VERSION INPUT
     let selectedVersion = version?.trim();
 
-    if (!selectedVersion) {
+    if (options.newestVersion) {
+      selectedVersion = await getNewestVersion(pkg);
+    } else if (!selectedVersion) {
       selectedVersion = await askForPackageVersion(pkg);
     }
 
