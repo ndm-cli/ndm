@@ -33,6 +33,10 @@ export const checkCommand = new Command()
   .argument("[package]", "The package to check")
   .argument("[version]", "The version to check")
   .option("-n, --newest-version", "directly use the newest version of the package")
+  .option(
+    "-d, --direct-execution",
+    "the CLI doesn't ask again if you want to run the analyze. You still need to enter a version or use the newest-version flag."
+  )
   .action(async (pkg, version, options) => {
     if (!pkg) {
       console.log(
@@ -76,17 +80,19 @@ export const checkCommand = new Command()
 
     spinner.succeed(chalk.green("Check request accepted"));
 
-    const carryOn = await confirm({
-      message: "Should ndm proceed? Is this the right package?",
-    });
+    if (!options.directExecution) {
+      const carryOn = await confirm({
+        message: "Should ndm proceed? Is this the right package?",
+      });
 
-    if (!carryOn) {
-      console.log(
-        chalk.redBright(
-          `${chalk.cyanBright("ndm")} stopped checking package: '${chalk.yellowBright(pkg)}'`
-        )
-      );
-      process.exit(1);
+      if (!carryOn) {
+        console.log(
+          chalk.redBright(
+            `${chalk.cyanBright("ndm")} stopped checking package: '${chalk.yellowBright(pkg)}'`
+          )
+        );
+        process.exit(1);
+      }
     }
 
     const timeStart = Date.now();
