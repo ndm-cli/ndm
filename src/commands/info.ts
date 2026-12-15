@@ -82,14 +82,14 @@ export const infoCommand = new Command()
     );
 
     console.log(
-      chalk.white(
-        `${chalk.rgb(183, 85, 253)("ndm check")} performs an in‑depth static analysis including:`
+      chalk.redBright(
+        "No packages are downloaded to your machine. Only the metadata and other static information about the package are analyzed. \n"
       )
     );
 
     console.log(
-      chalk.redBright(
-        "No packages are downloaded to your machine. Only the metadata and other static information about the package are analyzed. \n"
+      chalk.white(
+        `${chalk.rgb(183, 85, 253)("ndm check")} performs an in‑depth static analysis including:`
       )
     );
 
