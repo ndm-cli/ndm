@@ -25,6 +25,12 @@ export const infoCommand = new Command()
     );
 
     console.log(
+      chalk.redBright(
+        "No packages are executed on your machine. The sandbox runs on the server that you configured in the configuration file. \n"
+      )
+    );
+
+    console.log(
       chalk.white(
         `${chalk.rgb(72, 170, 2)("ndm analyze")} supports both:\n` +
           `  • ${chalk.bold("ndm analyze <package>")} – analyze the latest version\n` +
@@ -72,6 +78,12 @@ export const infoCommand = new Command()
     console.log(
       chalk.white(
         `NDM also introduces the ${chalk.rgb(183, 85, 253)("ndm check")} command, a dedicated security and quality audit for any npm package and version.\n`
+      )
+    );
+
+    console.log(
+      chalk.redBright(
+        "No packages are downloaded to your machine. Only the metadata and other static information about the package are analyzed. \n"
       )
     );
 
