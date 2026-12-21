@@ -60,18 +60,13 @@ export const analyzeCommand = new Command()
 
     pkg = pkg.trim();
 
-    const spinner = ora(`Preparing analysis for ${chalk.cyan(pkg)}...`).start();
-
     if (!options.skip) {
       // 2) Exist Package?
       const result = await analyzePackage(pkg, selectedVersion);
 
       if (!result) {
-        spinner.fail(chalk.red("Package not found."));
         process.exit(1);
       }
-
-      spinner.succeed(chalk.green("Analysis request accepted"));
 
       if (result.isVeryNew || result.isUpdatedNew) {
         console.log(
@@ -80,7 +75,7 @@ export const analyzeCommand = new Command()
       }
     }
 
-    //skip carryon question, if direct Execution flag is true
+    //skip carryon question, if direct execution flag is true
     if (!options.directExecution) {
       const carryOn = await confirm({ message: "Should ndm proceed?" });
 
@@ -94,17 +89,16 @@ export const analyzeCommand = new Command()
       }
     }
 
-    const timeStart = Date.now();
-
-    spinner.text = "Analysing package via the Server ...";
+    const spinner = ora(`Analysing package via the Server ...`);
     spinner.color = "yellow";
+
+    const timeStart = Date.now();
     spinner.start();
 
     try {
       await getAnalysisViaServer(pkg, selectedVersion);
     } catch {
-      spinner.fail();
-      console.log(chalk.redBright("An error has occurred"));
+      spinner.fail(chalk.red("An error has occurred"));
       process.exit(1);
     }
 
