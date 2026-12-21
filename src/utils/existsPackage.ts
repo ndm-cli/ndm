@@ -81,6 +81,8 @@ ${chalk.bold("Created:")} ${created || "Unknown"} ${createdWarning}
 ${chalk.bold("Description:")} ${description}
     `);
 
+    spinner.succeed(chalk.green("Analysis request accepted"));
+
     return {
       name: pkg,
       selectedVersion,
