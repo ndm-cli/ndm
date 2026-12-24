@@ -26,10 +26,6 @@ export const analyzeCommand = new Command()
   .action(async (pkg, version, options) => {
     // 1) PACKAGE INPUT
     if (!pkg) {
-      console.log(
-        chalk.yellow("You can also run this command directly as: ndm analyze <package> <version>\n")
-      );
-
       pkg = await askForPackageName("Which package should be analysed?");
     }
 

@@ -6,31 +6,30 @@ export const infoCommand = new Command()
   .name("info")
   .description("Shows information about NDM")
   .action(() => {
+    const ter = console.log; // ter short for terminal --> print something in the terminal
     printBanner();
 
-    console.log(chalk.green("NDM – Node Dependency Monitor"));
-    console.log(chalk.white("A CLI tool for analysing Node packages in a controlled environment."));
-    console.log(
-      chalk.white("Use NDM to understand how a Node package actually behaves at runtime. \n")
-    );
+    ter(chalk.green("NDM – Node Dependency Monitor"));
+    ter(chalk.white("A CLI tool for analysing Node packages in a controlled environment."));
+    ter(chalk.white("Use NDM to understand how a Node package actually behaves at runtime. \n"));
 
-    console.log("\n" + chalk.cyan("THE MOST IMPROTAND COMMANDS OF NDM"));
+    ter("\n" + chalk.cyan("THE MOST IMPROTAND COMMANDS OF NDM"));
 
-    console.log("\n" + chalk.bold.rgb(72, 170, 2)("=== NDM ANALYZE ===") + "\n");
+    ter("\n" + chalk.bold.rgb(72, 170, 2)("=== NDM ANALYZE ===") + "\n");
 
-    console.log(
+    ter(
       chalk.white(
         `${chalk.rgb(72, 170, 2)("ndm analyze")} executes the selected package inside a fully isolated sandbox environment on a server and observes its real behaviour at runtime.\n`
       )
     );
 
-    console.log(
+    ter(
       chalk.redBright(
         "No packages are executed on your machine. The sandbox runs on the server that you configured in the configuration file. \n"
       )
     );
 
-    console.log(
+    ter(
       chalk.white(
         `${chalk.rgb(72, 170, 2)("ndm analyze")} supports both:\n` +
           `  • ${chalk.bold("ndm analyze <package>")} – analyze the latest version\n` +
@@ -38,7 +37,7 @@ export const infoCommand = new Command()
       )
     );
 
-    console.log(
+    ter(
       chalk.white(
         `During analysis, NDM monitors the package’s behaviour including:\n` +
           `  • File system access patterns\n` +
@@ -50,13 +49,13 @@ export const infoCommand = new Command()
       )
     );
 
-    console.log(
+    ter(
       chalk.white(
         `In future versions, ${chalk.rgb(72, 170, 2)("ndm analyze")} will run packages inside a ${chalk.bold("Open Sandbox")} on an NDM server.\n`
       )
     );
 
-    console.log(
+    ter(
       chalk.white(
         `This next‑generation sandbox will provide:\n` +
           `  • Deterministic and reproducible execution\n` +
@@ -67,33 +66,33 @@ export const infoCommand = new Command()
       )
     );
 
-    console.log(
+    ter(
       chalk.white(
         `Use ${chalk.rgb(72, 170, 2)("ndm analyze <package> <version>")} when you want to know what a package ${chalk.bold("actually does")} — not just what it claims to do.\n`
       )
     );
 
-    console.log("\n" + chalk.bold.rgb(183, 85, 253)("=== NDM CHECK ===") + "\n");
+    ter("\n" + chalk.bold.rgb(183, 85, 253)("=== NDM CHECK ===") + "\n");
 
-    console.log(
+    ter(
       chalk.white(
         `NDM also introduces the ${chalk.rgb(183, 85, 253)("ndm check")} command, a dedicated security and quality audit for any npm package and version.\n`
       )
     );
 
-    console.log(
+    ter(
       chalk.redBright(
         "No packages are downloaded to your machine. Only the metadata and other static information about the package are analyzed. \n"
       )
     );
 
-    console.log(
+    ter(
       chalk.white(
         `${chalk.rgb(183, 85, 253)("ndm check")} performs an in‑depth static analysis including:`
       )
     );
 
-    console.log(
+    ter(
       chalk.white(
         `  • Repository age and update frequency\n` +
           `  • Maintainer stability and ownership changes\n` +
@@ -106,7 +105,7 @@ export const infoCommand = new Command()
       )
     );
 
-    console.log(
+    ter(
       chalk.white(
         `Use ${chalk.rgb(183, 85, 253)("ndm check <package> <version>")} to quickly understand how trustworthy, stable and safe a dependency is before installing it.\n`
       )
